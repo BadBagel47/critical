@@ -143,6 +143,89 @@ def tanker(c):
     return S.sprite(w, h, parts, ramps(c, {7: S.STEEL, 8: HAZARD}), det)
 
 
+def tanker_frame(c):
+    """Tanker B, framed: the tanks sit inside a heavy girder frame with armoured ends, so that they are held and not
+    hung. Bigger than the frigate."""
+    w, h, m = 96, 196, 48
+    parts = [
+        (2, 'p', [(m - 30, 30), (m - 42, 40), (m - 42, 160), (m - 32, 170), (m, 170), (m, 30)]),           # frame
+        (1, 'p', [(m, 2), (m - 12, 6), (m - 24, 18), (m - 30, 34), (m, 34)]),                              # armoured bow
+        (4, 'p', [(m, 10), (m - 7, 13), (m - 9, 22), (m, 24)]),                                            # bridge glass
+    ]
+    for y in (40, 84, 128):
+        parts += [(7, 'e', [m - 37, y, m + 37, y + 38])]                                                   # tanks
+    for y in (38, 81, 124, 166):
+        parts += [(2, 'r', [m - 42, y, m, y + 5])]                                                         # cross girders
+    parts += [
+        (2, 'r', [m - 42, 40, m - 36, 164]),                                                               # side girder
+        (3, 'r', [m - 41, 52, m - 38, 70]), (3, 'r', [m - 41, 96, m - 38, 114]), (3, 'r', [m - 41, 140, m - 38, 158]),
+        (1, 'p', [(m, 168), (m - 30, 168), (m - 36, 176), (m - 36, 186), (m, 186)]),                       # engine block
+        (5, 'r', [m - 33, 186, m - 24, 190]), (5, 'r', [m - 20, 186, m - 11, 190]), (5, 'r', [m - 6, 186, m, 190]),
+        (6, 'r', [m - 32, 191, m - 25, 192]), (6, 'r', [m - 19, 191, m - 12, 192]), (6, 'r', [m - 5, 191, m, 192]),
+    ]
+
+    def det(px, ln):
+        for y in (40, 84, 128):
+            ln((m - 26, y + 8), (m - 8, y + 5), S.STEEL[3]); px([(m - 12, y + 30), (m - 6, y + 32)], S.STEEL[0])
+        for y in (38, 81, 124, 166):
+            for x in (6, 16, 26, 36): px([(m - x, y + 2)], c['hull2'][3])
+        ln((m - 22, 30), (m - 4, 30), c['hull'][0]); px([(m - 16, 26), (m - 20, 180)], c['hull'][3])
+    return S.sprite(w, h, parts, ramps(c, {7: S.STEEL}), det)
+
+
+def tanker_hull(c):
+    """Tanker C, armoured hull: one broad, heavily plated hull with the tanks inside it, their round caps in two rows on
+    the deck, and hazard stripes along the sides."""
+    w, h, m = 92, 190, 46
+    parts = [
+        (2, 'p', [(m, 4), (m - 16, 8), (m - 32, 22), (m - 40, 44), (m - 40, 160), (m - 32, 172), (m, 172)]),   # armour
+        (1, 'p', [(m, 10), (m - 13, 14), (m - 26, 26), (m - 33, 46), (m - 33, 156), (m - 27, 166), (m, 166)]),  # deck
+        (4, 'p', [(m, 16), (m - 7, 18), (m - 9, 28), (m, 30)]),                                                # bridge glass
+        (5, 'r', [m - 3, 40, m, 158]),                                                                         # walkway
+        (8, 'r', [m - 40, 60, m - 37, 70]), (8, 'r', [m - 40, 100, m - 37, 110]), (8, 'r', [m - 40, 140, m - 37, 150]),
+        (2, 'p', [(m, 166), (m - 28, 166), (m - 34, 174), (m - 34, 182), (m, 182)]),                           # engine block
+        (5, 'r', [m - 31, 182, m - 22, 186]), (5, 'r', [m - 17, 182, m - 8, 186]),
+        (6, 'r', [m - 30, 187, m - 23, 188]), (6, 'r', [m - 16, 187, m - 9, 188]),
+    ]
+    for y in (48, 80, 112, 144):
+        parts += [(7, 'e', [m - 28, y, m - 8, y + 20])]                                                        # tank caps
+
+    def det(px, ln):
+        for y in (48, 80, 112, 144):
+            px([(m - 21, y + 5), (m - 22, y + 6)], S.STEEL[3]); px([(m - 18, y + 10)], S.DARK[1])
+        for y in (44, 76, 108, 140, 172):
+            ln((m - 32, y), (m - 5, y), c['hull'][0])
+        ln((m - 36, 48), (m - 36, 156), c['hull2'][0]); px([(m - 20, 34), (m - 30, 160)], c['hull'][3])
+    return S.sprite(w, h, parts, ramps(c, {7: S.STEEL2, 8: HAZARD}), det)
+
+
+def tanker_twin(c):
+    """Tanker D, twin hull: two long armoured hulls with the tanks slung between them under heavy braces, and the
+    bridge across the bow. Wide and low, like a ship that carries a load it must not drop."""
+    w, h, m = 104, 184, 52
+    parts = [
+        (2, 'p', [(m - 30, 8), (m - 44, 14), (m - 50, 30), (m - 50, 164), (m - 42, 172), (m - 30, 172), (m - 28, 30)]),   # side hull
+        (1, 'p', [(m - 32, 14), (m - 42, 20), (m - 45, 32), (m - 45, 160), (m - 39, 166), (m - 33, 166), (m - 32, 32)]),  # its deck
+        (2, 'r', [m - 30, 8, m, 30]),                                                                           # bridge across
+        (1, 'r', [m - 28, 12, m, 26]),
+        (4, 'p', [(m, 14), (m - 12, 15), (m - 13, 22), (m, 23)]),                                               # bridge glass
+    ]
+    for y in (38, 82, 126):
+        parts += [(7, 'e', [m - 30, y, m + 30, y + 38]), (2, 'r', [m - 30, y + 16, m, y + 21])]                  # tanks and braces
+    parts += [
+        (3, 'r', [m - 49, 50, m - 47, 150]),                                                                    # accent stripe
+        (5, 'r', [m - 46, 172, m - 36, 177]), (6, 'r', [m - 45, 178, m - 37, 179]),                             # engines
+    ]
+
+    def det(px, ln):
+        for y in (38, 82, 126):
+            ln((m - 22, y + 6), (m - 8, y + 4), S.STEEL[3]); px([(m - 6, y + 32)], S.STEEL[0])
+            for x in (4, 12, 20, 28): px([(m - x, y + 18)], c['hull2'][3])
+        ln((m - 44, 60), (m - 33, 60), c['hull'][0]); ln((m - 44, 110), (m - 33, 110), c['hull'][0])
+        px([(m - 38, 40), (m - 38, 150), (m - 20, 18)], c['hull'][3])
+    return S.sprite(w, h, parts, ramps(c, {7: S.STEEL}), det)
+
+
 def torpedo_boat(c):
     """Torpedo boat: long and narrow, with two tubes in the bow. Its torpedoes are slow and hit very hard, and can
     be shot down on the way."""
@@ -169,6 +252,9 @@ SHIPS = {
     'minelayer': (minelayer, [('pirate', PIRATE), ('patrol', PATROL)]),
     'salvager': (salvager, [('drifter', DRIFTER), ('pirate', PIRATE)]),
     'tanker': (tanker, [('trader', TRADER), ('drifter', DRIFTER)]),
+    'tanker-b': (tanker_frame, [('trader', TRADER), ('drifter', DRIFTER)]),
+    'tanker-c': (tanker_hull, [('trader', TRADER), ('drifter', DRIFTER)]),
+    'tanker-d': (tanker_twin, [('trader', TRADER), ('drifter', DRIFTER)]),
     'torpedo': (torpedo_boat, [('pirate', PIRATE), ('patrol', PATROL)]),
 }
 
