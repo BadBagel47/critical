@@ -4,7 +4,8 @@ is already drawn, each in the colours of the sides that would fly it, and a floo
 Usage: OUT_DIR=<folder> python3 ships3.py <ships-folder>
   Writes one picture per ship and side, and one floor plan per ship that can be boarded, into <ships-folder>
   (docs/design/img/ships). OUT_DIR keeps the style sheet that style.py writes when imported out of the way.
-All ships point up, at the size they would have in the game. The page that shows them is prototypes/ships.html.
+All ships point up, at the size they would have in the game, shaded with depth (sprite3d, after the owner found the
+first sketches flat). The page that shows them is prototypes/ships.html.
 """
 import os
 import sys
@@ -24,6 +25,86 @@ def ramps(c, extra=None):
     r = {1: c['hull'], 2: c['hull2'], 3: c['accent'], 4: c['glass'], 5: S.DARK, 6: c['glow'], 'glassy': (4,), 'glow': (6,)}
     r.update(extra or {})
     return r
+
+
+# ---------- shading with depth (2026-11-28) ----------
+# The owner found the first sketches flat. Here each surface is shaded as a rounded volume lit from above: lightest a
+# little in from its top and along its middle, darker towards its sides and its lower end. A part laid over another
+# stands higher: it throws a short shadow on what lies below it and beside it, and a dark seam runs where it meets the
+# part under it. Accent stripes (3) are paint and stand no higher than what they are painted on.
+from PIL import ImageOps
+DECALS = {3}
+
+
+def sprite3d(w, h, parts, ramps, detail=None):
+    hw = w // 2
+    mat = Image.new('L', (hw, h), 0)
+    lay = Image.new('L', (hw, h), 0)
+    dm, dl = ImageDraw.Draw(mat), ImageDraw.Draw(lay)
+    for z, (m, kind, p) in enumerate(parts, start=1):
+        for d, val in ((dm, m), (dl, None if m in DECALS else z)):
+            if val is None:
+                continue
+            if kind == 'p': d.polygon(p, fill=val)
+            elif kind == 'r': d.rectangle(p, fill=val)
+            else: d.ellipse(p, fill=val)
+
+    def full(img):
+        out = Image.new('L', (w, h), 0)
+        out.paste(img, (0, 0)); out.paste(ImageOps.mirror(img), (w - hw, 0))
+        return out.load()
+    M, Z = full(mat), full(lay)
+    g = lambda A, x, y: A[x, y] if 0 <= x < w and 0 <= y < h else 0
+    # The extent of each surface: the run of the same material and height along each row and each column.
+    def runs(horizontal):
+        out = {}
+        a, b = (w, h) if horizontal else (h, w)
+        for j in range(b):
+            i = 0
+            while i < a:
+                x, y = (i, j) if horizontal else (j, i)
+                key = (M[x, y], Z[x, y])
+                if not key[0]:
+                    i += 1; continue
+                k = i
+                while k < a and ((M[k, j], Z[k, j]) if horizontal else (M[j, k], Z[j, k])) == key: k += 1
+                for q in range(i, k): out[(q, j) if horizontal else (j, q)] = (i, k - 1)
+                i = k
+        return out
+    RH, RV = runs(True), runs(False)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); P = im.load()
+    for y in range(h):
+        for x in range(w):
+            m = M[x, y]
+            if not m:
+                if any(g(M, x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))): P[x, y] = S.rgb(S.OUT) + (255,)
+                continue
+            z = Z[x, y]
+            x0, x1 = RH[(x, y)]; y0, y1 = RV[(x, y)]
+            across = abs((x - x0) / max(1, x1 - x0) - 0.5) * 2 if x1 > x0 else 0
+            down = (y - y0) / max(1, y1 - y0) if y1 > y0 else 0.5
+            b = 1.0 - 0.6 * across ** 2 - 0.35 * down
+            if y - y0 <= 1 and y1 - y0 > 3: b += 0.25          # the lit top edge
+            if y1 - y <= 0 and y1 - y0 > 3: b -= 0.2           # the lower edge, turned away
+            # Shadow from a part that stands higher, above or beside.
+            if any(g(Z, x + a, y - b2) > z for a, b2 in ((0, 1), (0, 2), (1, 1), (-1, 1))): b -= 0.35
+            if any(g(Z, x + a, y) > z for a in (1, -1)): b -= 0.2
+            # A seam where this part meets a lower one below it.
+            if 0 < g(Z, x, y + 1) < z: b -= 0.25
+            s = 3 if b > 0.92 else 2 if b > 0.62 else 1 if b > 0.3 else 0
+            if m in ramps.get('glassy', ()):
+                rel = (y - y0) / max(1, y1 - y0)
+                s = 3 if rel < 0.25 else 2 if rel < 0.5 else 1 if rel < 0.8 else 0
+            if m in ramps.get('glow', ()):
+                s = 3 if across < 0.5 else 2
+            P[x, y] = S.rgb(ramps[m][s]) + (255,)
+    if detail:
+        dd = ImageDraw.Draw(im)
+        def px(pts, col):
+            for x, y in pts: dd.point([(x, y), (w - 1 - x, y)], col)
+        def ln(a, b, col): dd.line([a, b], fill=col); dd.line([(w - 1 - a[0], a[1]), (w - 1 - b[0], b[1])], fill=col)
+        detail(px, ln)
+    return im
 
 
 def corvette(c):
@@ -47,7 +128,7 @@ def corvette(c):
     def det(px, ln):
         ln((m - 6, 50), (m - 1, 50), c['hull'][0]); ln((m - 6, 56), (m - 1, 56), c['hull'][0])
         px([(m - 9, 60), (m - 3, 30), (m - 15, 44)], c['hull2'][3]); px([(m - 2, 28)], S.DARK[3])
-    return S.sprite(w, h, parts, ramps(c, {7: S.STEEL2, 8: S.ION, 9: S.DARK, 'glow': (6, 8)}), det)
+    return sprite3d(w, h, parts, ramps(c, {7: S.STEEL2, 8: S.ION, 9: S.DARK, 'glow': (6, 8)}), det)
 
 
 def courier(c):
@@ -71,7 +152,7 @@ def courier(c):
         ln((m - 3, 33), (m - 3, 49), S.DARK[1]); px([(m - 2, 41)], c['accent'][3])
         for y in (28, 34, 40, 46, 52): px([(m - 10, y)], c['hull2'][3])
         ln((m - 7, 58), (m - 1, 58), c['hull'][0])
-    return S.sprite(w, h, parts, ramps(c, {7: S.DARK}), det)
+    return sprite3d(w, h, parts, ramps(c, {7: S.DARK}), det)
 
 
 def minelayer(c):
@@ -92,7 +173,7 @@ def minelayer(c):
         for x, y in ((12, 53), (5, 53), (12, 60), (5, 60)): px([(m - x, y)], S.EMBER[2]); px([(m - x - 1, y - 1)], S.EMBER[3])
         ln((m - 11, 30), (m - 1, 30), c['hull'][0]); ln((m - 11, 40), (m - 1, 40), c['hull'][0])
         px([(m - 14, 22), (m - 6, 46)], c['hull2'][3])
-    return S.sprite(w, h, parts, ramps(c, {7: S.STEEL2, 'glow': (6,)}), det)
+    return sprite3d(w, h, parts, ramps(c, {7: S.STEEL2, 'glow': (6,)}), det)
 
 
 def salvager(c):
@@ -117,7 +198,7 @@ def salvager(c):
         px([(m - 9, 40), (m - 4, 44), (m - 10, 50), (m - 6, 54)], c['hull'][2]); px([(m - 3, 39), (m - 8, 47)], S.OCHRE[2])
         ln((m - 17, 62), (m - 1, 62), c['hull'][0]); ln((m - 20, 14), (m - 24, 20), c['hull2'][3])
         px([(m - 16, 70), (m - 20, 42)], c['hull2'][3])
-    return S.sprite(w, h, parts, ramps(c), det)
+    return sprite3d(w, h, parts, ramps(c), det)
 
 
 def tanker(c):
@@ -140,7 +221,7 @@ def tanker(c):
             ln((m - 18, y + 4), (m - 6, y + 2), S.STEEL[3]); px([(m - 10, y + 24), (m - 4, y + 26)], S.STEEL[0])
             ln((m - 1, y + 1), (m - 1, y + 29), S.STEEL2[1])
         px([(m - 8, 18), (m - 14, 130)], c['hull'][3])
-    return S.sprite(w, h, parts, ramps(c, {7: S.STEEL, 8: HAZARD}), det)
+    return sprite3d(w, h, parts, ramps(c, {7: S.STEEL, 8: HAZARD}), det)
 
 
 def tanker_frame(c):
@@ -170,7 +251,7 @@ def tanker_frame(c):
         for y in (38, 81, 124, 166):
             for x in (6, 16, 26, 36): px([(m - x, y + 2)], c['hull2'][3])
         ln((m - 22, 30), (m - 4, 30), c['hull'][0]); px([(m - 16, 26), (m - 20, 180)], c['hull'][3])
-    return S.sprite(w, h, parts, ramps(c, {7: S.STEEL}), det)
+    return sprite3d(w, h, parts, ramps(c, {7: S.STEEL}), det)
 
 
 def tanker_hull(c):
@@ -196,7 +277,7 @@ def tanker_hull(c):
         for y in (44, 76, 108, 140, 172):
             ln((m - 32, y), (m - 5, y), c['hull'][0])
         ln((m - 36, 48), (m - 36, 156), c['hull2'][0]); px([(m - 20, 34), (m - 30, 160)], c['hull'][3])
-    return S.sprite(w, h, parts, ramps(c, {7: S.STEEL2, 8: HAZARD}), det)
+    return sprite3d(w, h, parts, ramps(c, {7: S.STEEL2, 8: HAZARD}), det)
 
 
 def tanker_twin(c):
@@ -223,7 +304,7 @@ def tanker_twin(c):
             for x in (4, 12, 20, 28): px([(m - x, y + 18)], c['hull2'][3])
         ln((m - 44, 60), (m - 33, 60), c['hull'][0]); ln((m - 44, 110), (m - 33, 110), c['hull'][0])
         px([(m - 38, 40), (m - 38, 150), (m - 20, 18)], c['hull'][3])
-    return S.sprite(w, h, parts, ramps(c, {7: S.STEEL}), det)
+    return sprite3d(w, h, parts, ramps(c, {7: S.STEEL}), det)
 
 
 def torpedo_boat(c):
@@ -243,7 +324,7 @@ def torpedo_boat(c):
 
     def det(px, ln):
         ln((m - 4, 44), (m - 1, 44), c['hull'][0]); px([(m - 14, 54), (m - 2, 20)], c['hull2'][3])
-    return S.sprite(w, h, parts, ramps(c, {7: S.EMBER, 'glow': (6, 7)}), det)
+    return sprite3d(w, h, parts, ramps(c, {7: S.EMBER, 'glow': (6, 7)}), det)
 
 
 SHIPS = {
