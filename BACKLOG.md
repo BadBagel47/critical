@@ -15,6 +15,8 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - F-304 – Kunna gå ombord på fler sorters skepp och platser
 - Designskiss 2026-11-28: docs/design/prototypes/ships.html, sju skepp att välja bland (D-307).
 - Fråga FS1: Vilka skepp byggs först? Rekommendation: interceptorn, eskortkorvetten och kuriren.
+- Fråga TK1: Vilken design får tankfartyget? Den första såg skör ut (användaren 2026-11-28). Rekommendation: B, tankarna i en tung ram.
+- Fråga SZ1: Hur slipper fregatten vara störst nästan jämt (användaren 2026-11-28)? Rekommendation: storleksklasser, där mellanklassen ritas om till fregattens storlek, gunboaten först, och stora skepp syns oftare.
 
 **B** – strong model, high level – Varierade insidor och figurer
 - F-305 – Mer varierade inomhusmiljöer
