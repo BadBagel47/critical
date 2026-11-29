@@ -1,8 +1,13 @@
 """Export game sprites and the bitmap font from the design drawing scripts.
 
-Usage: python3 tools/export_assets.py
-Writes PNG sprites to assets/sprites/ and the font atlas to assets/font.png + assets/font.json.
+Usage: python3 tools/export_assets.py               the game's sprites, to assets/sprites/
+       python3 tools/export_assets.py --flat <folder> the same sprites with the old, flat shading, to <folder>
+Writes PNG sprites, and the font atlas to assets/font.png + assets/font.json (not with --flat).
 All ship sprites point up. Needs Pillow and DejaVu Sans Bold.
+
+The ships are shaded with depth (style.sprite3d, the owner 2026-11-28): rounded surfaces lit from above, and parts that
+stand higher throw shadows. The old flat shading is kept as it was: assets/legacy/flat-2026-11-28/ holds the sprites as
+they were, and --flat draws them again, so that the old look can be seen and used again.
 """
 import json, math, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -11,7 +16,21 @@ import style as S, frigate as FR, screens as SC  # noqa: E402  (importing render
 import ships2 as NEW  # noqa: E402  (the new ship classes)
 from PIL import Image, ImageDraw  # noqa: E402
 
-OUT = os.path.join(ROOT, 'assets', 'sprites'); os.makedirs(OUT, exist_ok=True)
+FLAT = '--flat' in sys.argv
+OUT = sys.argv[sys.argv.index('--flat') + 1] if FLAT else os.path.join(ROOT, 'assets', 'sprites')
+os.makedirs(OUT, exist_ok=True)
+
+# The ships are drawn with depth; everything else, and every ship with --flat, the old way.
+_flat_sprite = S.sprite
+def deep(draw):
+    if FLAT: return draw()
+    S.sprite = S.sprite3d
+    try:
+        return draw()
+    finally:
+        S.sprite = _flat_sprite
+FIGHTER = deep(S.fighter).transpose(Image.FLIP_TOP_BOTTOM)
+GUNBOAT = deep(S.gunboat).transpose(Image.FLIP_TOP_BOTTOM)
 
 def save(im, name):
     im.save(os.path.join(OUT, name + '.png'), optimize=True)
@@ -31,14 +50,14 @@ def blueprint(fr):
             q[x, y] = S.rgb(S.ION[0]) + (255,) if (r, g, b) == out else S.rgb('#10262e' if lum < 70 else '#173844' if lum < 120 else '#20505e') + (255,)
     return bp.resize((fr.width * 2, fr.height * 2), Image.NEAREST)
 
-hull = FR.frigate((), turret=False)
+hull = deep(lambda: FR.frigate((), turret=False))
 save(hull, 'frigate')
-save(blueprint(FR.frigate(())), 'frigate_blueprint')
+save(blueprint(deep(lambda: FR.frigate(()))), 'frigate_blueprint')
 save(turret(), 'turret_pulse')
-save(S.FI.transpose(Image.FLIP_TOP_BOTTOM), 'fighter')
-save(S.GB.transpose(Image.FLIP_TOP_BOTTOM), 'gunboat')
-save(FR.DART, 'dart')
-save(S.PL, 'interceptor')
+save(FIGHTER, 'fighter')
+save(GUNBOAT, 'gunboat')
+save(deep(FR.dart), 'dart')
+save(deep(S.player), 'interceptor')
 save(SC.WR, 'wreck')
 for i, (r, seed) in enumerate(((14, 2), (9, 4), (20, 7))): save(SC.rock(r, seed), 'rock%d' % i)
 save(S.person(S.STEEL, S.OCHRE, S.GLASS), 'boarder')
@@ -49,7 +68,7 @@ save(S.CE, 'cell')
 
 # ---- upgrades that show on the frigate: only the pixels that differ from the bare hull ----
 def overlay(up):
-    full = FR.frigate((up,), turret=False); out = Image.new('RGBA', full.size, (0, 0, 0, 0))
+    full = deep(lambda: FR.frigate((up,), turret=False)); out = Image.new('RGBA', full.size, (0, 0, 0, 0))
     a, b, o = hull.load(), full.load(), out.load()
     for y in range(full.height):
         for x in range(full.width):
@@ -76,11 +95,11 @@ def recolour(im, c):
             r, g, b, a = px[x, y]
             if a and (r, g, b) in swap: px[x, y] = swap[(r, g, b)] + (a,)
     return out
-save(NEW.freighter_a(NEW.TRADER), 'freighter')
+save(deep(lambda: NEW.freighter_a(NEW.TRADER)), 'freighter')
 for side, colours in FACTION.items():
-    save(NEW.freighter_a(colours), 'freighter_' + side)
-    save(recolour(S.FI.transpose(Image.FLIP_TOP_BOTTOM), colours), 'fighter_' + side)
-    save(recolour(S.GB.transpose(Image.FLIP_TOP_BOTTOM), colours), 'gunboat_' + side)
+    save(deep(lambda: NEW.freighter_a(colours)), 'freighter_' + side)
+    save(recolour(FIGHTER, colours), 'fighter_' + side)
+    save(recolour(GUNBOAT, colours), 'gunboat_' + side)
 
 # ---- stations, one sprite per side, and their docking arms ----
 # The station is drawn without its arms. The arms are sprites of their own, so that they can fold in and out.
@@ -92,7 +111,7 @@ for name, (h1, h2) in (('steel', (S.STEEL, S.STEEL2)), ('rust', (PL.RUST, S.DARK
     save(PL.arm(h1, h2), 'arm_' + name)
 
 # ---- wrecks, one for each ship class that leaves one ----
-for name, ship, seed, opts in (('gunboat', S.GB.transpose(Image.FLIP_TOP_BOTTOM), 4, dict(holes=3)), ('freighter', NEW.freighter_a(NEW.TRADER), 11, dict(holes=6, split=92))):
+for name, ship, seed, opts in (('gunboat', GUNBOAT, 4, dict(holes=3)), ('freighter', deep(lambda: NEW.freighter_a(NEW.TRADER)), 11, dict(holes=6, split=92))):
     im = PL.wrecked(ship, seed, **opts)
     save(im, 'wreck_' + name)
     px, py = PL.wreck_port(im)
@@ -109,7 +128,7 @@ def cruiser():
         for y in (76, 90, 104, 116): ln((39, y), (47, y), S.PLUM2[0])
         ln((43, 71), (43, 121), S.PLUM2[0]); px([(36, y) for y in range(66, 128, 5)], S.EMBER[2]); px([(22, 88), (22, 96), (26, 120), (17, 12), (40, 20)], S.PLUM2[3]); px([(10, y) for y in range(94, 116, 6)], S.DARK[3])
     return S.sprite(96, 168, parts, {1: S.PLUM, 2: S.PLUM2, 3: S.BONE, 4: S.ACID, 5: S.DARK, 6: S.EMBER, 'glassy': (4,), 'glow': (6,)}, det)
-save(cruiser(), 'cruiser')
+save(deep(cruiser), 'cruiser')
 
 # ---- small things: star chart, slot part, rocket ----
 def small(w, h, draw):
@@ -129,6 +148,10 @@ def pod():
     parts = [(2, 'r', [4, 4, 12, 29]), (1, 'r', [3, 8, 12, 11]), (1, 'r', [3, 22, 12, 25]), (5, 'r', [7, 1, 12, 3]), (5, 'r', [7, 30, 12, 32]), (3, 'r', [10, 1, 12, 1]), (3, 'r', [10, 32, 12, 32]), (3, 'r', [5, 15, 6, 18])]
     return S.sprite(24, 34, parts, {1: S.STEEL, 2: S.STEEL2, 3: S.OCHRE, 5: S.DARK, 'glassy': (), 'glow': (3,)}, lambda px, ln: (ln((8, 12), (8, 21), S.STEEL2[0]), px([(10, 14), (10, 19)], S.STEEL2[3])))
 save(pod(), 'pod')
+
+# The old flat sprites need no font: the game's own is kept.
+if FLAT:
+    sys.exit(0)
 
 # ---- bitmap font: white glyphs on transparent, one row ----
 # Text is drawn on a grid twice as fine as the rest of the game, so the font is twice the size and the

@@ -72,6 +72,86 @@ def sprite(w, h, parts, ramps, detail=None):
         detail(px, ln)
     return im
 
+# ---------- shading with depth (2026-11-28) ----------
+# The owner found the first sketches flat. Here each surface is shaded as a rounded volume lit from above: lightest a
+# little in from its top and along its middle, darker towards its sides and its lower end. A part laid over another
+# stands higher: it throws a short shadow on what lies below it and beside it, and a dark seam runs where it meets the
+# part under it. Accent stripes (3) are paint and stand no higher than what they are painted on.
+DECALS = {3}
+
+
+def sprite3d(w, h, parts, ramps, detail=None):
+    hw = w // 2
+    mat = Image.new('L', (hw, h), 0)
+    lay = Image.new('L', (hw, h), 0)
+    dm, dl = ImageDraw.Draw(mat), ImageDraw.Draw(lay)
+    for z, (m, kind, p) in enumerate(parts, start=1):
+        for d, val in ((dm, m), (dl, None if m in DECALS else z)):
+            if val is None:
+                continue
+            if kind == 'p': d.polygon(p, fill=val)
+            elif kind == 'r': d.rectangle(p, fill=val)
+            else: d.ellipse(p, fill=val)
+
+    def full(img):
+        out = Image.new('L', (w, h), 0)
+        out.paste(img, (0, 0)); out.paste(ImageOps.mirror(img), (w - hw, 0))
+        return out.load()
+    M, Z = full(mat), full(lay)
+    g = lambda A, x, y: A[x, y] if 0 <= x < w and 0 <= y < h else 0
+    # The extent of each surface: the run of the same material and height along each row and each column.
+    def runs(horizontal):
+        out = {}
+        a, b = (w, h) if horizontal else (h, w)
+        for j in range(b):
+            i = 0
+            while i < a:
+                x, y = (i, j) if horizontal else (j, i)
+                key = (M[x, y], Z[x, y])
+                if not key[0]:
+                    i += 1; continue
+                k = i
+                while k < a and ((M[k, j], Z[k, j]) if horizontal else (M[j, k], Z[j, k])) == key: k += 1
+                for q in range(i, k): out[(q, j) if horizontal else (j, q)] = (i, k - 1)
+                i = k
+        return out
+    RH, RV = runs(True), runs(False)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); P = im.load()
+    for y in range(h):
+        for x in range(w):
+            m = M[x, y]
+            if not m:
+                if any(g(M, x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))): P[x, y] = rgb(OUT) + (255,)
+                continue
+            z = Z[x, y]
+            x0, x1 = RH[(x, y)]; y0, y1 = RV[(x, y)]
+            across = abs((x - x0) / max(1, x1 - x0) - 0.5) * 2 if x1 > x0 else 0
+            down = (y - y0) / max(1, y1 - y0) if y1 > y0 else 0.5
+            b = 1.0 - 0.6 * across ** 2 - 0.35 * down
+            if y - y0 <= 1 and y1 - y0 > 3: b += 0.25          # the lit top edge
+            if y1 - y <= 0 and y1 - y0 > 3: b -= 0.2           # the lower edge, turned away
+            # Shadow from a part that stands higher, above or beside.
+            if any(g(Z, x + a, y - b2) > z for a, b2 in ((0, 1), (0, 2), (1, 1), (-1, 1))): b -= 0.35
+            if any(g(Z, x + a, y) > z for a in (1, -1)): b -= 0.2
+            # A seam where this part meets a lower one below it.
+            if 0 < g(Z, x, y + 1) < z: b -= 0.25
+            s = 3 if b > 0.92 else 2 if b > 0.62 else 1 if b > 0.3 else 0
+            if m in ramps.get('glassy', ()):
+                rel = (y - y0) / max(1, y1 - y0)
+                s = 3 if rel < 0.25 else 2 if rel < 0.5 else 1 if rel < 0.8 else 0
+            if m in ramps.get('glow', ()):
+                s = 3 if across < 0.5 else 2
+            P[x, y] = rgb(ramps[m][s]) + (255,)
+    if detail:
+        dd = ImageDraw.Draw(im)
+        def px(pts, col):
+            for x, y in pts: dd.point([(x, y), (w - 1 - x, y)], col)
+        def ln(a, b, col): dd.line([a, b], fill=col); dd.line([(w - 1 - a[0], a[1]), (w - 1 - b[0], b[1])], fill=col)
+        detail(px, ln)
+    return im
+
+
+
 def player():
     parts = [(2,'p',[(18,19),(9,28),(3,35),(3,41),(10,40),(18,37)]), (1,'p',[(24,2),(21,6),(19,14),(18,30),(17,40),(24,40)]),
              (2,'p',[(19,13),(15,18),(15,25),(18,23)]), (5,'r',[2,27,4,41]), (7,'r',[3,21,3,26]), (5,'r',[11,37,15,44]), (6,'r',[12,45,14,46]),
