@@ -109,8 +109,8 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
-| B-315 | Loggen (L) och förrådet (I) går inte att öppna på pekskärm, eftersom det inte finns någon knapp för dem. Hittat i genomgången B-313 2026-11-30. Förslag: två små knappar till uppe till vänster, bredvid MENU och MAP | Ej påbörjad |
-| F-312 | Mjukare bild på snabba skärmar också för gästen i nätverksspel, som F-310 ger den som spelar ensam. Svårare, eftersom gästens bild byggs om varje gång. Föreslaget av agenten 2026-11-30 | Ej påbörjad |
+| B-315 | Loggen (L) och förrådet (I) går inte att öppna på pekskärm, eftersom det inte finns någon knapp för dem. Hittat i genomgången B-313 2026-11-30. Förslag: två små knappar till uppe till vänster, bredvid MENU och MAP | Pågår 2026-11-30 (claude/trusting-franklin-4z4ny4) |
+| F-312 | Mjukare bild på snabba skärmar också för gästen i nätverksspel, som F-310 ger den som spelar ensam. Svårare, eftersom gästens bild byggs om varje gång. Föreslaget av agenten 2026-11-30 | Pågår 2026-11-30 (claude/trusting-franklin-4z4ny4) |
 | F-039 | Fler skeppsklasser som fungerar olika, till exempel Interceptorn. Användaren 2026-11-28: fler typer av skepp för att öka variationen | Ej påbörjad |
 | F-304 | Kunna gå ombord på fler sorters skepp och platser. Användaren 2026-11-28. Hör ihop med F-039 och F-081: varje ny skeppsklass som är stor nog får en insida | Ej påbörjad |
 | F-305 | Mer varierade inomhusmiljöer: fler sorters rum och inredning, olika planlösningar och stil efter vem som äger skeppet eller basen och vad det används till. Användaren 2026-11-28 | Ej påbörjad |
