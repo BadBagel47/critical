@@ -119,9 +119,10 @@ function paint(c, light, strength) {
 let map = null;
 // Darken what has been drawn of the place so far, except where the lights fall. `ox` and `oy` are where the
 // place is drawn on the screen. Space outside the hull is left as it is.
+// Returns true when the graphics card drew it, and false when the light map was used.
 export function shade(ctx, it, ox, oy, lights) {
   // Drawn by the graphics card where it works and is chosen (F-294); otherwise the light map below.
-  if (glLightOn() && shadeGL(ctx, it, ox, oy, lights)) return;
+  if (glLightOn() && shadeGL(ctx, it, ox, oy, lights)) return true;
   if (!map) {
     map = document.createElement('canvas');
     map.width = VIEW_W;
@@ -158,6 +159,7 @@ export function shade(ctx, it, ox, oy, lights) {
   ctx.translate(ox, oy);
   for (const l of seen) paint(ctx, l, SHINE);
   ctx.restore();
+  return false;
 }
 
 // How strongly a flare burns, from 0 to 1. It shimmers a little all the time. In its last seconds it fades,

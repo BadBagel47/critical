@@ -35,3 +35,32 @@ test('R-1272: the screen tests always draw with the old light, so that their pic
   assert.equal(glLightOn(), false);
   setLightStill(false);
 });
+
+test('R-1291: the turning lights of an alarm are lights that walls stop, and blasts and shots light a lit place too', async () => {
+  const { beaconLights, movingLights } = await import('../src/render/inside-light.js');
+  const it = {
+    mood: 'lockdown',
+    beacons: [{ x: 40, y: 40 }],
+    w: 10,
+    h: 10,
+    tiles: Array(10).fill('.'.repeat(10)),
+    flares: [],
+    bolts: [{ x: 20, y: 20, owner: 'crew' }],
+    grenades: [],
+    fx: [{ type: 'boom', x: 30, y: 30, size: 10, t: 0, dur: 1 }],
+  };
+  assert.deepEqual(beaconLights(it, 0), [], 'none without an alarm');
+  it.mood = 'alarm';
+  const [beam] = beaconLights(it, 1);
+  assert.ok(beam.area && beam.half < 1 && beam.dir !== undefined, 'a cone that walls stop');
+  assert.notEqual(beaconLights(it, 2)[0].dir, beam.dir, 'and it goes round');
+  const moving = movingLights({ time: 0 }, it);
+  assert.ok(
+    moving.some((l) => l.x === 30 && l.y === 30),
+    'the blast',
+  );
+  assert.ok(
+    moving.some((l) => l.x === 20 && l.y === 20),
+    'the shot',
+  );
+});
