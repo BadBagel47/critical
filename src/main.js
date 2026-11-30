@@ -377,8 +377,12 @@ function runGame(dt) {
 
 // For trying how fast the game runs, on a phone above all, where there is no other way to see it. Adding ?fps to
 // the address shows how many frames a second are drawn, and how long the slowest of the last second took.
-const asked = new window.URLSearchParams(window.location.search);
-const meter = asked.has('fps') ? { times: [], fps: 0, worst: 0, shown: 0 } : null;
+// Also when it is written after another question mark (?test?fps) or after the hash (#room=…&fps), which is easy to
+// do by hand (found 2026-11-30).
+const asked = new window.URLSearchParams(window.location.search.replace(/(?!^)\?/g, '&'));
+const meter = /[?&#]fps(?=$|[&#=])/.test(window.location.search + window.location.hash)
+  ? { times: [], fps: 0, worst: 0, shown: 0 }
+  : null;
 function drawMeter(now, dt) {
   meter.times.push(dt);
   if (meter.times.length > 60) meter.times.shift();
