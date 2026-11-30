@@ -20,7 +20,7 @@ export const ITEMS = [
     where: 'dator, iPad',
     steps: [
       'Borda ett vrak eller en fientlig bas, där det är mörkt. Tänd lampan, kasta en flare och skjut.',
-      'Öppna menyn (O) och växla LIGHT INSIDE mellan NEW och CLASSIC för att jämföra.',
+      'Öppna menyn (O) och växla LIGHT mellan NEW och CLASSIC för att jämföra.',
       'Lägg till ?fps i adressen för att se bilder i sekunden med det nya ljuset.',
     ],
     links: [['Starta', at('')]],
@@ -28,6 +28,79 @@ export const ITEMS = [
       'Ser det nya ljuset ut som version C i designtestet?',
       'Hur många bilder i sekunden visar mätaren på Mac och iPad?',
       'Bytte spelet själv till CLASSIC någon gång?',
+    ],
+  },
+  {
+    group: 'Spelet',
+    id: 'F-081, D-248',
+    title: 'Slå ut och borda',
+    where: 'dator',
+    steps: [
+      'Kalla in en gunboat från testmenyn. Skjut tills den har en fjärdedel av skrovet kvar och sluta: den driver.',
+      'Docka vid den och borda innan 90 sekunder har gått. Besättningen är kvar och basen är i lockdown.',
+      'Söv eller slå ner alla vakter, och se att priset betalas. Bär ut lasten.',
+      'Prova jonkanonen (ION, köps för skrovet på ett varv): den slår ut med det mesta av skrovet kvar.',
+      'Skjut på ett utslaget skepp tills det sprängs, och låt ett annat vara tills det lagas och anfaller igen.',
+    ],
+    links: [['Gunboat', at('?test&call=gunboat')]],
+    ask: [
+      'Är det lätt nog att sluta skjuta i tid, eller behövs jonkanonen för att lyckas?',
+      'Är 90 sekunder lagom innan skeppet är lagat?',
+      'Är det värt att borda ett utslaget skepp i stället för att spränga det?',
+    ],
+  },
+  {
+    group: 'Spelet',
+    id: 'F-090',
+    title: 'Pekskärm på iPad',
+    where: 'iPad',
+    steps: [
+      'Öppna spelet på iPad i liggande format. Spakarna kommer där tummen sätts ned, knapparna ligger längs kanterna.',
+      'Som Captain: vänster tumme flyger. Utan Gunner skjuter höger tumme. Tryck på flikarna högst upp för att byta post.',
+      'Som Gunner: höger tumme siktar och skjuter. Prova de andra sätten under MENU, TOUCH CONTROLS, GUNNER AIMS.',
+      'Borda ett vrak: vänster tumme går, höger siktar och skjuter.',
+    ],
+    links: [
+      ['Starta', at('')],
+      ['Strid', at('?test&call=fighters')],
+    ],
+    ask: [
+      'Vilket sätt att sikta som Gunner kändes bäst?',
+      'Är spakarna och knapparna lagom stora, och hamnar knapparna rätt för tummarna?',
+      'P8: Ska gasen ligga kvar när spaken släpps, som nu, eller följa spaken tillbaka till noll?',
+    ],
+  },
+  {
+    group: 'Spelet',
+    id: 'F-137',
+    title: 'Den andra skärmen',
+    where: 'dator med en extra skärm eller tv',
+    steps: [
+      'Öppna menyn (O) och välj SECOND SCREEN. Flytta fönstret till den andra skärmen och klicka i det för helskärm.',
+      'Flyg runt: skärmen visar stjärnkartan. Kalla in skepp: den visar striden. Borda: den visar bordningen.',
+      'Tryck Y på någon post, eller på kartan, för att skicka din vy dit en stund.',
+    ],
+    links: [['Starta', at('?test')]],
+    ask: ['Byter skärmen vy vid rätt tillfällen, och är striden lagom vid?', 'Vad mer skulle du vilja se där?'],
+  },
+  {
+    group: 'Spelet',
+    id: 'F-295',
+    title: 'Det nya ljuset i rymden',
+    where: 'dator, iPad',
+    steps: [
+      'Flyg in i en strid, eller kalla in skepp från testmenyn. Se skott, motorer, explosioner och stjärnan.',
+      'Öppna menyn (O) och växla LIGHT mellan NEW och CLASSIC för att jämföra.',
+      'Lägg till ?fps i adressen för att se bilder i sekunden med det nya ljuset.',
+    ],
+    links: [
+      ['Strid', at('?test&call=fighters')],
+      ['Vid stjärnan', at('?test&at=star')],
+    ],
+    ask: [
+      'Lyser och glöder skott, motorer och explosioner som du ville?',
+      'Blir det för starkt eller för suddigt någonstans?',
+      'Hur många bilder i sekunden visar mätaren på Mac och iPad, och bytte spelet själv till CLASSIC?',
     ],
   },
   {

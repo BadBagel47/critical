@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gammal och ny grafik</title>
+<style>
+/* The old flat sprites (assets/legacy/flat-2026-11-28) beside the ones the game uses now, at three times their size,
+   so that the old look can be found and used again. Sprites that did not change are shown once. */
+:root { color-scheme: dark; --bg: #0b0c16; --panel: #14162a; --line: #2f3350; --text: #c9ccd8; --dim: #8f93ab; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 20px 16px 40px; }
+main { max-width: 1100px; margin: 0 auto; display: grid; gap: 18px; }
+h1 { font: 600 1.7rem 'Trebuchet MS', 'Segoe UI', sans-serif; margin: 0; }
+p { margin: 0; max-width: 70ch; color: var(--dim); }
+.grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.item { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; gap: 6px; justify-items: center; }
+.pair { display: flex; gap: 10px; align-items: flex-end; }
+.pair figure { margin: 0; text-align: center; font-size: .75rem; color: var(--dim); }
+img { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.name { font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gammal och ny grafik</h1>
+  <p>Den gamla, platta grafiken från före 2026-11-28 bredvid den som spelet använder nu, där skeppen har skuggning med volym. De gamla filerna ligger i assets/legacy/flat-2026-11-28, och verktyget som gör spelets bilder tar fram dem igen med --flat.</p>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+{
+  const NAMES = ['arm_plum', 'arm_rust', 'arm_steel', 'boarder', 'cell', 'chart', 'crate', 'cruiser', 'dart', 'fighter', 'fighter_charter', 'fighter_drifters', 'fighter_wardens', 'freighter', 'freighter_charter', 'freighter_drifters', 'freighter_wardens', 'frigate', 'frigate_blueprint', 'guard', 'gunboat', 'gunboat_charter', 'gunboat_drifters', 'gunboat_wardens', 'interceptor', 'mod_armor', 'mod_bay', 'mod_emit', 'mod_heavy', 'mod_rockets', 'part', 'pod', 'rock0', 'rock1', 'rock2', 'rocket', 'station_charter', 'station_crew', 'station_drifters', 'station_free', 'station_pirate', 'station_wardens', 'turret_guard', 'turret_pulse', 'wreck', 'wreck_freighter', 'wreck_gunboat'];
+  const grid = document.getElementById('grid');
+  const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  const same = (a, b) => {
+    if (!a || !b || a.width !== b.width || a.height !== b.height) return false;
+    const d = (i) => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; };
+    const x = d(a), y = d(b);
+    for (let k = 0; k < x.length; k++) if (x[k] !== y[k]) return false;
+    return true;
+  };
+  (async () => {
+    for (const name of NAMES) {
+      const [old, now] = await Promise.all([load('../../../assets/legacy/flat-2026-11-28/' + name + '.png'), load('../../../assets/sprites/' + name + '.png')]);
+      const item = document.createElement('div');
+      item.className = 'item';
+      const pair = document.createElement('div');
+      pair.className = 'pair';
+      const show = (img, label) => {
+        if (!img) return;
+        const f = document.createElement('figure');
+        img.style.width = img.width * 3 + 'px';
+        img.alt = name + ', ' + label;
+        const cap = document.createElement('figcaption');
+        cap.textContent = label;
+        f.append(img, cap);
+        pair.append(f);
+      };
+      if (same(old, now)) show(old, 'oförändrad');
+      else (show(old, 'gammal'), show(now, 'ny'));
+      const n = document.createElement('div');
+      n.className = 'name';
+      n.textContent = name;
+      item.append(pair, n);
+      grid.append(item);
+    }
+  })();
+}
+</script>
+<script type="module" src="../../../src/playtest-start.js"></script>
+</body>
+</html>

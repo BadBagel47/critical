@@ -15,6 +15,7 @@ import { CREW, PIRATE, enemies } from '../sim/sides.js';
 import { drawFlame, steering, FLAME_ION, FLAME_FIRE } from './flames.js';
 import { drawStar, drawHaze, starLight, glareLight } from './system.js';
 import { currentSector } from '../sim/sectors.js';
+import { glLightOn, lightSpaceGL } from './gl-light.js';
 
 // Three layers of stars that move at different speeds, always the same ones.
 const STARS = (() => {
@@ -79,11 +80,14 @@ export function drawStars(ctx, cam, fx = null, sector = 0) {
 // Shots are coloured by who fired them: the crew, its Darts, the pirates, and everyone else.
 const BOLT_COL = {
   crew: COL.ochre,
+  // The ion gun's bolts (F-081).
+  ion: ['#2c2060', '#5b44c8', '#a690ff', '#ffffff'],
   dart: COL.ion,
   pirate: COL.acid,
   other: [COL.steel[1], COL.steel[2], COL.steel[3], '#ffffff'],
 };
-const boltKind = (b) => (b.side === CREW ? (b.small ? 'dart' : 'crew') : b.side === PIRATE ? 'pirate' : 'other');
+const boltKind = (b) =>
+  b.ion ? 'ion' : b.side === CREW ? (b.small ? 'dart' : 'crew') : b.side === PIRATE ? 'pirate' : 'other';
 function drawBolt(ctx, b) {
   const k = b.small ? 0.6 : 1;
   const col = BOLT_COL[boltKind(b)];
@@ -402,7 +406,8 @@ function drawArrows(ctx, font, state, cam) {
 }
 
 // ---------- light in space ----------
-// A light brightens the hulls and stars near it and leaves black space black.
+// A light brightens the hulls and stars near it and leaves black space black. Where the graphics card draws the
+// light (F-295) the lights go to it as a list; otherwise each is painted here.
 function shine(ctx, x, y, r, rgb, power) {
   if (power <= 0.01) return;
   const g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -414,30 +419,29 @@ function shine(ctx, x, y, r, rgb, power) {
   ctx.fill();
 }
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',');
-function drawSpaceLights(ctx, state, env, near) {
+// The lights in space that fall on something, in the world's own measure.
+export function spaceLights(state, env, near) {
+  const out = [];
+  const add = (x, y, r, rgb, power) => power > 0.01 && out.push({ x, y, r, rgb, power });
   const ship = state.ship;
-  ctx.save();
-  ctx.globalCompositeOperation = 'color-dodge';
-  for (const b of state.bolts)
-    if (near(b, 40)) shine(ctx, b.x, b.y, b.small ? 22 : 34, rgbOf(BOLT_COL[boltKind(b)][2]), 0.5);
-  for (const r of state.rockets) shine(ctx, r.x, r.y, 34, rgbOf(COL.ember[2]), 0.5);
-  for (const f of state.fx)
-    if (f.type === 'boom') shine(ctx, f.x, f.y, f.size * 3, '255,214,150', 0.8 * (1 - f.t / f.dur));
+  for (const b of state.bolts) if (near(b, 40)) add(b.x, b.y, b.small ? 22 : 34, rgbOf(BOLT_COL[boltKind(b)][2]), 0.5);
+  for (const r of state.rockets) add(r.x, r.y, 34, rgbOf(COL.ember[2]), 0.5);
+  for (const f of state.fx) if (f.type === 'boom') add(f.x, f.y, f.size * 3, '255,214,150', 0.8 * (1 - f.t / f.dur));
   // Engines light up what is behind them.
   const th = Math.max(0, ship.throttle);
   if (th > 0.02 && !ship.docked) {
     const p = toWorld(ship, { x: 0, y: 56 });
-    shine(ctx, p.x, p.y, 26 + th * 24, rgbOf(COL.ion[2]), 0.2 + th * 0.25);
+    add(p.x, p.y, 26 + th * 24, rgbOf(COL.ion[2]), 0.2 + th * 0.25);
   }
   for (const t of steering(ship)) {
     const p = toWorld(ship, { x: t.x, y: t.y + t.way * 3 });
-    shine(ctx, p.x, p.y, 14 + t.power * 10, rgbOf(COL.ion[2]), 0.25 + t.power * 0.3);
+    add(p.x, p.y, 14 + t.power * 10, rgbOf(COL.ion[2]), 0.25 + t.power * 0.3);
   }
   for (const v of state.vessels) {
     if (!near(v, 110)) continue;
     for (const g of lookOf(v).glow) {
       const p = toWorld(v, g);
-      shine(ctx, p.x, p.y, 16 + g.r * 5, rgbOf(v.side === PIRATE ? COL.ember[2] : COL.ion[2]), 0.45);
+      add(p.x, p.y, 16 + g.r * 5, rgbOf(v.side === PIRATE ? COL.ember[2] : COL.ion[2]), 0.45);
     }
   }
   // The lights on a station's docking arms fall on the station itself, in the colour that says how it
@@ -445,13 +449,19 @@ function drawSpaceLights(ctx, state, env, near) {
   for (const t of state.things) {
     if (t.kind === 'pod' && near(t, 40)) {
       const lamp = podLamp(t, state.time + (t.id % 7) * 0.13);
-      if (lamp) shine(ctx, t.x, t.y, 30, rgbOf(lamp), 0.5);
+      if (lamp) add(t.x, t.y, 30, rgbOf(lamp), 0.5);
     }
     if (t.kind !== 'station' || !near(t, 300)) continue;
     const { color, tips } = armLights(t, env);
     if (color === '#1c1c28') continue;
-    for (const p of tips) shine(ctx, p.x, p.y, 58, rgbOf(color), 0.5);
+    for (const p of tips) add(p.x, p.y, 58, rgbOf(color), 0.5);
   }
+  return out;
+}
+function drawSpaceLights(ctx, lights) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'color-dodge';
+  for (const l of lights) shine(ctx, l.x, l.y, l.r, l.rgb, l.power);
   ctx.restore();
 }
 
@@ -490,9 +500,12 @@ function drawShadow(ctx, state, v, env) {
   ctx.restore();
 }
 
+// `view.zoom`, when given, draws space nearer or further than the game does, as the second screen does for a wide
+// view of a fight (F-137); it then leaves out the arrows at the edges, which are the players' own.
 export function drawSpace(ctx, state, view, assets) {
   const { img, font } = assets;
   const cam = view.cam;
+  const zoom = view.zoom || ZOOM;
   const ship = state.ship;
   const fx = view.fx;
   const post = playerById(state, view.playerId).post;
@@ -506,7 +519,7 @@ export function drawSpace(ctx, state, view, assets) {
   drawStars(ctx, cam, fx, state.sector);
   ctx.save();
   ctx.translate(VIEW_W / 2 + (fx ? fx.offset.x : 0), VIEW_H / 2 + (fx ? fx.offset.y : 0));
-  ctx.scale(ZOOM, ZOOM);
+  ctx.scale(zoom, zoom);
   ctx.translate(-cam.x, -cam.y);
   // Where a pixel of space does not cover a whole number of pixels on the screen, the pictures are smoothed.
   // Otherwise some of their pixels would be drawn wider than others, and they would shimmer as they move.
@@ -514,7 +527,7 @@ export function drawSpace(ctx, state, view, assets) {
   ctx.imageSmoothingEnabled = !even;
   ctx.imageSmoothingQuality = 'high';
   const near = (o, margin) =>
-    Math.abs(o.x - cam.x) < VIEW_W / 2 / ZOOM + margin && Math.abs(o.y - cam.y) < VIEW_H / 2 / ZOOM + margin;
+    Math.abs(o.x - cam.x) < VIEW_W / 2 / zoom + margin && Math.abs(o.y - cam.y) < VIEW_H / 2 / zoom + margin;
   if (currentSector(state).star) drawStar(ctx, cam, state.time, state.sector);
   for (const t of state.things) {
     const look = THING_LOOK[t.kind];
@@ -556,10 +569,21 @@ export function drawSpace(ctx, state, view, assets) {
   for (const b of state.bolts) drawBolt(ctx, b);
   for (const r of state.rockets) drawRocket(ctx, r, img);
   for (const f of state.fx) drawEffect(ctx, f);
-  if (view.lights) drawSpaceLights(ctx, state, env, near);
+  const lights = view.lights ? spaceLights(state, env, near) : [];
+  const gpu = view.lights && glLightOn();
+  if (!gpu) drawSpaceLights(ctx, lights);
   drawHaze(ctx, state, cam, state.time);
   ctx.restore();
+  // The graphics card lights the whole of space at once, and makes what is bright glow (F-295).
+  if (gpu) {
+    const ox = VIEW_W / 2 + (fx ? fx.offset.x : 0) - cam.x * zoom,
+      oy = VIEW_H / 2 + (fx ? fx.offset.y : 0) - cam.y * zoom;
+    lightSpaceGL(
+      ctx,
+      lights.map((l) => ({ ...l, x: l.x * zoom + ox, y: l.y * zoom + oy, r: l.r * zoom })),
+    );
+  }
   ctx.imageSmoothingEnabled = false;
-  drawArrows(ctx, font, state, cam);
+  if (!view.zoom) drawArrows(ctx, font, state, cam);
   return dock;
 }

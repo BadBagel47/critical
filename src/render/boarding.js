@@ -20,7 +20,8 @@ import { DECK } from '../sim/base.js';
 import { drawFigure } from './figures.js';
 import { ROLE_NAME, shownPurse } from '../sim/purses.js';
 import { drawBoarderHud, drawHunters, drawPlaceLine, drawPlan, drawVisitorHud } from './inside-hud.js';
-import { drawBeacons, drawGlows, lightsOf, lockdownFilter } from './inside-light.js';
+import { beaconLights, drawBeacons, drawGlows, lightsOf, lockdownFilter, movingLights } from './inside-light.js';
+import { glLightOn, shadeGL, LIT } from './gl-light.js';
 import {
   drawConsoles,
   drawDesk,
@@ -146,13 +147,21 @@ function drawFloor(ctx, state, place, me, assets, fx, origin) {
       carrying: a.carry.length > 0,
     });
   }
+  // The turning lights of an alarm are lights of their own with the new light (found 2026-11-30): they light the floor
+  // and the walls, in the dark with the other lights, and in a lit base on their own. Without it they are drawn over.
+  // A lit place is lit by the new light too, with the lights that come and go (shots, blasts, flares), so that they
+  // light it up as they do in the dark (found 2026-11-30).
+  const off = fx ? fx.offset : { x: 0, y: 0 };
+  const gpu = glLightOn();
+  const beams = gpu ? beaconLights(it, state.time) : [];
+  let lit = false;
   if (it.dark) {
-    const off = fx ? fx.offset : { x: 0, y: 0 };
-    shade(ctx, it, origin.x + off.x, origin.y + off.y, lightsOf(state, place, it, style, origin));
+    lit = shade(ctx, it, origin.x + off.x, origin.y + off.y, [...lightsOf(state, place, it, style, origin), ...beams]);
     drawGlows(ctx, state, it, style, origin);
-  }
-  lockdownFilter(ctx, place, it, origin);
-  drawBeacons(ctx, it, state.time, origin);
+  } else if (gpu)
+    lit = shadeGL(ctx, it, origin.x + off.x, origin.y + off.y, [...movingLights(state, it), ...beams], LIT);
+  lockdownFilter(ctx, place, it, origin, lit);
+  drawBeacons(ctx, it, state.time, origin, lit);
   // What is drawn from here on is not dimmed by the dark.
   drawWatch(ctx, font, state, it, me);
   ctx.fillStyle = COL.ember[2];
