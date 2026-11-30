@@ -21,7 +21,8 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 **B** – strong model, high level – Varierade insidor och figurer
 - F-305 – Mer varierade inomhusmiljöer
 - F-306 – Olika utseende för varje sorts vakt och för spelarnas roller
-- Fråga VI1: Hur ser rollerna ut? Rekommendation: samma figur i rollens färg, Captain blå, Gunner orange och Engineer grön, med något eget som syns ovanifrån.
+- Besked 2026-11-30: VI1 samma figur i rollens färg med något eget som syns ovanifrån. VI2: vraken, golv och väggar, inredningen och planlösningen känns alla likadana. VI3: en designskiss först, som artefakt.
+- Designskiss 2026-11-30: docs/design/prototypes/interiors-v2.html (D-308), med rollerna, vakterna, samma rum hos olika sidor, vad som har hänt i vraken och sorters planlösning. Väntar på att användaren tittar.
 
 **C** – strong model, high level – Sällsynta skepp
 - F-070 – Lägg in Juggernauten enligt vald design, som tungt och långsamt krigsskepp på patrull hos faktioner och mycket sällan som pirat
@@ -422,3 +423,4 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 | B-304 | Med strömmen ute är de släckta lamporna mörka och nödlamporna orange, så att ingen lampa ser ut att lysa utan att ge ljus | 2026-11-28 |
 | B-305 | Konsoler ställs på den ruta i rummet som har mest golv runt sig, nära mitten, med golv på alla fyra sidor (R-1290) | 2026-11-28 |
 | D-307 | Designskiss av nya skepp (F-039, F-304): docs/design/prototypes/ships.html med bilderna från docs/design/tools/ships3.py. Interceptorn som redan är ritad, och sex nya: eskortkorvett, bepansrad kurir, minläggare, bärgare, tankfartyg och torpedbåt, med vad varje post gör och planritningar för de fem som kan bordas | 2026-11-28 |
+| D-308 | Designskiss av insidor och figurer (F-305, F-306): docs/design/prototypes/interiors-v2.html, som ritar allt själv och också är en artefakt. Bordarna efter roll, vakterna efter sort, besättningens kvarter hos varje sida, fyra saker som kan ha hänt i ett vrak och fyra sorters planlösning | 2026-11-30 |
