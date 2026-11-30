@@ -214,9 +214,13 @@ try {
   check(true, 'DEE hosts when ELI is gone');
   await eli.goto(base + '#room=' + code2);
   await eli.reload();
-  await eli.waitForFunction(() => window.__critical.online && window.__critical.online.ready, null, {
-    timeout: 20000,
-  });
+  await eli.waitForFunction(
+    () => window.__critical && window.__critical.online && window.__critical.online.ready,
+    null,
+    {
+      timeout: 20000,
+    },
+  );
   await eli.waitForTimeout(1500);
   const back = await at(eli, () => {
     const c = window.__critical;
