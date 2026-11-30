@@ -197,7 +197,7 @@ function captainGuns(game) {
   }
   return {
     aim: { x: view.cam.x + (m.x - VIEW_W / 2) / ZOOM, y: view.cam.y + (m.y - VIEW_H / 2) / ZOOM },
-    fire: (m.down && !game.overAction) || keys.down('Space'),
+    fire: pulled(game) || keys.down('Space'),
     weapon: m.wheel > 0 ? 1 : m.wheel < 0 ? -1 : null,
   };
 }
@@ -219,7 +219,7 @@ function gunnerInput(game, out) {
   if (locked) aim = { x: locked.x, y: locked.y };
   out.gunner = {
     aim,
-    fire: (m.down && !game.overAction) || keys.down('Space') || keys.pad.rt > 0.5 || st.fire || !!locked,
+    fire: pulled(game) || keys.down('Space') || keys.pad.rt > 0.5 || st.fire || !!locked,
     // Q goes round the weapons, and the wheel goes either way (R-1239).
     weapon:
       keys.hit('KeyQ') || keys.mouse.wheel > 0 ? 1 : keys.hit('PadPrevWeapon') || keys.mouse.wheel < 0 ? -1 : null,
@@ -456,7 +456,7 @@ function awayInput(game, out) {
     mx,
     my,
     aim,
-    fire: (m.down && !game.overAction) || keys.down('Space') || keys.pad.rt > 0.5 || st.fire,
+    fire: pulled(game) || keys.down('Space') || keys.pad.rt > 0.5 || st.fire,
     grenade: keys.hit('KeyG') || m.rightClicked ? lob : null,
     flare: keys.hit('KeyQ') ? lob : null,
     // R or the mouse wheel changes between the rifle and the tranq gun (F-285).
@@ -650,6 +650,37 @@ export function buttonsOf(game) {
   ];
 }
 
+// The mouse button, or a finger, holds the trigger: only a press that began on the game itself, not one that a menu,
+// a card or a button took, and not while the pointer rests on a button (B-314).
+const pulled = (game) => game.keys.mouse.down && !game.keys.mouse.taken && !game.overAction;
+
+// Something lies over the game and takes the clicks: the story's card or log, the help, the pause, a lost game or
+// the card of a won one (R-1293, B-313). The buttons under it are not pressed, and a press that began on it is
+// not a shot (B-314).
+export function covered(game) {
+  const { state, view } = game;
+  if (!view.started) return false;
+  return !!(
+    state.paused ||
+    state.over ||
+    view.help ||
+    view.log ||
+    storyCard(game) !== null ||
+    (state.won && !view.wonSeen)
+  );
+}
+
+// Modes where a press of the mouse is meant for the game, to shoot or to aim. Anywhere else it works a panel.
+const PLAYING = new Set([...POSTS, 'crew', 'away']);
+// Once a frame, after the screens have had the input and before the game takes it: a press that began on a menu,
+// a card or a button, or on a panel, is kept from the game for as long as it is held (B-314). `fresh` says the
+// button went down this frame.
+export function claimPresses(game, mode, fresh) {
+  const { keys } = game;
+  if (fresh && (game.overCard || game.overAction || !PLAYING.has(mode))) keys.mouse.taken = true;
+  if (game.overCard || !PLAYING.has(mode)) keys.take('Space', 'Enter', 'NumpadEnter');
+}
+
 // What this player asks the game for in one step. See crewCommands in sim/players.js.
 export function playerInput(game) {
   const { keys, state } = game;
@@ -658,6 +689,8 @@ export function playerInput(game) {
   // In the menu the keys work the menu, and the player's post keeps running as it was set.
   if (mode === 'menu') return out;
   if (keys.hit('KeyP', 'Escape')) out.pause = true;
+  // A click or a tap on the pause goes on, the same as P (B-313).
+  else if (state.paused && !state.over && keys.mouse.clicked) out.pause = true;
   if (state.paused || state.over) return out;
   game.me = playerById(state, game.view.playerId);
   const screen = SCREENS[mode];
@@ -687,10 +720,7 @@ function storyKeys(game) {
   // What lies over the game takes the clicks, so that none of them shoots or presses a button under it. A click
   // closes the log and goes on from a card, the same as its key (R-1293). A tap is a click.
   const clicked = keys.mouse.clicked;
-  if (view.log || storyCard(game) !== null) {
-    game.overCard = true;
-    keys.mouse.clicked = false;
-  }
+  if (view.log || storyCard(game) !== null) keys.mouse.clicked = false;
   if (view.log) {
     if (clicked) view.log = false;
     return;
@@ -754,8 +784,12 @@ export function sentView(game, mode) {
 // Keys that only change what is shown, and never reach the game.
 export function viewKeys(game, mode) {
   const { keys, state, view } = game;
-  game.overCard = false;
   if (keys.hit('KeyH')) view.help = !view.help;
+  // A click closes the help as well (B-313).
+  if (view.help && keys.mouse.clicked) {
+    view.help = false;
+    keys.mouse.clicked = false;
+  }
   if (keys.hit('KeyN')) toast(view, state, toggleMute() ? 'SOUND OFF' : 'SOUND ON', COL.text, 2);
   if (mode === 'title' || mode === 'menu') return;
   storyKeys(game);
@@ -765,7 +799,6 @@ export function viewKeys(game, mode) {
     return;
   }
   if (state.won && !view.wonSeen && !state.over) {
-    game.overCard = true;
     if (keys.hit('Enter', 'NumpadEnter') || keys.mouse.clicked) view.wonSeen = true;
     keys.mouse.clicked = false;
   }
@@ -837,7 +870,7 @@ export function drawScreen(game, mode, t) {
     drawOverlay(ctx, font, 'THE MAW IS CLEAR', lines, COL.acid[2]);
   }
   if (state.paused && !state.over) {
-    drawOverlay(ctx, font, 'PAUSED', [`PAUSED BY ${state.pausedBy}`, '', 'PRESS P TO RESUME'], COL.text);
+    drawOverlay(ctx, font, 'PAUSED', [`PAUSED BY ${state.pausedBy}`, '', 'PRESS P OR CLICK TO RESUME'], COL.text);
   }
   drawActions(ctx, game, mode, screen.pad);
   if (keys.touch && keys.touchLayer) drawTouch(ctx, font, keys.touchLayer, keys);

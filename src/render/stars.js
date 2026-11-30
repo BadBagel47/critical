@@ -175,7 +175,8 @@ function drawPanel(ctx, font, state, view, mouse) {
         ? 'THE ENGINEER SENDS PROBES'
         : 'ONLY THE CAPTAIN (1) CAN START A JUMP';
   font.draw(ctx, note, left, 300, post === 'captain' ? COL.captain : post === 'engineer' ? COL.engineer : COL.faint);
-  font.draw(ctx, 'J  CLOSE    M  SYSTEM MAP', VIEW_W - 12, 344, COL.dim, { align: 'r' });
+  // J closes the star map, on the button beside this (B-313).
+  font.draw(ctx, 'M  SYSTEM MAP', VIEW_W - 76, 346, COL.dim, { align: 'r' });
 }
 
 // The regions (F-278): faint lines out from the sanctuary between them, and their names. Everyone knows them, so

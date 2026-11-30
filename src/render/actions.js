@@ -155,11 +155,11 @@ ICON.panel = [
   '..#######..',
 ];
 
-const KEY_NAME = { KeyE: 'E', KeyF: 'F', KeyQ: 'Q', KeyC: 'C', KeyV: 'V', KeyB: 'B' };
+const KEY_NAME = { KeyE: 'E', KeyF: 'F', KeyQ: 'Q', KeyC: 'C', KeyV: 'V', KeyB: 'B', KeyM: 'M', KeyJ: 'J', KeyI: 'I' };
 // How the player is playing right now: 'touch', 'pad' or 'keys'.
 const styleOf = (keys) => (keys.touch ? 'touch' : keys.pad.used ? 'pad' : 'keys');
 // Where the lowest button ends: above the HUD in space and inside, and at the bottom edge beside a panel.
-const FLOOR = { lock: 354, shop: 354, jobs: 354 };
+const FLOOR = { lock: 354, shop: 354, jobs: 354, stores: 354, map: 358, stars: 358 };
 // The Engineer's own screen has its free corner lower down than the view of space has.
 const floorOf = (game, mode) => (mode === 'engineer' && game.view.engOpen ? 354 : FLOOR[mode] || 322);
 

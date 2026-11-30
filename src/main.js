@@ -13,7 +13,18 @@ import { AUTO, listSaves, latestSlot, readSlot, writeSlot, packSave, parseSave, 
 import { sceneOf, foundOutFor } from './scene.js';
 import { updateMusic } from './music.js';
 import { starPicturesPerSecond } from './render/system.js';
-import { createView, settle, playerInput, viewKeys, drawScreen, buttonsOf, drawsPointer, SCREENS } from './screens.js';
+import {
+  createView,
+  settle,
+  playerInput,
+  viewKeys,
+  claimPresses,
+  covered,
+  drawScreen,
+  buttonsOf,
+  drawsPointer,
+  SCREENS,
+} from './screens.js';
 import { createState } from './sim/state.js';
 import { tryBoard } from './sim/boarding.js';
 import { step, stepPlayers } from './sim/step.js';
@@ -288,6 +299,7 @@ game.actions = {
   },
 };
 
+const LOSS_CLICK_MS = 1500;
 // What R does once the ship is lost. A hardcore run is over for good and takes its saves with it.
 // Otherwise the last save is loaded, and without one a new game starts.
 function planAfterLoss() {
@@ -295,13 +307,13 @@ function planAfterLoss() {
   if (state.hardcore) {
     clearRun(game.storage, state.seed);
     refreshSaves();
-    return { line: 'HARDCORE  ·  THIS RUN IS OVER  ·  PRESS R FOR THE TITLE SCREEN', go: game.actions.quit };
+    return { line: 'HARDCORE  ·  THIS RUN IS OVER  ·  PRESS R OR CLICK FOR THE TITLE SCREEN', go: game.actions.quit };
   }
   const latest = latestSlot(game.saves);
-  if (latest) return { line: 'PRESS R TO LOAD THE LAST SAVE', go: () => load(latest) };
+  if (latest) return { line: 'PRESS R OR CLICK TO LOAD THE LAST SAVE', go: () => load(latest) };
   const computer = state.computer ? { ...state.computer.allowed } : undefined;
   return {
-    line: 'PRESS R TO TRY AGAIN',
+    line: 'PRESS R OR CLICK TO TRY AGAIN',
     go: () => game.actions.newGame({ test: state.test, size: state.size, computer }),
   };
 }
@@ -487,13 +499,20 @@ function frame(now) {
   const mode = settle(game);
   keys.pollPad(SCREENS[mode].pad, !!SCREENS[mode].cursor, dt);
   touchFrame(mode);
-  viewKeys(game, mode);
+  const fresh = keys.mouse.clicked;
+  // What lies over the game takes the clicks, before the buttons under it would (R-1293, B-314).
+  game.overCard = covered(game);
   game.me = game.view.started ? playerById(game.state, game.view.playerId) : null;
   pressActions(game, mode);
+  viewKeys(game, mode);
   if (mode === 'title' || mode === 'menu') menuInput(game);
+  claimPresses(game, mode, fresh);
   if (game.view.started) {
-    if (game.state.over && !game.loss) game.loss = planAfterLoss();
-    if (game.loss && keys.hit('KeyR') && mode !== 'menu') game.loss.go();
+    if (game.state.over && !game.loss) game.loss = { ...planAfterLoss(), at: now };
+    // A click or a tap does what R does, once the loss has been seen a moment, so that the shots of the fight that
+    // was lost do not go on to it (B-313).
+    const clickGo = keys.mouse.clicked && game.loss && now - game.loss.at > LOSS_CLICK_MS;
+    if (game.loss && (keys.hit('KeyR') || clickGo) && mode !== 'menu') game.loss.go();
     else runGame(dt);
   }
   ctx.setTransform(scale, 0, 0, scale, 0, 0);

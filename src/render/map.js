@@ -356,7 +356,8 @@ function drawSidePanel(ctx, font, state, post, mouse, hostiles) {
     const text = `${hostiles} ${hostiles === 1 ? 'HOSTILE' : 'HOSTILES'} IN SIGHT`;
     label(ctx, font, left, 324, text, { fg: COL.ember[2], border: COL.ember[0] });
   }
-  font.draw(ctx, 'J  STAR MAP    M  CLOSE', VIEW_W - 12, 344, COL.dim, { align: 'r' });
+  // M closes the map, on the button beside this (B-313).
+  font.draw(ctx, 'J  STAR MAP', VIEW_W - 76, 346, COL.dim, { align: 'r' });
 }
 
 // Where the story's step is in this system (D-052): the signal to fly to, the wreck to search or the ship to

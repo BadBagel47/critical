@@ -92,12 +92,16 @@ export function createInput(canvas) {
     // Keys held by a finger on a touch button (touch.js).
     held: new Set(),
     pressed: new Set(),
+    // Keys that a menu or a card took when they were pressed. They do nothing more until they are let go, so that
+    // the press that closes a card is not also a shot (B-314). `mouse.taken` is the same for the mouse button.
+    taken: new Set(),
     // The player uses a touch screen: the last press came from a finger, or the device has no mouse.
     touch: !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches),
     mouse: {
       x: VIEW_W / 2,
       y: VIEW_H / 2,
       down: false,
+      taken: false,
       clicked: false,
       rightClicked: false,
       shift: false,
@@ -179,9 +183,21 @@ export function createInput(canvas) {
     { passive: false },
   );
   input.down = (...codes) =>
-    codes.some((c) => input.keys.has(c) || input.padKeys.has(c) || input.virtual.has(c) || input.held.has(c));
+    codes.some(
+      (c) =>
+        !input.taken.has(c) && (input.keys.has(c) || input.padKeys.has(c) || input.virtual.has(c) || input.held.has(c)),
+    );
+  // Something other than the game took these keys, if they are held: see `taken`.
+  input.take = (...codes) => {
+    for (const c of codes) if (input.down(c)) input.taken.add(c);
+  };
   input.hit = (...codes) => codes.some((c) => input.pressed.has(c));
   input.endFrame = () => {
+    if (!input.mouse.down) input.mouse.taken = false;
+    for (const c of input.taken) {
+      if (!input.keys.has(c) && !input.padKeys.has(c) && !input.virtual.has(c) && !input.held.has(c))
+        input.taken.delete(c);
+    }
     input.pressed.clear();
     input.mouse.clicked = false;
     input.mouse.rightClicked = false;
