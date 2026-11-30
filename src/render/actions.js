@@ -159,7 +159,7 @@ const KEY_NAME = { KeyE: 'E', KeyF: 'F', KeyQ: 'Q', KeyC: 'C', KeyV: 'V', KeyB: 
 // How the player is playing right now: 'touch', 'pad' or 'keys'.
 const styleOf = (keys) => (keys.touch ? 'touch' : keys.pad.used ? 'pad' : 'keys');
 // Where the lowest button ends: above the HUD in space and inside, and at the bottom edge beside a panel.
-const FLOOR = { lock: 354, shop: 354 };
+const FLOOR = { lock: 354, shop: 354, jobs: 354 };
 // The Engineer's own screen has its free corner lower down than the view of space has.
 const floorOf = (game, mode) => (mode === 'engineer' && game.view.engOpen ? 354 : FLOOR[mode] || 322);
 
@@ -199,6 +199,11 @@ export function pressActions(game, mode) {
   keys.virtual.clear();
   game.overAction = false;
   if (!game.view.started) return;
+  // Under the story's card or log, or the card of a won game, the buttons are not there to be pressed (R-1293).
+  if (game.overCard) {
+    game.overAction = true;
+    return;
+  }
   for (const b of actionButtons(game, mode)) {
     if (!within(keys.mouse, b)) continue;
     game.overAction = true;

@@ -66,7 +66,7 @@ test('R-1171: I opens the stores on board, and closes them', () => {
   const s = createState(1);
   const view = createView({ mouse: { x: 0, y: 0 } });
   view.started = true;
-  const keys = { hit: (...c) => c.includes('KeyI') };
+  const keys = { hit: (...c) => c.includes('KeyI'), mouse: { clicked: false } };
   viewKeys({ keys, state: s, view }, 'captain');
   assert.equal(view.panel, 'stores');
   assert.equal(view.shop.mode, 'stores');

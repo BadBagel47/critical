@@ -182,7 +182,8 @@ export function actionsOf(game, mode) {
   const { state, me } = game;
   if (!me || state.paused || state.over) return [];
   if (mode === 'lock') return [use('back', 'STEP AWAY', 'BACK', { main: false })];
-  if (mode === 'shop' || mode === 'mainframe') return [use('back', 'CLOSE', 'CLOSE', { main: false })];
+  if (mode === 'shop' || mode === 'mainframe' || mode === 'jobs')
+    return [use('back', 'CLOSE', 'CLOSE', { main: false })];
   if (mode === 'away') return away(state, me);
   if (mode !== 'crew' && !POSTS.includes(mode)) return [];
   const list = onBoard(state, me);
