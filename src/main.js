@@ -4,6 +4,7 @@ import { setLightStill } from './render/gl-light.js';
 import { loadAssets } from './assets.js';
 import { createInput } from './input.js';
 import { createTouch } from './touch.js';
+import { createSmoother, movers } from './smooth.js';
 import { tabRects } from './render/hud.js';
 import { initAudio, isMuted } from './audio.js';
 import { readEvents, toast } from './events.js';
@@ -351,6 +352,18 @@ function runOnline(dt) {
   if (place && place.interior) updateInside(view.fx, place.interior, dt, real.paused);
 }
 
+// Drawing between two steps, so that a screen faster than the game's 60 steps a second shows something new in every
+// frame (src/smooth.js). Not online, where the guest's guess is a new copy each frame, and not in the still mode of
+// the screen tests.
+const smoother = createSmoother();
+function moversNow() {
+  const { state, view } = game;
+  const me = playerById(state, view.playerId);
+  const place = me && findThing(state, me.inside);
+  return movers(state, view.cam, place && place.interior ? place.interior : null);
+}
+const smoothing = () => !still && game.view.started && !game.online && !game.state.paused && !game.state.over;
+
 function runGame(dt) {
   if (game.online && game.online.active()) return runOnline(dt);
   const { state, view } = game;
@@ -359,6 +372,7 @@ function runGame(dt) {
   if (acc < STEP && (keys.pressed.size || keys.mouse.clicked || keys.mouse.rightClicked)) acc = STEP;
   let first = true;
   while (acc >= STEP) {
+    smoother.remember(moversNow());
     stepPlayers(state, { [view.playerId]: first ? playerInput(game) : heldInput() }, STEP);
     // The camera moves once for every step of the game, never more and never less. Moved once for every
     // frame instead, it would drift against the ship on frames with no step or with two, and at speed the
@@ -484,7 +498,10 @@ function frame(now) {
   }
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.imageSmoothingEnabled = false;
+  const smooth = smoothing();
+  if (smooth) smoother.apply(moversNow(), Math.min(1, acc / STEP));
   drawScreen(game, settle(game), now / 1000);
+  if (smooth) smoother.restore();
   if (meter && real > 0) drawMeter(now, real);
   if (game.online) drawOnline();
   // Where the game draws a sight of its own, the pointer of the system is hidden, so that there are not two.
