@@ -79,13 +79,15 @@ const COLUMNS = {
   jobs: () => ({ left: [btn('KeyE', 'CLOSE')], right: [] }),
   mainframe: () => ({ left: [btn('KeyE', 'CLOSE')], right: [] }),
 };
-// On board the ship and inside a place there is a way to the menu and the map at the top.
+// On board the ship and inside a place there is a way to the menu and the map at the top, and to the log and the
+// stores, which have no other way in on a touch screen (B-315). The stores are only on board.
+const ON_BOARD_TOP = [btn('KeyO', 'MENU'), btn('KeyM', 'MAP'), btn('KeyL', 'LOG'), btn('KeyI', 'STORES')];
 const TOP_BUTTONS = {
-  captain: [btn('KeyO', 'MENU'), btn('KeyM', 'MAP')],
-  gunner: [btn('KeyO', 'MENU'), btn('KeyM', 'MAP')],
-  engineer: [btn('KeyO', 'MENU'), btn('KeyM', 'MAP')],
-  crew: [btn('KeyO', 'MENU'), btn('KeyM', 'MAP')],
-  away: [btn('KeyO', 'MENU')],
+  captain: ON_BOARD_TOP,
+  gunner: ON_BOARD_TOP,
+  engineer: ON_BOARD_TOP,
+  crew: ON_BOARD_TOP,
+  away: [btn('KeyO', 'MENU'), btn('KeyL', 'LOG')],
 };
 
 // What there is on the screen in a mode: which sticks, and the buttons with where they are. Each button is
