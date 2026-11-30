@@ -37,7 +37,7 @@ export function drawStoryLog(ctx, font, state, view) {
   const width = Math.round(BOX.w * 0.58) - 28;
   drawMessages(ctx, font, state, view);
   font.draw(ctx, 'LOG', left, BOX.y + 10, COL.text, { scale: 2 });
-  font.draw(ctx, 'L  CLOSE', BOX.x + BOX.w - 14, BOX.y + 14, COL.dim, { align: 'r' });
+  font.draw(ctx, 'L OR CLICK  CLOSE', BOX.x + BOX.w - 14, BOX.y + 14, COL.dim, { align: 'r' });
   const log = storyLog(state);
   let y = BOX.y + 40;
   const line = (text, color = COL.dim) => {
@@ -157,7 +157,7 @@ export function drawStoryCard(ctx, font, state, index, mouse) {
     if (st.options && state.story.picks[st.index] !== undefined)
       radio.unshift(...st.options[state.story.picks[st.index]].radio);
     for (const r of radio) line(`RADIO  ${r.from}:  ${r.text}`, COL.ochre[2]);
-    font.draw(ctx, 'ENTER  GO ON', BOX.x + BOX.w - 14, BOX.y + BOX.h - 14, COL.dim, { align: 'r' });
+    font.draw(ctx, 'ENTER OR CLICK  GO ON', BOX.x + BOX.w - 14, BOX.y + BOX.h - 14, COL.dim, { align: 'r' });
   }
   return buttons;
 }

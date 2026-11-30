@@ -646,6 +646,7 @@ export function buttonsOf(game) {
     ...(screen.buttons ? screen.buttons(game) : []),
     ...actionButtons(game, mode),
     ...scanButtons(game).map(({ name, x, y, w, h }) => ({ name, x, y, w, h })),
+    ...overButtons(game, mode),
   ];
 }
 
@@ -676,38 +677,60 @@ const storyCard = (game) => {
 };
 function storyKeys(game) {
   const { keys, state, view } = game;
-  // The log has the side missions too, so it opens also in a game without a story (a test game).
-  if (!state.story) {
-    if (keys.hit('KeyL')) view.log = !view.log;
-    return;
-  }
-  if (view.storySeen === null) {
+  if (state.story && view.storySeen === null) {
     view.storySeen = state.story.done.length;
     if (state.story.at === 0)
       toast(view, state, 'SOMEONE IS WAITING FOR YOU AT THE SANCTUARY  ·  L  LOG', COL.captain, 6);
   }
+  // The log has the side missions too, so it opens also in a game without a story (a test game).
   if (keys.hit('KeyL')) view.log = !view.log;
-  if (view.log) return;
+  // What lies over the game takes the clicks, so that none of them shoots or presses a button under it. A click
+  // closes the log and goes on from a card, the same as its key (R-1293). A tap is a click.
+  const clicked = keys.mouse.clicked;
+  if (view.log || storyCard(game) !== null) {
+    game.overCard = true;
+    keys.mouse.clicked = false;
+  }
+  if (view.log) {
+    if (clicked) view.log = false;
+    return;
+  }
   const card = storyCard(game);
   if (card === null) return;
   const q = state.story;
   if (q.choosing && card === q.at) {
     const click =
-      keys.mouse.clicked &&
+      clicked &&
       view.storyButtons.find(
         (b) => keys.mouse.x >= b.x && keys.mouse.x < b.x + b.w && keys.mouse.y >= b.y && keys.mouse.y < b.y + b.h,
       );
     const k = keys.hit('Digit1') ? 0 : keys.hit('Digit2') ? 1 : click ? Number(click.name.slice(6)) : null;
     keys.pressed.delete('Digit1');
     keys.pressed.delete('Digit2');
-    if (click) keys.mouse.clicked = false;
     if (k !== null) game.actions.storyChoice(k);
     return;
   }
-  if (keys.hit('Enter', 'NumpadEnter', 'Space')) {
+  if (keys.hit('Enter', 'NumpadEnter', 'Space') || clicked) {
     view.storySeen++;
     for (const c of ['Enter', 'NumpadEnter', 'Space']) keys.pressed.delete(c);
   }
+}
+// Where a tap lands on what lies over the game, so that the touch layer takes it as a tap and not as a stick: the
+// whole box of the log or of a card, the options of a choice, and the whole screen of a won game (R-1293).
+const OVER = { x: 48, y: 22, w: VIEW_W - 96, h: VIEW_H - 44 };
+function overButtons(game, mode) {
+  const { state, view } = game;
+  if (!view.started || state.over || mode === 'title' || mode === 'menu') return [];
+  if (view.log) return [{ name: 'story.close', ...OVER }];
+  const card = storyCard(game);
+  if (card !== null) {
+    const choosing = state.story.choosing && card === state.story.at;
+    return choosing
+      ? view.storyButtons.map(({ name, x, y, w, h }) => ({ name, x, y, w, h }))
+      : [{ name: 'story.go', ...OVER }];
+  }
+  if (state.won && !view.wonSeen) return [{ name: 'won', x: 0, y: 0, w: VIEW_W, h: VIEW_H }];
+  return [];
 }
 function drawStory(game) {
   const { ctx, state, view, keys } = game;
@@ -731,6 +754,7 @@ export function sentView(game, mode) {
 // Keys that only change what is shown, and never reach the game.
 export function viewKeys(game, mode) {
   const { keys, state, view } = game;
+  game.overCard = false;
   if (keys.hit('KeyH')) view.help = !view.help;
   if (keys.hit('KeyN')) toast(view, state, toggleMute() ? 'SOUND OFF' : 'SOUND ON', COL.text, 2);
   if (mode === 'title' || mode === 'menu') return;
@@ -740,7 +764,11 @@ export function viewKeys(game, mode) {
     openPage(game, 'main');
     return;
   }
-  if (state.won && !view.wonSeen && keys.hit('Enter', 'NumpadEnter')) view.wonSeen = true;
+  if (state.won && !view.wonSeen && !state.over) {
+    game.overCard = true;
+    if (keys.hit('Enter', 'NumpadEnter') || keys.mouse.clicked) view.wonSeen = true;
+    keys.mouse.clicked = false;
+  }
   // Y sends what this player sees to the second screen for a while (F-137, VW2). Said only when one is open.
   if (keys.hit('KeyY')) {
     view.sent = { what: sentView(game, mode), playerId: view.playerId, by: view.playerId, until: Date.now() + SENT_MS };
@@ -805,7 +833,7 @@ export function drawScreen(game, mode, t) {
     drawOverlay(ctx, font, 'SHIP LOST', lines, COL.ember[2]);
   } else if (state.won && !view.wonSeen) {
     const score = `KILLS  ${state.kills}     ${pursesLine(state)}`;
-    const lines = ['THE PIRATE CRUISER IS DESTROYED', score, '', 'PRESS ENTER TO KEEP FLYING'];
+    const lines = ['THE PIRATE CRUISER IS DESTROYED', score, '', 'PRESS ENTER OR CLICK TO KEEP FLYING'];
     drawOverlay(ctx, font, 'THE MAW IS CLEAR', lines, COL.acid[2]);
   }
   if (state.paused && !state.over) {
