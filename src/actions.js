@@ -117,6 +117,8 @@ const LOOT_NAMES = {
   part: 'THE PART',
   survivor: 'THE SURVIVOR',
 };
+// The key that closes a panel that has a key of its own (B-313).
+const CLOSE_WITH = { map: 'KeyM', stars: 'KeyJ', radar: 'KeyE', stores: 'KeyI' };
 const DESK = { services: 'SERVICES', shipyard: 'SHIPYARD', armory: 'ARMORY', jobs: 'JOBS' };
 
 function away(state, me) {
@@ -184,6 +186,10 @@ export function actionsOf(game, mode) {
   if (mode === 'lock') return [use('back', 'STEP AWAY', 'BACK', { main: false })];
   if (mode === 'shop' || mode === 'mainframe' || mode === 'jobs')
     return [use('back', 'CLOSE', 'CLOSE', { main: false })];
+  // The panels opened with a key of their own close with the same key, and with this button for the mouse. A touch
+  // screen has its own button for them (touch.js) (B-313).
+  const shut = CLOSE_WITH[mode];
+  if (shut) return game.keys && game.keys.touch ? [] : [act('back', shut, 'CLOSE', 'CLOSE')];
   if (mode === 'away') return away(state, me);
   if (mode !== 'crew' && !POSTS.includes(mode)) return [];
   const list = onBoard(state, me);

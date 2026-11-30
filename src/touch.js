@@ -60,7 +60,13 @@ const COLUMNS = {
     right: [],
   }),
   away: () => ({
-    left: [btn('ShiftLeft', 'RUN', true), btn('KeyF', 'LAMP'), btn('KeyQ', 'FLARE'), btn('KeyX', 'DROP'), btn('KeyC', 'CHARGE')],
+    left: [
+      btn('ShiftLeft', 'RUN', true),
+      btn('KeyF', 'LAMP'),
+      btn('KeyQ', 'FLARE'),
+      btn('KeyX', 'DROP'),
+      btn('KeyC', 'CHARGE'),
+    ],
     right: [btn('KeyG', 'GRENADE'), btn('KeyR', 'SWAP'), btn('KeyT', 'TURRET')],
   }),
   // The panels are worked with taps; one button closes them.

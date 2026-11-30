@@ -83,7 +83,7 @@ test('inside a station the airlock and the desks offer themselves when the playe
   assert.deepEqual(names(s, 'away'), ['trade']);
   assert.equal(offered(s, 'away')[0].label, 'SERVICES');
   assert.deepEqual(names(s, 'shop'), ['back'], 'a panel can always be closed');
-  assert.deepEqual(names(s, 'map'), [], 'the map has its own buttons');
+  assert.deepEqual(names(s, 'map'), ['back'], 'the map closes with M or its own CLOSE button (R-1295)');
 });
 
 test('at a vault door the lock can be cut by holding, or blown with a charge', () => {
