@@ -10,13 +10,16 @@ Prioriterat för: användarens egen ordning: Playtest och onlineläget först, s
 Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går att prova, sedan butiken och uppgraderingarna, och först därefter ekonomins värden, eftersom priser kan sättas först när det finns saker att köpa. Ändrat igen 2026-11-16 (användaren): butiken först, sedan uppdragen. Butiken och standardbasen är byggda, så uppdragen är nästa. Användaren 2026-11-17: först uppdragsstrukturen och en uppdragstestare, sedan uppdragen och storyn (A). Strukturen och testaren är klara 2026-11-17 (D-274, F-275), och D-274 väntar på att användaren läser storys i testaren. Frågorna under varje grupp har fasta etiketter efter projektregeln om frågeserier, så de byter inte namn när grupperna får nya bokstäver (agentregler v1.10). Priserna i butiken är preliminära tills uppdragen finns, eftersom uppdragen blir den stora inkomsten och priserna sätts efter den.
 
 
-**A** – standard model, medium level – Allt med mus och pekskärm
+**A** – standard model, medium level – Bara avsiktliga skott
+- B-314 – Ett tryck som börjar på en meny, en ruta eller en knapp skjuter aldrig, så att skeppet bara skjuter när man menar det
+
+**B** – standard model, medium level – Allt med mus och pekskärm
 - B-313 – Gå igenom rutor och lägen som bara går med tangentbordet, så att allt går med bara musen eller fingrarna
 
-**B** – strong model, high level – Mjukare bild online
+**C** – strong model, high level – Mjukare bild online
 - F-312 – Samma mjuka bild på snabba skärmar för gästen i nätverksspel
 
-**C** – strong model, high level – Fler skepp att möta och borda
+**D** – strong model, high level – Fler skepp att möta och borda
 - F-039 – Fler skeppsklasser som fungerar olika, för mer variation
 - F-304 – Kunna gå ombord på fler sorters skepp och platser
 - Designskiss 2026-11-28: docs/design/prototypes/ships.html, sju skepp att välja bland (D-307).
@@ -24,70 +27,70 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - Fråga TK1: Vilken design får tankfartyget? Den första såg skör ut (användaren 2026-11-28). Rekommendation: B, tankarna i en tung ram.
 - Fråga SZ1: Hur slipper fregatten vara störst nästan jämt (användaren 2026-11-28)? Rekommendation: storleksklasser, där mellanklassen ritas om till fregattens storlek, gunboaten först, och stora skepp syns oftare.
 
-**D** – strong model, high level – Varierade insidor och figurer
+**E** – strong model, high level – Varierade insidor och figurer
 - F-305 – Mer varierade inomhusmiljöer
 - F-306 – Olika utseende för varje sorts vakt och för spelarnas roller
 - Besked 2026-11-30: VI1 samma figur i rollens färg med något eget som syns ovanifrån. VI2: vraken, golv och väggar, inredningen och planlösningen känns alla likadana. VI3: en designskiss först, som artefakt.
 - Designskiss 2026-11-30: docs/design/prototypes/interiors-v2.html (D-308), med rollerna, vakterna, samma rum hos olika sidor, vad som har hänt i vraken och sorters planlösning. Väntar på att användaren tittar.
 
-**E** – strong model, high level – Sällsynta skepp
+**F** – strong model, high level – Sällsynta skepp
 - F-070 – Lägg in Juggernauten enligt vald design, som tungt och långsamt krigsskepp på patrull hos faktioner och mycket sällan som pirat
 - F-086 – Namngivna unika skepp som dyker upp ibland, till exempel en känd pirat med prissumma
 - Fråga SS1: Hur ofta dyker Juggernauten upp? Rekommendation: högst en per omgång hos varje faktion, i de farligare systemen, och som pirat bara nära slutet.
 - Fråga SS2: Vad ger en namngiven pirat? Rekommendation: en prissumma och en unik del som loot, och en eller två sådana per omgång.
 
-**F** – strong model, high level – Värme – väntar på provspel ensam
+**G** – strong model, high level – Värme – väntar på provspel ensam
 - Besked 2026-11-21 (VÄ5): värmen väntar tills spelet fungerar ensam, efter provspel med skeppets dator (F-034) och Captains skott (F-291).
 - F-084 – Vapen och motorer blir varma och Engineer måste kyla, med uppgraderingar som kyler bättre, så att Engineer får mer att göra
 - Fråga VÄ1: Vad händer när något blir för varmt? Rekommendation: det stängs av en stund, vapnen slutar skjuta och motorerna tappar fart, men skrovet tar ingen skada.
 - Fråga VÄ2: Hur kyler Engineer? Rekommendation: med kraft till kylning i samma panel som kraften i dag, och med uppgraderingar som kyler bättre. En skiss först.
 
-**G** – strong model, high level – Missiler och raketer
+**H** – strong model, high level – Missiler och raketer
 - F-064 – Homing missiles som nytt vapen, raketer som släpper målet om de missar, och ammunition som köps på stationer. Båda kan träffa annat som ligger i banan
 - Fråga MI1: Är missiler och raketer två olika delar? Rekommendation: ja, två delar som köps för sig, med ammunition vid disken som raketerna i dag.
 
-**H** – strong model, high level – Kontakt med andra skepp
+**I** – strong model, high level – Kontakt med andra skepp
 - F-082 – Anropa skepp och stationer för att be om bränsle, muta eller kräva tribut, så att Captain får en ny uppgift
 - F-083 – Skepp i nöd som ber om bränsle eller reparation, så att det händer saker som inte är strid
 - D-071 – Eskorter som hyrs på stationer mot lön och tar enkla order, så att man kan få skydd
 - Fråga KO1: Hur anropar Captain? Rekommendation: en knapp när ett skepp eller en station är nära, med en kort lista att välja ur: be om bränsle, muta, kräva tribut.
 - Fråga KO2: Hur många eskorter kan man ha? Rekommendation: en åt gången, hyrd på baser.
 
-**I** – strong model, high level – Anomalier
+**J** – strong model, high level – Anomalier
 - F-053 – Områden i rymden som påverkar skeppet, till exempel där man flyger och skjuter långsammare eller tar skada
 - Fråga AN1: Vilka sorters anomalier först? Rekommendation: tre: ett fält där man flyger och skjuter långsammare, strålning som skadar skölden, och moln som stör sensorerna.
 - Fråga AN2: Syns de på stjärnkartan? Rekommendation: ja, när man har varit i systemet eller har systemradar.
 
-**J** – strong model, high level – En värld som förändras
+**K** – strong model, high level – En värld som förändras
 - F-087 – Händelser som ändrar världen: en station byter ägare, priser rör sig, en sektor blir farligare
 - F-119 – Faktioner i krig med varandra, så att det spelar roll vems uppdrag man tar
 - Fråga VF1: Hur ofta händer något i världen? Rekommendation: ungefär var tionde till femtonde minut, med ett meddelande när det händer.
 - Fråga VF2: Ska två faktioner vara i krig i varje omgång? Rekommendation: ja, ett krig per omgång, där uppdrag för den ena sänker anseendet hos den andra.
 
-**K** – strong model, high level – Ljudeffekter
+**L** – strong model, high level – Ljudeffekter
 - F-049 – Gå igenom ljudeffekterna, lägg till de som saknas och förbättra de som finns
 - Fråga LJ1: Görs ljuden som i dag, av spelets egen ljudmotor, eller som inspelade filer? Rekommendation: som i dag, så slipper vi licensfrågor och stora filer.
 
-**L** – strong model, high level – Visuella effekter och feedback
+**M** – strong model, high level – Visuella effekter och feedback
 - F-124 – Gå igenom allt som händer i spelet och se till att skärmen svarar tydligt på det, så att spelet känns mer levande och lättare att läsa
 - F-230 – Olika stjärnor i olika system, i färg och storlek, så att varje system känns eget
 - Fråga VE1: Ska skärmen skaka och blinka mer vid träffar? Rekommendation: lite mer, med ett val i menyn som stänger av skakningar och blixtar, av hänsyn till ljuskänsliga.
 
-**M** – strong model, high level – Förslag: ekonomi och belöningar
+**N** – strong model, high level – Förslag: ekonomi och belöningar
 - D-104 – Ta fram en översikt över hur belöningar, priser, händelser och anseende hänger ihop, så att världen går att balansera
 - D-097 – Ta fram en plan över vad olika skepp lämnar efter sig och hur ofta, så att lootet blir rimligt
 - Fråga EK1: Förslaget om ekonomin skrevs innan den nya världen, butiken och kassorna per roll. Ska det skrivas om innan du svarar på frågorna i det? Rekommendation: ja.
 
-**N** – strong model, high level – Svårare start och uppgraderingar som lönar sig
+**O** – strong model, high level – Svårare start och uppgraderingar som lönar sig
 - F-050 – Justera nivåerna för vapen, sköld, motorer och engineering, så att början känns svår och uppgraderingar blir värda pengarna
 - Fråga SV1: Ska nivåerna justeras först när ekonomin är bestämd? Rekommendation: ja, efter gruppen om ekonomi och belöningar, eftersom priserna och nivåerna hänger ihop.
 
-**O** – strong model, high level – Handel
+**P** – strong model, high level – Handel
 - F-068 – Varor som köps och säljs hos stationer med olika priser, ett lastrum som går att bygga ut och en priskarta, så att man kan tjäna pengar på att frakta
 - Fråga HA1: Var handlar man varor? Rekommendation: i en egen flik i butiken, med en priskarta på stjärnkartan.
 - Fråga HA2: Delar varorna lastrum med malmen? Rekommendation: ja, samma lastrum, som byggs ut.
 
-**P** – strong model, high level – Dialogporträtt (hör ihop med frågan VO4 om röster)
+**Q** – strong model, high level – Dialogporträtt (hör ihop med frågan VO4 om röster)
 - F-301 – Porträtt av karaktärerna som byts efter taggar i manuset, så att dialogen får ansikten som reagerar på det som sägs
 - Besked DP1 (2026-11-27): samma stil som spelets grafik, provad på en karaktär först.
 - Fråga DP2: Ska munnen röra sig när någon pratar? Rekommendation: ja, med en bild med öppen mun per uttryck, eftersom det ger mycket liv för lite jobb.
@@ -100,6 +103,7 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
+| B-314 | Skeppet skjuter ett skott som ingen menat. Användaren 2026-11-30: "Både när jag startar genom att trycka på new game eller på knappen i rutan vid dockning så skjuter skeppet ett skott. Gör en koll hur vi bara skjuter när det är avsiktligt". Undersökt 2026-11-30 utan ändringar, återskapat i automatisk webbläsare: ett klick på NEW GAME, ett klick på berättelsens ruta och mellanslag på rutan ger vardera ett skott. Orsak: skotten följer om musknappen (eller mellanslaget) är nedtryckt just nu, inte var trycket började. Klicket tas av menyn, rutan eller en knapp, men knappen hålls ofta nere en bråkdel av en sekund till, och när rutan eller knappen är borta räknas det som att man håller in avtryckaren. Samma sak bör hända med knappar som försvinner när de tryckts, som DOCK. Förslag: ett tryck som börjar på något annat än spelet (meny, ruta, knapp) skjuter aldrig, förrän knappen släppts och tryckts igen. Samma för mellanslag som stänger en ruta, och för pekskärm och handkontroll | Ej påbörjad |
 | B-259 | Markören blir väldigt långsam när fler skepp med aggro kommer in. Användaren 2026-11-16: "Behöver vi optimera?" Första mätning 2026-11-16, utan ändringar: spelets logik tar under 0,3 ms per steg även med 40 fientliga skepp, så det långsamma är troligen ritandet (ljus, skuggor, skott). I en automatisk webbläsare höll spelet 60 bilder i sekunden med 24 skepp, med en enstaka långsam bild. Det säger lite om en riktig dator. Nästa steg: användaren startar spelet med ?fps i adressen (https://badbagel47.github.io/critical/?fps) när det händer och läser av FPS och SLOWEST FRAME, och säger vilken post och ungefär hur många skepp. Provat igen 2026-11-18 efter B-282 (bilden var 4K-stor på retinaskärmar, troligen orsaken): ungefär 55 bilder i sekunden med piratvågor i automatisk webbläsare med retinaskärm. Användaren provar på sin Mac med ?fps | Väntar på användaren |
 | F-050 | Justerade nivåer för vapen, sköld, motorer och engineering så att det känns att det är svårt i början och att det ska vara värt att uppgradera | Ej påbörjad |
 | D-274 | Uppdragsstrukturen för den genererade storyn: vilka sorters steg uppdrag byggs av (prata, skaffa, leta, strida, borda, leverera, spana, välja), hur stegen kedjas ihop så att berättelsen hänger ihop (varje steg säger vad det behöver och vad det ger), uppdragsloggen, en översikt under utvecklingen och simulerade storys. Användaren 2026-11-17: storyn ska vara engagerande och inte bara "åk dit och docka", till exempel prata med någon på en bas, köpa en sak som bara finns medan uppdraget pågår, skjuta ner en pirat eller ett gäng, eller loota ett bestämt vrak. Besked 2026-11-17: huvudstoryn får ett skelett i akter som fylls med genererade steg, och antalet steg följer kartans storlek, så att en stor värld inte känns tom (US1). Ett eller två val per omgång delar storyn, och alla vägar leder till slutet (US2). Loggen har huvudstoryn överst med steg och ledtrådar, sidouppdragen under, och målen markerade på kartorna (US3). Simulerade storys visas som text som användaren läser innan något byggs i spelet (US4). Besked 2026-11-17: 8 steg på den lilla kartan, 12 på den mellersta och 16 på den stora (US5), och testaren är en sida bredvid spelet som fungerar på iPad (US6). Förslaget är klart 2026-11-17 i docs/proposal-missions.md, med generatorn i src/sim/story.js och testaren F-275. Väntar på att användaren läser storys i testaren och svarar på US7–US9. Görs före D-052 och D-073 Besked 2026-11-17 (US7): en del av samtalen sker inne på basen, så att någon går dit till fots och bordarna får mer att göra. Användaren efter att ha läst storys i testaren (US8): det blev mycket beskrivning och sedan "gör det här nu", inte så mycket berättande som hoppats. Förslag på lösning i F-276. | Väntar på användaren |
