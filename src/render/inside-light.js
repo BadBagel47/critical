@@ -4,7 +4,7 @@ import { COL, VIEW_H, VIEW_W } from '../config.js';
 import { B } from '../sim/balance.js';
 import { TILE, tileAt } from '../sim/boarding.js';
 import { rect } from './draw.js';
-import { flareLevel, lampLevel, litArea } from './light.js';
+import { flareLevel, lampLevel, litArea, wallLight } from './light.js';
 import { forward } from '../sim/util.js';
 import { awake } from '../sim/guards.js';
 import { lampAt, scatter } from './inside-tiles.js';
@@ -25,7 +25,7 @@ export const lockColour = (place) => (place.side === 'crew' ? '255,200,90' : '25
 export function lightsOf(state, place, it, style, origin) {
   const time = state.time;
   const lights = [];
-  const round = (x, y, r, rgb, power) => lights.push({ x, y, r, rgb, power, area: litArea(it, x, y, r) });
+  const round = (x, y, r, rgb, power) => lights.push(wallLight(it, { x, y, r, rgb, power }));
   const small = (x, y, r, rgb, power) => lights.push({ x, y, r, rgb, power });
   const tx0 = Math.max(0, Math.floor(-origin.x / TILE) - 3),
     ty0 = Math.max(0, Math.floor(-origin.y / TILE) - 3),
@@ -62,9 +62,10 @@ export function lightsOf(state, place, it, style, origin) {
     const f = forward(a.heading);
     const way = Math.atan2(f.y, f.x);
     const beam = (half, power) => {
-      const area = litArea(it, a.x, a.y, B.LAMP_RANGE, way, half);
       // The heading and half width are for the light drawn by the graphics card (F-294).
-      lights.push({ x: a.x, y: a.y, r: B.LAMP_RANGE, rgb: WARM, power, area, far: true, dir: way, half });
+      lights.push(
+        wallLight(it, { x: a.x, y: a.y, r: B.LAMP_RANGE, rgb: WARM, power, far: true, dir: way, half }, way, half),
+      );
     };
     beam(B.LAMP_ANGLE, 0.75);
     beam(B.LAMP_ANGLE + 0.16, 0.3);
@@ -79,7 +80,7 @@ export function lightsOf(state, place, it, style, origin) {
 export function movingLights(state, it) {
   const time = state.time;
   const lights = [];
-  const round = (x, y, r, rgb, power) => lights.push({ x, y, r, rgb, power, area: litArea(it, x, y, r) });
+  const round = (x, y, r, rgb, power) => lights.push(wallLight(it, { x, y, r, rgb, power }));
   const small = (x, y, r, rgb, power) => lights.push({ x, y, r, rgb, power });
   for (const f of it.flares) {
     const lv = flareLevel(f.burn, B.FLARE_FADE, time);
@@ -141,17 +142,12 @@ export function beaconLights(it, time) {
   if (it.mood !== 'alarm') return [];
   return it.beacons.map((b, i) => {
     const way = time * 2.6 + i * 1.7;
-    return {
-      x: b.x,
-      y: b.y,
-      r: 140,
-      rgb: '255,60,40',
-      power: 1.5,
-      far: true,
-      dir: way,
-      half: 0.42,
-      area: litArea(it, b.x, b.y, 140, way, 0.42),
-    };
+    return wallLight(
+      it,
+      { x: b.x, y: b.y, r: 140, rgb: '255,60,40', power: 1.5, far: true, dir: way, half: 0.42 },
+      way,
+      0.42,
+    );
   });
 }
 

@@ -52,7 +52,8 @@ test('R-1291: the turning lights of an alarm are lights that walls stop, and bla
   assert.deepEqual(beaconLights(it, 0), [], 'none without an alarm');
   it.mood = 'alarm';
   const [beam] = beaconLights(it, 1);
-  assert.ok(beam.area && beam.half < 1 && beam.dir !== undefined, 'a cone that walls stop');
+  assert.ok(beam.solid && beam.half < 1 && beam.dir !== undefined, 'a cone that walls stop');
+  assert.ok(Array.isArray(beam.areaOf()), 'its outline, worked out when the light map needs it');
   assert.notEqual(beaconLights(it, 2)[0].dir, beam.dir, 'and it goes round');
   const moving = movingLights({ time: 0 }, it);
   assert.ok(

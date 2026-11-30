@@ -306,7 +306,7 @@ function addLights(g, lights, ox, oy) {
     gl.uniform3f(g.light.u('color'), c[0], c[1], c[2]);
     gl.uniform1f(g.light.u('power'), l.power);
     gl.uniform1f(g.light.u('far'), l.far ? 1 : 0);
-    gl.uniform1f(g.light.u('solid'), l.area ? 1 : 0);
+    gl.uniform1f(g.light.u('solid'), l.area || l.solid ? 1 : 0);
     gl.uniform2f(g.light.u('dir'), Math.cos(l.dir || 0), Math.sin(l.dir || 0));
     gl.uniform1f(g.light.u('spread'), l.half === undefined ? 4 : l.half);
     draw(g, g.light);

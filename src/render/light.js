@@ -5,6 +5,7 @@ import { VIEW_W, VIEW_H } from '../config.js';
 import { TILE, tileAt } from '../sim/boarding.js';
 import { TAU } from '../sim/util.js';
 import { glLightOn, shadeGL } from './gl-light.js';
+import { keeper, tilesOf } from './keep.js';
 
 // What is left of the picture where no light falls: the shapes of the walls and little else, in a colder tone.
 const DARK = '#1f2338';
@@ -61,7 +62,7 @@ function reach(it, x, y, dx, dy, r) {
 const ROUND = 40;
 // The outline of what a light at x, y reaches within r. With a heading it is a cone, `half` wide to each side.
 // Rays go out evenly all round and just past every corner of a wall, which is where a shadow begins.
-export function litArea(it, x, y, r, heading = null, half = Math.PI) {
+function workOutArea(it, x, y, r, heading = null, half = Math.PI) {
   const cone = heading !== null;
   const mid = cone ? heading : 0;
   const offs = [];
@@ -94,6 +95,37 @@ export function litArea(it, x, y, r, heading = null, half = Math.PI) {
   }
   return points;
 }
+
+// The same, kept for each place while its tiles stay as they are (found 2026-11-30: worked out anew for every lamp in
+// every frame, it took a fifth of the time inside a base). Lamps, cameras and turrets stand still and are worked out
+// once; what moves is worked out where it is, and the oldest outlines are let go when there are many.
+const areas = keeper();
+export function litArea(it, x, y, r, heading = null, half = Math.PI) {
+  let kept = areas.get(it);
+  const text = kept && kept.tiles === it.tiles ? kept.text : tilesOf(it);
+  if (!kept || kept.text !== text) {
+    kept = { tiles: it.tiles, text, map: new Map() };
+    areas.set(it, kept);
+  }
+  kept.tiles = it.tiles;
+  const key =
+    x.toFixed(1) + ',' + y.toFixed(1) + ',' + r + ',' + (heading === null ? '-' : heading.toFixed(3)) + ',' + half;
+  let area = kept.map.get(key);
+  if (!area) {
+    area = workOutArea(it, x, y, r, heading, half);
+    if (kept.map.size > 3000) kept.map.clear();
+    kept.map.set(key, area);
+  }
+  return area;
+}
+
+// A light that walls stop, whose outline is only worked out if the light map needs it: the graphics card finds the
+// shadows itself (F-294). `heading` and `half` make it a cone.
+export const wallLight = (it, light, heading = null, half = Math.PI) =>
+  Object.assign(light, {
+    solid: true,
+    areaOf: () => (light.area ??= litArea(it, light.x, light.y, light.r, heading, half)),
+  });
 
 // A light is { x, y, r, rgb, power, area, far }: where it is, how far it reaches, its colour as 'r,g,b',
 // how strong it is from 0 to 1, the outline from litArea (or nothing, for a small light that walls do not
@@ -148,6 +180,7 @@ export function shade(ctx, it, ox, oy, lights) {
   const seen = lights.filter(
     (l) => l.x + l.r > -ox && l.x - l.r < VIEW_W - ox && l.y + l.r > -oy && l.y - l.r < VIEW_H - oy,
   );
+  for (const l of seen) if (l.areaOf) l.areaOf();
   c.globalCompositeOperation = 'lighter';
   for (const l of seen) paint(c, l, 1);
 
