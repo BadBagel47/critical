@@ -69,6 +69,18 @@ export function lightsOf(state, place, it, style, origin) {
     beam(B.LAMP_ANGLE, 0.75);
     beam(B.LAMP_ANGLE + 0.16, 0.3);
   }
+  lights.push(...movingLights(state, it));
+  return lights;
+}
+
+// The lights that come and go: flares, shots, grenades, blasts and teleports. In a dark place they are among the
+// rest; in a lit one, with the new light, they are the only lights laid on, so that a shot or a blast lights up a
+// lit base too (found 2026-11-30).
+export function movingLights(state, it) {
+  const time = state.time;
+  const lights = [];
+  const round = (x, y, r, rgb, power) => lights.push({ x, y, r, rgb, power, area: litArea(it, x, y, r) });
+  const small = (x, y, r, rgb, power) => lights.push({ x, y, r, rgb, power });
   for (const f of it.flares) {
     const lv = flareLevel(f.burn, B.FLARE_FADE, time);
     round(f.x, f.y, B.FLARE_LIGHT * (0.7 + 0.3 * lv), '255,206,140', lv);
@@ -123,9 +135,34 @@ export function drawGlows(ctx, state, it, style, origin) {
   }
 }
 
-// The turning lights of an alarm, spread over the floor (R-1182): each a red beam that goes round.
-export function drawBeacons(ctx, it, time, origin) {
+// The turning lights of an alarm as lights (R-1182, found 2026-11-30): each a red cone that goes round and that the
+// walls stop, for the new light to lay on the floor and the walls, in the dark and in a lit base alike.
+export function beaconLights(it, time) {
+  if (it.mood !== 'alarm') return [];
+  return it.beacons.map((b, i) => {
+    const way = time * 2.6 + i * 1.7;
+    return {
+      x: b.x,
+      y: b.y,
+      r: 140,
+      rgb: '255,60,40',
+      power: 1.5,
+      far: true,
+      dir: way,
+      half: 0.42,
+      area: litArea(it, b.x, b.y, 140, way, 0.42),
+    };
+  });
+}
+
+// The turning lights of an alarm, spread over the floor (R-1182): each a red beam that goes round. `lit` is whether
+// the new light has laid the beams on already; then only the lamps themselves are drawn here.
+export function drawBeacons(ctx, it, time, origin, lit = false) {
   if (it.mood !== 'alarm') return;
+  if (lit) {
+    drawBeaconLamps(ctx, it);
+    return;
+  }
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   it.beacons.forEach((b, i) => {
@@ -145,6 +182,9 @@ export function drawBeacons(ctx, it, time, origin) {
     ctx.fill();
   });
   ctx.restore();
+  drawBeaconLamps(ctx, it);
+}
+function drawBeaconLamps(ctx, it) {
   for (const b of it.beacons) {
     rect(ctx, b.x - 3, b.y - 3, 6, 6, '#5a1a16', COL.out);
     ctx.fillStyle = COL.ember[2];
@@ -153,8 +193,11 @@ export function drawBeacons(ctx, it, time, origin) {
 }
 
 // Lockdown: a still red filter over the whole floor, and no light that moves (R-1149). Yellow on the crew's own.
-export function lockdownFilter(ctx, place, it, origin) {
+export function lockdownFilter(ctx, place, it, origin, lit = false) {
   if (it.mood !== 'lockdown' || it.wreck || !it.power) return;
+  // With the new light the red lamps light the place red themselves; a filter laid over that would only paint the
+  // picture over (found 2026-11-30).
+  if (lit) return;
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
   ctx.fillStyle = place.side === 'crew' ? '#ffe0a0' : '#ffaa9c';

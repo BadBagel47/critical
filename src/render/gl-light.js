@@ -11,6 +11,9 @@ import { keyOf } from './keep.js';
 const KEY = 'critical-light';
 // Light that falls nowhere still shows the shapes, in a cold tone: the light map's DARK.
 const AMBIENT = [0x1f / 255, 0x23 / 255, 0x38 / 255];
+// A place whose lamps all burn, as a base on alarm: lit as if the light map were not there, so that only the lights
+// laid on it, the turning lights of the alarm, add to it.
+export const LIT = [0.82, 0.82, 0.84];
 
 let G = null; // the WebGL state, made on first use
 let broken = false; // WebGL failed here: the light map from now on
@@ -349,8 +352,9 @@ function glowAndShow(g, ctx, W, H, from, strength) {
 }
 
 // Lights what has been drawn of the place so far, in place of shade() in light.js. `ox`, `oy` are where the place
-// is drawn on the screen. Returns false when it could not, and the light map is to be used instead.
-export function shadeGL(ctx, it, ox, oy, lights) {
+// is drawn on the screen. `ambient` is the light that falls everywhere: the cold of the dark, or, in a place whose
+// lamps are on, nearly all of it (LIT). Returns false when it could not, and the light map is to be used instead.
+export function shadeGL(ctx, it, ox, oy, lights, ambient = AMBIENT) {
   const g = begin();
   if (!g) return false;
   const gl = g.gl;
@@ -366,7 +370,7 @@ export function shadeGL(ctx, it, ox, oy, lights) {
   gl.uniform2f(g.compose.u('worldSize'), g.wallsSize[0], g.wallsSize[1]);
   gl.uniform2f(g.compose.u('origin'), ox, oy);
   gl.uniform2f(g.compose.u('view'), VIEW_W, VIEW_H);
-  gl.uniform3f(g.compose.u('ambient'), AMBIENT[0], AMBIENT[1], AMBIENT[2]);
+  gl.uniform3f(g.compose.u('ambient'), ambient[0], ambient[1], ambient[2]);
   draw(g, g.compose);
   return glowAndShow(g, ctx, W, H, 0.45, 1.6);
 }
