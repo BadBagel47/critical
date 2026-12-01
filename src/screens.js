@@ -494,6 +494,22 @@ function drawTitleScreen(game, t) {
   const y = rows.length ? rows[rows.length - 1].y + 44 : 282;
   if (soundWaiting() && Math.floor(t * 1.5) % 2 === 0)
     game.assets.font.draw(game.ctx, 'PRESS ANY KEY FOR SOUND', VIEW_W / 2, y, COL.ochre[2], { align: 'c' });
+  // At the game's first address on Cloudflare: where the game is now, and how the saves go along (F-289, moved.js).
+  const movedTo = typeof window !== 'undefined' && window['criticalMovedTo'];
+  if (movedTo) {
+    const font = game.assets.font;
+    font.draw(game.ctx, 'THE GAME HAS MOVED TO ' + movedTo, VIEW_W / 2, 4, COL.acid[2], { align: 'c' });
+    font.draw(
+      game.ctx,
+      'TO TAKE A GAME ALONG: LOAD IT, EXPORT IT TO A FILE HERE, AND IMPORT IT THERE',
+      VIEW_W / 2,
+      15,
+      COL.dim,
+      {
+        align: 'c',
+      },
+    );
+  }
 }
 // The game menu lies on top of wherever the player is. The game goes on behind it.
 function drawGameMenu(game, t) {
