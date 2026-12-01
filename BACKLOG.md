@@ -23,6 +23,7 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - F-306 – Olika utseende för varje sorts vakt och för spelarnas roller
 - Besked 2026-11-30: VI1 samma figur i rollens färg med något eget som syns ovanifrån. VI2: vraken, golv och väggar, inredningen och planlösningen känns alla likadana. VI3: en designskiss först, som artefakt.
 - Designskiss 2026-11-30: docs/design/prototypes/interiors-v2.html (D-308), med rollerna, vakterna, samma rum hos olika sidor, vad som har hänt i vraken och sorters planlösning. Väntar på att användaren tittar.
+- Synpunkt 2026-12-01: tunnan i piraternas kvarter i skissen ser ut som en röd pöl på golvet (ritad ovanifrån som en platt röd cirkel). Förslag: rita den med kant, lock, skugga och djupskuggning som skeppen, och i rost i stället för klarrött.
 
 **C** – strong model, high level – Sällsynta skepp
 - F-070 – Lägg in Juggernauten enligt vald design, som tungt och långsamt krigsskepp på patrull hos faktioner och mycket sällan som pirat
