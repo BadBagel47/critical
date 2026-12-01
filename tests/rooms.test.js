@@ -37,16 +37,17 @@ function movedFrom(href) {
   new Function('window', readFileSync(new URL('../src/moved.js', import.meta.url), 'utf8'))({ location: where });
   return went;
 }
-test('R-1248: the old address on GitHub sends on to the game on Cloudflare, and nothing else moves', () => {
-  assert.equal(movedFrom('https://badbagel47.github.io/critical/'), 'https://critical.l8p1.workers.dev/');
+test('R-1248 R-1249 F-289: the old address on GitHub sends on to the game at its own address, and nothing else moves', () => {
+  assert.equal(movedFrom('https://badbagel47.github.io/critical/'), 'https://critical.trythis.one/');
   assert.equal(
     movedFrom('https://badbagel47.github.io/critical/#room=ABC123'),
-    'https://critical.l8p1.workers.dev/#room=ABC123',
+    'https://critical.trythis.one/#room=ABC123',
   );
   assert.equal(
     movedFrom('https://badbagel47.github.io/critical/playtest.html?x=1'),
-    'https://critical.l8p1.workers.dev/playtest.html?x=1',
+    'https://critical.trythis.one/playtest.html?x=1',
   );
+  assert.equal(movedFrom('https://critical.trythis.one/'), null);
   assert.equal(movedFrom('https://critical.l8p1.workers.dev/'), null);
   assert.equal(movedFrom('https://critical-dev.l8p1.workers.dev/#room=ABC123'), null);
   assert.equal(movedFrom('http://localhost:8080/'), null);
@@ -55,4 +56,15 @@ test('R-1248: the old address on GitHub sends on to the game on Cloudflare, and 
       readFileSync(new URL('../' + page, import.meta.url), 'utf8'),
       /<script src="src\/moved\.js"><\/script>/,
     );
+});
+
+test('R-1249 F-289: the first address on Cloudflare stays open and says on its title where the game is now', () => {
+  const run = (hostname) => {
+    const win = { location: { hostname, pathname: '/', search: '', hash: '', replace: () => {} } };
+    new Function('window', readFileSync(new URL('../src/moved.js', import.meta.url), 'utf8'))(win);
+    return win.criticalMovedTo;
+  };
+  assert.equal(run('critical.l8p1.workers.dev'), 'CRITICAL.TRYTHIS.ONE');
+  assert.equal(run('critical.trythis.one'), undefined);
+  assert.equal(run('critical-dev.l8p1.workers.dev'), undefined);
 });

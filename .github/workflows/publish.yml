@@ -2,9 +2,11 @@ name: Publish dev to main
 
 # Publicera (owner 2026-11-20, DV1–DV3): dev, as it is on the test build, becomes the published game. Started by
 # hand, by the owner or by an agent when the owner says Publicera, on the dev branch: the checks run on dev first,
-# and only then is dev merged into main. main is the game on Cloudflare, at critical.l8p1.workers.dev, with the rooms
-# for online play on the same address (D-269, R-1248, R-1249). GitHub Pages still publishes main too, but there the
-# page only sends on to Cloudflare (src/moved.js).
+# and only then is dev merged into main. main is the game on Cloudflare, at critical.trythis.one (F-289), with the
+# rooms for online play on the same address (D-269, R-1248, R-1249). That address is routed to the Worker from
+# trythis-infra, which also keeps it to Sweden (OL4); so the check after publishing asks the Worker's own address,
+# critical.l8p1.workers.dev, and no --domain is given here. GitHub Pages still publishes main too, but there the
+# page only sends on to the game (src/moved.js).
 on:
   workflow_dispatch:
 
