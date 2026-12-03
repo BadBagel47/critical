@@ -4,8 +4,9 @@ name: Publish dev to main
 # hand, by the owner or by an agent when the owner says Publicera, on the dev branch: the checks run on dev first,
 # and only then is dev merged into main. main is the game on Cloudflare, at critical.trythis.one (F-289), with the
 # rooms for online play on the same address (D-269, R-1248, R-1249). That address is routed to the Worker from
-# trythis-infra, which also keeps it to Sweden (OL4); so the check after publishing asks the Worker's own address,
-# critical.l8p1.workers.dev, and no --domain is given here. GitHub Pages still publishes main too, but there the
+# trythis-infra, which also keeps it to Sweden (OL4), and no --domain is given here. The Worker's own address on
+# workers.dev is off (F-317), so the check after publishing asks critical.trythis.one with the bypass header of the
+# Sweden rule, from the secret TRYTHIS_COUNTRY_BYPASS; never print it. GitHub Pages still publishes main too, but there the
 # page only sends on to the game (src/moved.js).
 on:
   workflow_dispatch:
@@ -80,16 +81,25 @@ jobs:
           done
           exit 1
 
-      # The game answers with this very commit, not an older one, and the rooms answer too (network-kit B-119).
+      # The game answers with this very commit, not an older one, and the rooms answer too (network-kit B-119). Asked at
+      # critical.trythis.one with the bypass header (F-317). Without the secret the check cannot pass the Sweden rule:
+      # it then says so and leaves the check to the Site status workflow in BadBagel47/trythis-status.
       - name: Check that the game is the new one
+        env:
+          BYPASS: ${{ secrets.TRYTHIS_COUNTRY_BYPASS }}
         run: |
+          if [ -z "$BYPASS" ]; then
+            echo "::warning::No secret TRYTHIS_COUNTRY_BYPASS in this repository: not checked here. Start Site status in BadBagel47/trythis-status."
+            exit 0
+          fi
+          site=https://critical.trythis.one
           want="${{ needs.publish.outputs.main }}"
           for i in $(seq 1 36); do
-            got=$(curl -fsS "https://critical.l8p1.workers.dev/version.txt?$i" || true)
+            got=$(curl -fsS -H "x-trythis-country-bypass: $BYPASS" "$site/version.txt?$i" || true)
             if [ "$got" = "$want" ]; then
               echo "the game is $want"
               for j in 1 2 3 4 5 6; do
-                code=$(curl -sS -o rooms.txt -w '%{http_code}' "https://critical.l8p1.workers.dev/rooms?$j" || true)
+                code=$(curl -sS -H "x-trythis-country-bypass: $BYPASS" -o rooms.txt -w '%{http_code}' "$site/rooms?$j" || true)
                 echo "rooms: $code $(head -c 300 rooms.txt)"
                 if [ "$code" = 200 ] && grep -q codeLength rooms.txt; then exit 0; fi
                 sleep 10
