@@ -6,8 +6,9 @@
 // light entry looks for the link first. The panel is left out in ?still, so that the screenshot tests stay the same.
 import { ITEMS } from './playtest-items.js';
 
-// network-kit's admin page, the only other service the game may talk to, and only for this (R-1240).
-export const PLAYTEST_ADMIN = 'https://network-kit-admin.l8p1.workers.dev';
+// network-kit's admin page, the only other service the game may talk to, and only for this (R-1240). At its address
+// behind the Sweden rule since 2026-12-03 (F-316, trythis-infra F-017): a tester outside Sweden cannot send reports.
+export const PLAYTEST_ADMIN = 'https://nk-admin.trythis.one';
 
 // What the game adds to each report: where in the game the tester was. Pages that are not the game add their name.
 function context() {

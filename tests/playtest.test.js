@@ -8,13 +8,13 @@ const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf
 
 test('R-1240: only Playtest talks to another service, network-kit admin page, and only by its light entry', () => {
   const start = read('src/playtest-start.js');
-  assert.match(start, /'https:\/\/network-kit-admin\.l8p1\.workers\.dev'/);
+  assert.match(start, /'https:\/\/nk-admin\.trythis\.one'/);
   // The light entry loads nothing more without a tester link; the whole client would load on every page.
   assert.match(start, /vendor\/network-kit\/client\/playtest-entry\.js/);
   assert.doesNotMatch(start, /client\/index\.js/);
   // No other file of the game names an address on another site. The one that sends the old address on GitHub on
   // to the game (D-269, R-1248) names the game's own address and loads nothing.
-  assert.deepEqual(read('src/moved.js').match(/https?:\/\/[a-z0-9.-]+\//gi), ['https://critical.l8p1.workers.dev/']);
+  assert.deepEqual(read('src/moved.js').match(/https?:\/\/[a-z0-9.-]+\//gi), ['https://critical.trythis.one/']);
   for (const file of readdirSync(new URL('../src/', import.meta.url), { recursive: true })) {
     if (!String(file).endsWith('.js') || file === 'playtest-start.js' || file === 'moved.js') continue;
     const text = read('src/' + file);

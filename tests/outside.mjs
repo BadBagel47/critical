@@ -14,7 +14,7 @@ const base = (process.argv[2] || 'http://localhost:8080/').replace(/\/?$/, '/');
 const remote = !/localhost|127\.0\.0\.1/.test(base) && process.env.HTTPS_PROXY;
 const browser = await chromium.launch(remote ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
 const own = new URL(base).host;
-const ADMIN = 'network-kit-admin.l8p1.workers.dev';
+const ADMIN = 'nk-admin.trythis.one';
 let failed = false;
 for (const path of ['', 'docs/design/', 'playtest.html', '?test#nk-tester=pt_outside-check']) {
   const tester = path.includes('nk-tester=');

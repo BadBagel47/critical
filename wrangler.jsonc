@@ -1,12 +1,16 @@
-// The published game on Cloudflare (D-269, R-1248, R-1249): the main branch, at critical.l8p1.workers.dev, and
-// later at critical.trythis.one (F-289). Published by .github/workflows/publish.yml when the owner says Publicera.
+// The published game on Cloudflare (D-269, R-1248, R-1249): the main branch, at critical.trythis.one (F-289), and
+// nowhere else: the Worker's own address on workers.dev is off since 2026-12-03 (F-317, owner), so that the game is only
+// behind the Sweden rule. critical.trythis.one is routed to this Worker from trythis-infra (route and DNS,
+// 2026-12-01): this project does not change DNS, so there is no route or --domain here. Published by
+// .github/workflows/publish.yml when the owner says Publicera.
 // The site is the folder made by tools/site.mjs; the rooms for online play are served under /rooms by
 // worker/index.js (F-040). The test build is wrangler.dev.jsonc.
 {
   "name": "critical",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": { "directory": "dist" },
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
   // Free plan: SQLite-backed Durable Objects only.

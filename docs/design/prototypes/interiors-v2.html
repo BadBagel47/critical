@@ -324,6 +324,62 @@ const bunk = (g, x, y, blanket, frame = P.STEEL2) => {
   box(g, x + 1, y + 1, 10, 5, P.BONE, true);
   box(g, x + 1, y + 7, 10, 14, blanket);
 };
+// A barrel from above (found 2026-12-01: a flat red disc read as a puddle): its shadow, the rim, a hoop, the lid lit
+// from the top left, and the bung.
+const barrel = (g, x, y, r, c) => {
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(x + 2, y + 3, r + 1, r, 0, 0, 7); g.fill();
+  g.fillStyle = P.OUT; g.beginPath(); g.arc(x, y, r + 1, 0, 7); g.fill();
+  g.fillStyle = c[0]; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  g.fillStyle = c[1]; g.beginPath(); g.arc(x - 0.5, y - 0.5, r - 1, 0, 7); g.fill();
+  g.strokeStyle = c[0]; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r - 2.5, 0, 7); g.stroke();
+  g.fillStyle = c[2]; g.beginPath(); g.arc(x - 1, y - 1, r - 4, 0, 7); g.fill();
+  g.strokeStyle = c[3]; g.beginPath(); g.arc(x, y, r - 0.5, Math.PI * 1.05, Math.PI * 1.45); g.stroke();
+  g.fillStyle = P.OUT; g.fillRect(x + 1, y - 3, 2, 2);
+};
+// A hammock from above, slung between two posts (found 2026-12-01: drawn as a curve it was seen from the side): the
+// posts, the ropes fanning out to the cloth, and the cloth wide in the middle and narrow at the ends, striped across,
+// darker where it sags, with its shadow on the floor.
+const hammock = (g, x, y, len) => {
+  const a = x + 7, b = x + len - 7, mid = (a + b) / 2, half = 4.5;
+  const cloth = (grow) => {
+    g.beginPath(); g.moveTo(a - grow, y);
+    g.quadraticCurveTo(mid, y - half * 2 - grow, b + grow, y);
+    g.quadraticCurveTo(mid, y + half * 2 + grow, a - grow, y); g.closePath();
+  };
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.save(); g.translate(2, 4); cloth(0); g.fill(); g.restore();
+  g.strokeStyle = P.BONE[0]; g.lineWidth = 1;
+  for (const [p, q] of [[x + 2, a], [x + len - 2, b]]) for (const d of [-2, 0, 2]) { g.beginPath(); g.moveTo(p, y); g.lineTo(q, y + d); g.stroke(); }
+  for (const p of [x, x + len - 3]) { g.fillStyle = P.OUT; g.fillRect(p - 1, y - 2, 5, 5); g.fillStyle = P.STEEL[1]; g.fillRect(p, y - 1, 3, 3); g.fillStyle = P.STEEL[3]; g.fillRect(p, y - 1, 3, 1); }
+  g.fillStyle = P.OUT; cloth(1); g.fill();
+  g.fillStyle = P.BONE[1]; cloth(0); g.fill();
+  g.save(); cloth(0); g.clip();
+  for (let sx = a + 3; sx < b; sx += 6) { g.fillStyle = P.TEAL[1]; g.fillRect(sx, y - half - 2, 2, half * 2 + 4); }
+  g.fillStyle = 'rgba(20,14,12,0.35)'; g.beginPath(); g.ellipse(mid, y + 1, (b - a) / 3, half - 1, 0, 0, 7); g.fill();
+  g.fillStyle = P.BONE[3]; g.fillRect(a + 4, y - half + 1, b - a - 8, 1);
+  g.restore();
+};
+// A potted plant from above (found 2026-12-01: a green disc read as an orb): a round pot with soil, and long pointed
+// leaves that fan out over its edge, each with a light middle.
+const plant = (g, x, y) => {
+  g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.ellipse(x + 2, y + 3, 8, 7, 0, 0, 7); g.fill();
+  g.fillStyle = P.OUT; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill();
+  g.fillStyle = P.RUST[2]; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
+  g.fillStyle = '#2a1c16'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill();
+  const leaves = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ a: i * ((Math.PI * 2) / 7) + 0.3 + (i % 3) * 0.12, len: i % 2 ? 7 : 10, i }));
+  const leaf = (l, grow, col) => {
+    g.save(); g.translate(x, y); g.rotate(l.a);
+    g.fillStyle = col; g.beginPath(); g.ellipse(l.len / 2 + 1, 0, l.len / 2 + grow, 1.8 + grow, 0, 0, 7); g.fill();
+    g.restore();
+  };
+  for (const l of leaves) leaf(l, 1, P.OUT);
+  for (const l of leaves) leaf(l, 0, l.i % 2 ? P.GREEN[1] : P.ACID[1]);
+  for (const l of leaves) {
+    g.save(); g.translate(x, y); g.rotate(l.a);
+    g.fillStyle = l.i % 2 ? P.GREEN[2] : P.ACID[2]; g.fillRect(1, -0.5, l.len - 1, 1);
+    g.restore();
+  }
+  g.fillStyle = P.ACID[3]; g.fillRect(x - 1, y - 1, 2, 2);
+};
 const ROOMS = {
   today: (g) => {
     for (let i = 0; i < 4; i++) bunk(g, 10 + i * 20, 22, P.STEEL);
@@ -338,7 +394,7 @@ const ROOMS = {
     // Cots made of crates, a barrel, bottles and rubbish.
     bunk(g, 10, 24, P.PLUM2, P.RUST); bunk(g, 30, 30, P.BONE, P.RUST);
     box(g, 10, 62, 16, 12, P.RUST); box(g, 28, 64, 12, 10, P.RUST, true);
-    g.fillStyle = P.OUT; g.beginPath(); g.arc(64, 70, 7, 0, 7); g.fill(); g.fillStyle = P.EMBER[0]; g.beginPath(); g.arc(64, 70, 6, 0, 7); g.fill(); g.fillStyle = P.EMBER[1]; g.fillRect(60, 66, 8, 2);
+    barrel(g, 64, 70, 7, P.RUST);
     for (const [x, y] of [[76, 64], [80, 66], [140, 30]]) { g.fillStyle = P.ACID[1]; g.fillRect(x, y, 2, 4); g.fillStyle = P.ACID[3]; g.fillRect(x, y, 1, 1); }
     for (let i = 0; i < 14; i++) { g.fillStyle = [P.BONE[1], P.PLUM[2], P.RUST[2]][i % 3]; g.fillRect(16 + rnd() * 150, 26 + rnd() * 80, 2, 1); }
     // A daub on the wall.
@@ -350,7 +406,7 @@ const ROOMS = {
     g.fillStyle = P.OCHRE[1]; g.fillRect(72, 20, 1, 88); g.fillRect(95, 20, 1, 88);
     for (let i = 0; i < 3; i++) bunk(g, 10 + i * 18, 24, P.GLASS, P.STEEL);
     box(g, 110, 22, 30, 12, P.OCHRE, true); box(g, 116, 36, 10, 8, P.STEEL);
-    for (const [x, y] of [[150, 22], [150, 90]]) { box(g, x, y + 6, 10, 8, P.RUST); g.fillStyle = P.ACID[1]; g.beginPath(); g.arc(x + 5, y + 5, 7, 0, 7); g.fill(); g.fillStyle = P.ACID[2]; g.beginPath(); g.arc(x + 3, y + 3, 4, 0, 7); g.fill(); }
+    for (const [x, y] of [[155, 28], [155, 96]]) plant(g, x, y);
     for (let i = 0; i < 3; i++) bunk(g, 10 + i * 18, 72, P.GLASS, P.STEEL);
   },
   wardens: (g) => {
@@ -368,11 +424,7 @@ const ROOMS = {
   drifters: (g) => {
     // Patches of other plating, hammocks slung between posts, crates, cables and a hanging lamp.
     for (const [x, y, w, h, c] of [[20, 50, 30, 20, P.STEEL2], [110, 80, 40, 18, P.RUST], [60, 26, 22, 16, P.STEEL2]]) { g.fillStyle = c[0]; g.fillRect(x, y, w, h); g.fillStyle = c[2]; for (const [a, b] of [[x + 1, y + 1], [x + w - 2, y + 1], [x + 1, y + h - 2], [x + w - 2, y + h - 2]]) g.fillRect(a, b, 1, 1); }
-    for (const [x, y] of [[10, 24], [10, 46], [96, 24]]) {
-      g.fillStyle = P.OUT; g.fillRect(x, y, 3, 3); g.fillRect(x + 40, y, 3, 3);
-      g.strokeStyle = P.BONE[1]; g.lineWidth = 6; g.beginPath(); g.moveTo(x + 2, y + 2); g.quadraticCurveTo(x + 22, y + 12, x + 41, y + 2); g.stroke();
-      g.strokeStyle = P.TEAL[1]; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 4, y + 4); g.quadraticCurveTo(x + 22, y + 12, x + 39, y + 4); g.stroke();
-    }
+    for (const [x, y] of [[10, 30], [10, 50], [96, 30]]) hammock(g, x, y, 42);
     for (const [x, y, w] of [[10, 80, 16], [28, 84, 12], [140, 26, 20], [148, 44, 12]]) box(g, x, y, w, 12, P.RUST, true);
     g.strokeStyle = P.DARK[1]; g.lineWidth = 1; g.beginPath(); g.moveTo(4, 14); g.bezierCurveTo(60, 30, 100, 10, 172, 18); g.stroke();
     g.fillStyle = P.TEAL[2]; g.fillRect(84, 60, 4, 3); g.fillStyle = P.TEAL[3]; g.fillRect(85, 61, 2, 1);
