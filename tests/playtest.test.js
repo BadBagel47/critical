@@ -8,7 +8,7 @@ const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf
 
 test('R-1240: only Playtest talks to another service, network-kit admin page, and only by its light entry', () => {
   const start = read('src/playtest-start.js');
-  assert.match(start, /'https:\/\/network-kit-admin\.l8p1\.workers\.dev'/);
+  assert.match(start, /'https:\/\/nk-admin\.trythis\.one'/);
   // The light entry loads nothing more without a tester link; the whole client would load on every page.
   assert.match(start, /vendor\/network-kit\/client\/playtest-entry\.js/);
   assert.doesNotMatch(start, /client\/index\.js/);
