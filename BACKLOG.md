@@ -16,7 +16,7 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 **B** – standard model, medium level – Ny kopia av network-kit – väntar på network-kit
 - B-320 – Hämta network-kits rättade kopia när fynden där är rättade
 
-**C** – standard model, medium level – Testbygget bakom spärren – väntar på hemligheterna (Q19)
+**C** – standard model, medium level – Testbygget bakom spärren
 - F-318 – Testbygget flyttar till critical-dev.trythis.one och den gamla adressen stängs, så att allt av Critical ligger bakom spärren för Sverige
 
 **D** – strong model, high level – Fler skepp att möta och borda
