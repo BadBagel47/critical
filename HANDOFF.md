@@ -192,6 +192,7 @@ Testbyggen sedan 2026-11-20 (användaren, DV1–DV3, projektregel i AGENTS.md):
 
 ## Decisions
 
+- Adresser bakom spärren (2026-12-07, ägaren, trythis-infra Q19): GitHub-flödena använder hemligheten TRYTHIS_COUNTRY_BYPASS i critical, i huvudet x-trythis-country-bypass. Agentsessioner använder ett eget agentvärde i huvudet x-trythis-agent-token, som ägaren lägger som nätverkshemlighet i molnmiljön; sessionen ser aldrig värdet. Tills båda är på plats provar agenten lokalt och kontrollerar med Site status i trythis-status. F-318 körs när infra säger att de finns.
 - Mörker när strömmen går (2026-11-28, MÖ1): en bas utan ström är så mörk som planen säger, med var tredje nödlampa svag och orange och annars bara bordarens egen lampa (F). Användaren tyckte att man såg väldigt lite och inga väggar, och valde att låta det vara så.
 Arbetssätt
 - Onlineläget (2026-11-19, OL2, OL3, ON5, ON6): spelet och rummen på samma adress hos Cloudflare med adressen critical.trythis.one, och GitHub-adressen skickar vidare (R-1248, R-1249). Koden räcker för att gå med. Paus och fortsätt kräver att alla anslutna godkänner (R-1250, F-037).
