@@ -2731,3 +2731,11 @@ test('the Engineer steadies the reactor of a wreck and buys the crew more time, 
   run(s, { away: { 0: { use: true } } }, B.STEADY_TIME + 0.5);
   assert.ok(it.timer < t1, 'it works only once');
 });
+
+test('B-319: the test mode calls in only by its own names, never by a name every object has', () => {
+  const s = createState(6, { test: true });
+  for (const name of ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'valueOf', 'nothing'])
+    assert.equal(summon(s, name), null, name);
+  assert.equal(summon(s, 'fighters'), 'THREE PIRATE FIGHTERS');
+  assert.equal(summon(createState(6), 'fighters'), null, 'not in an ordinary game');
+});

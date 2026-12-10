@@ -1,7 +1,7 @@
 name: Auto-merge agent branches to dev
 
 # Test builds (owner 2026-11-20, DV1–DV3, agent rules section 4 item 7): an agent branch is merged into `dev`, and
-# so into the test build at https://critical-dev.l8p1.workers.dev, only when every check has passed on it. A push
+# so into the test build at https://critical-dev.trythis.one (F-318), only when every check has passed on it. A push
 # that changes nothing but documents is merged at once. `main`, the published game, changes only when the owner
 # says Publicera (publish.yml). The planning documents and the workflows are copied from dev to main at once,
 # so that the backlog and the decisions are always seen (DV3).
@@ -130,17 +130,26 @@ jobs:
           done
           exit 1
 
-      # The test build answers with this very commit, not an older one (network-kit B-119).
+      # The test build answers with this very commit, not an older one (network-kit B-119). It is behind the Sweden rule
+      # (F-318): asked with the bypass header from the secret TRYTHIS_COUNTRY_BYPASS, never printed. Without the secret
+      # the check says so and leaves it to the Site status workflow in BadBagel47/trythis-status.
       - name: Check that the test build is the new one
+        env:
+          BYPASS: ${{ secrets.TRYTHIS_COUNTRY_BYPASS }}
         run: |
+          if [ -z "$BYPASS" ]; then
+            echo "::warning::No secret TRYTHIS_COUNTRY_BYPASS in this repository: not checked here. Start Site status in BadBagel47/trythis-status."
+            exit 0
+          fi
+          site=https://critical-dev.trythis.one
           want="${{ needs.merge.outputs.dev }}"
           for i in $(seq 1 36); do
-            got=$(curl -fsS "https://critical-dev.l8p1.workers.dev/version.txt?$i" || true)
+            got=$(curl -fsS -H "x-trythis-country-bypass: $BYPASS" "$site/version.txt?$i" || true)
             if [ "$got" = "$want" ]; then
               echo "test build is $want"
               # The rooms answer too (F-040). What they answer is shown, so that a failure says why.
               for j in 1 2 3 4 5 6; do
-                code=$(curl -sS -o rooms.txt -w '%{http_code}' "https://critical-dev.l8p1.workers.dev/rooms?$j" || true)
+                code=$(curl -sS -H "x-trythis-country-bypass: $BYPASS" -o rooms.txt -w '%{http_code}' "$site/rooms?$j" || true)
                 echo "rooms: $code $(head -c 300 rooms.txt)"
                 if [ "$code" = 200 ] && grep -q codeLength rooms.txt; then exit 0; fi
                 sleep 10

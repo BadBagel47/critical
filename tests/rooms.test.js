@@ -67,3 +67,13 @@ test('R-1249 F-317: the published game answers only at critical.trythis.one, not
   assert.doesNotMatch(publish, /critical\.l8p1\.workers\.dev/);
   assert.doesNotMatch(publish, /wrangler[^\n]*--domain/);
 });
+
+test('R-1249 F-318: the test build answers only at critical-dev.trythis.one, not on workers.dev', () => {
+  const config = readFileSync(new URL('../wrangler.dev.jsonc', import.meta.url), 'utf8');
+  assert.match(config, /"workers_dev": false/);
+  assert.match(config, /"preview_urls": false/);
+  assert.doesNotMatch(config, /"routes"|"route"/);
+  const merge = readFileSync(new URL('../.github/workflows/auto-merge.yml', import.meta.url), 'utf8');
+  assert.doesNotMatch(merge, /critical-dev\.l8p1\.workers\.dev/);
+  assert.match(merge, /https:\/\/critical-dev\.trythis\.one/);
+});
