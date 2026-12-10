@@ -60,8 +60,9 @@ export const SUMMONS = {
   },
 };
 
-// Call something in. Answers with what was done, or null in an ordinary game.
+// Call something in. Answers with what was done, or null in an ordinary game. Only the game's own names are taken: a
+// name from the address that every object has, such as constructor or __proto__, does nothing (B-319, code scanning).
 export function summon(state, what) {
-  if (!state.test || state.over || !SUMMONS[what]) return null;
+  if (!state.test || state.over || !Object.hasOwn(SUMMONS, what) || typeof SUMMONS[what] !== 'function') return null;
   return SUMMONS[what](state);
 }
