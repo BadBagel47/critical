@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordning på texterna på skärmen – designskiss</title>
+<style>
+  :root { --bg: #0b0b12; --panel: #13131d; --line: #2a2c3a; --text: #d9dbe3; --dim: #8a8ea0; --accent: #9be4ee; --warn: #f09a5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 44px 0 10px; }
+  h3 { font-size: 17px; margin: 22px 0 6px; color: var(--accent); }
+  p { margin: 8px 0; max-width: 72ch; }
+  .lead { color: var(--dim); }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 10px; }
+  .tabs button, .ctl button, .ctl label { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0 12px; }
+  .ctl label { display: inline-flex; gap: 6px; align-items: center; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 860px) { .pair { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: var(--dim); margin-top: 6px; }
+  img.shot, canvas { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; background: #000; }
+  ul { margin: 6px 0 6px 20px; padding: 0; max-width: 76ch; }
+  li { margin: 4px 0; }
+  .zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 10px 0; }
+  .zone { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 6px; padding: 10px 12px; font-size: 14px; }
+  .zone b { display: block; margin-bottom: 2px; }
+  .q { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin: 10px 0; }
+  .q b { color: var(--warn); }
+  .note { font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ordning på texterna på skärmen</h1>
+<p class="lead">Designskiss för D-321, 2026-12-11 (docs/design/prototypes/ui-zones.html). Inget är byggt. Skissen visar hur skärmen ser ut i dag, var texterna krockar, och ett förslag med fasta platser och en kommunikationspanel.</p>
+
+<h2>Så ser det ut i dag</h2>
+<p>Bilderna är tagna ur spelet med pirater, ett anfall och nästan tomt bränsle. Texterna har ingen bestämd plats, så de hamnar ovanpå varandra när det händer mycket.</p>
+<div class="pair">
+  <figure><img class="shot" alt="Captain i strid i dag" src="ui-zones/captain.jpg"><figcaption>Captain: pilarna med avstånd ligger ovanpå panelerna och hjälpraden nere, och nödanropets pil ligger på motorpanelen.</figcaption></figure>
+  <figure><img class="shot" alt="Engineer i dag" src="ui-zones/engineer.jpg"><figcaption>Engineer: två hjälprader skrivs på samma ställe under panelen, och pilarna hamnar i panelen.</figcaption></figure>
+  <figure><img class="shot" alt="Bordning i dag" src="ui-zones/away.jpg"><figcaption>Bordning: larmet och raden BOARDING ligger över rummens namn, och tre rader överst konkurrerar om samma plats.</figcaption></figure>
+  <figure><div class="q" style="margin:0;height:100%"><p><b>Det som går igen</b></p><ul><li>Händelser dyker upp mitt på skärmen och försvinner, ofta i samma rad som faran.</li><li>Pilarna vid kanten vet inte var panelerna är.</li><li>Varje skärm har egna platser för samma sorts text.</li><li>Det som har sagts går bara att läsa i loggen på L.</li></ul></div></figure>
+</div>
+
+<h2>Förslaget: fasta platser</h2>
+<p>Varje sorts text får en egen plats som inget annat ritar i. Det som rör sig, som pilarna och rummens namn, håller sig inne på spelytan i mitten.</p>
+<div class="zones">
+  <div class="zone" style="--c:#5a9be0"><b>Posterna, uppe till vänster</b>Flikarna för posterna och en rad om läget för din post, till exempel DOCKING eller var du är ombord.</div>
+  <div class="zone" style="--c:#f09a5a"><b>Fara, överst i mitten</b>Högst två rader: anfall, skrovet, bränslet, fiender här. Bara fara, aldrig händelser.</div>
+  <div class="zone" style="--c:#9be4ee"><b>Läget, uppe till höger</b>Pengar och plats, minikartan och sensorremsan, som i dag.</div>
+  <div class="zone" style="--c:#dba445"><b>Kommunikation, till vänster</b>Ny panel. Alla händelser, radio och berättelsens rader hamnar här i stället för mitt på skärmen.</div>
+  <div class="zone" style="--c:#96d66e"><b>Panelerna, nere</b>Skrov och bränsle till vänster, postens panel i mitten, knapparna till höger och en enda hjälprad.</div>
+  <div class="zone" style="--c:#6b6f82"><b>Spelytan, i mitten</b>Skeppen och rummen. Pilarna vid kanten stannar vid spelytans kant, och rummens namn döljs där en panel ligger över.</div>
+</div>
+
+<h3>Prova förslaget</h3>
+<div class="tabs" id="scenes">
+  <button data-scene="captain" aria-pressed="true">Captain i strid</button>
+  <button data-scene="engineer" aria-pressed="false">Engineer</button>
+  <button data-scene="away" aria-pressed="false">Bordning</button>
+</div>
+<div class="ctl">
+  <label><input type="checkbox" id="showZones"> Visa platserna</label>
+  <button id="push">Nytt meddelande</button>
+  <button id="fold">Fäll ihop panelen</button>
+</div>
+<canvas id="mock" width="1280" height="720" aria-label="Förslaget ritat med spelets typsnitt"></canvas>
+<p class="note">Ritat med spelets eget typsnitt och färger, ovanpå en bild ur spelet utan texter. Tryck på Nytt meddelande för att se hur ett meddelande kommer in i panelen.</p>
+
+<h2>Kommunikationspanelen</h2>
+<ul>
+  <li><b>Vad den visar:</b> de senaste meddelandena, nyast överst. Varje rad får en färgad kant efter sort: radio från andra skepp och stationer, skeppets egna meddelanden, berättelsen och handeln.</li>
+  <li><b>När något kommer:</b> raden glider in överst och lyser upp en kort stund. Äldre rader bleknar och försvinner när panelen är full. Allt finns kvar i loggen på L, som i dag.</li>
+  <li><b>När det är lugnt:</b> panelen fälls ihop till en liten flik med antalet olästa, och öppnar sig själv när något nytt kommer.</li>
+  <li><b>På den andra skärmen:</b> panelen kan också visas som en egen kolumn på tv:n, så att alla i soffan ser vad som sägs.</li>
+  <li><b>Fara</b> hamnar aldrig bara i panelen. Den står kvar överst i mitten.</li>
+</ul>
+
+<h2>Frågor</h2>
+<div class="q"><p><b>UI2. Var ska panelen ligga?</b> Till vänster under posterna, eller nere till vänster ovanför skrov och bränsle? Rekommendation: till vänster under posterna. Där är det oftast tomt, och den krockar inte med panelerna nere.</p></div>
+<div class="q"><p><b>UI3. Ska alla händelser bort från mitten?</b> Rekommendation: ja, allt utom fara går till panelen. Då blir mitten fri för spelet.</p></div>
+<div class="q"><p><b>UI4. Ska panelen fällas ihop av sig själv?</b> Rekommendation: ja, efter ungefär åtta sekunder utan nytt, och den öppnar sig när något kommer. K fäller ihop och öppnar den för hand.</p></div>
+<div class="q"><p><b>UI5. Ska panelen synas på den andra skärmen?</b> Rekommendation: ja, som en kolumn bredvid bilden.</p></div>
+</main>
+
+<script>
+const FONT_META = {"unit":0.5,"height":17,"capTop":1,"capHeight":12,"space":6,"spacing":2,"glyphs":{"!":[1,2],"\"":[4,6],"#":[11,11],"$":[23,7],"%":[31,15],"&":[47,12],"'":[60,2],"(":[63,4],")":[68,4],"*":[73,7],"+":[81,10],",":[92,3],"-":[96,5],".":[102,2],"/":[105,6],"0":[112,9],"1":[122,8],"2":[131,8],"3":[140,9],"4":[150,10],"5":[161,9],"6":[171,9],"7":[181,9],"8":[191,9],"9":[201,9],":":[211,2],";":[214,3],"<":[218,10],"=":[229,10],">":[240,10],"?":[251,7],"@":[259,14],"A":[274,12],"B":[287,10],"C":[298,10],"D":[309,11],"E":[321,8],"F":[330,8],"G":[339,11],"H":[351,10],"I":[362,2],"J":[365,4],"K":[370,10],"L":[381,8],"M":[390,13],"N":[404,10],"O":[415,12],"P":[428,10],"Q":[439,12],"R":[452,10],"S":[463,9],"T":[473,10],"U":[484,10],"V":[495,12],"W":[508,17],"X":[526,12],"Y":[539,10],"Z":[550,10],"[":[561,4],"\\":[566,6],"]":[573,4],"^":[578,8],"_":[587,8],"`":[596,4],"a":[601,8],"b":[610,9],"c":[620,8],"d":[629,9],"e":[639,9],"f":[649,6],"g":[656,9],"h":[666,9],"i":[676,2],"j":[679,4],"k":[684,9],"l":[694,2],"m":[697,14],"n":[712,9],"o":[722,9],"p":[732,9],"q":[742,9],"r":[752,7],"s":[760,8],"t":[769,6],"u":[776,9],"v":[786,10],"w":[797,13],"x":[811,10],"y":[822,10],"z":[833,8],"{":[842,6],"|":[849,2],"}":[852,6],"~":[859,10],"·":[870,2],"×":[873,9],"°":[883,5]}};
+const COL = { panel: '#0f0f1a', line: '#2a2c3a', text: '#bfc2cd', dim: '#6b6f82', faint: '#44475a', out: '#14131f', white: '#e3e5ec',
+  steel: ['#3a3d4e', '#5d6174', '#8a8ea0', '#bfc2cd'], ochre: ['#7a4a22', '#b8752c', '#dba445', '#f2d27a'], ion: ['#2c6f8a', '#4fb0c8', '#9be4ee', '#eaffff'],
+  ember: ['#8a2f2a', '#d0563a', '#f09a5a', '#ffe0b0'], acid: ['#2a5a36', '#4c9a50', '#96d66e', '#e2ffb0'], captain: '#5a9be0', gunner: '#dba445', engineer: '#58b0a0' };
+const W = 640, H = 360;
+
+class BitmapFont {
+  constructor(img, meta) { this.img = img; this.meta = meta; this.unit = meta.unit || 1; this.cache = new Map(); }
+  tinted(color) {
+    let c = this.cache.get(color);
+    if (!c) {
+      c = document.createElement('canvas'); c.width = this.img.width; c.height = this.img.height;
+      const g = c.getContext('2d'); g.drawImage(this.img, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
+      this.cache.set(color, c);
+    }
+    return c;
+  }
+  width(text) { const m = this.meta; let w = 0; for (const ch of text) w += ch === ' ' ? m.space : (m.glyphs[ch] || m.glyphs['?'])[1] + m.spacing; return Math.max(0, w - m.spacing) * this.unit; }
+  draw(ctx, text, x, y, color, opts = {}) {
+    const m = this.meta, k = this.unit, src = this.tinted(color), w = this.width(text);
+    const snap = (v) => Math.round(v / k) * k;
+    let cx = snap(opts.align === 'c' ? x - w / 2 : opts.align === 'r' ? x - w : x);
+    const top = snap(y) - m.capTop * k;
+    for (const ch of text) {
+      if (ch === ' ') { cx += m.space * k; continue; }
+      const g = m.glyphs[ch] || m.glyphs['?'];
+      ctx.drawImage(src, g[0], 0, g[1], m.height, cx, top, g[1] * k, m.height * k);
+      cx += (g[1] + m.spacing) * k;
+    }
+    return w;
+  }
+}
+const HAIR = 0.5;
+function rect(ctx, x, y, w, h, fill, stroke) {
+  if (fill) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); }
+  if (stroke) { ctx.fillStyle = stroke; ctx.fillRect(x, y, w, HAIR); ctx.fillRect(x, y + h - HAIR, w, HAIR); ctx.fillRect(x, y, HAIR, h); ctx.fillRect(x + w - HAIR, y, HAIR, h); }
+}
+let font;
+function label(ctx, x, y, text, o = {}) {
+  const pad = o.pad ?? 4, w = font.width(text) + pad * 2;
+  const x0 = Math.round(o.anchor === 'c' ? x - w / 2 : o.anchor === 'r' ? x - w : x);
+  rect(ctx, x0, y, w, 14, o.bg ?? COL.panel, o.border === undefined ? COL.line : o.border);
+  font.draw(ctx, text, x0 + pad, y + 4, o.fg ?? COL.text);
+  return x0 + w;
+}
+function bar(ctx, x, y, w, frac, color, h = 6) {
+  rect(ctx, x, y, w, h, '#1c1c28', COL.out);
+  if (frac > 0) rect(ctx, x + 1, y + 1, Math.max(1, Math.round((w - 2) * frac)), h - 2, color);
+}
+function wrap(text, w) {
+  const out = []; let line = '';
+  for (const word of text.split(' ')) { const next = line ? line + ' ' + word : word; if (font.width(next) > w && line) { out.push(line); line = word; } else line = next; }
+  if (line) out.push(line); return out;
+}
+
+// The zones, in game pixels.
+const ZONES = {
+  posts: { x: 6, y: 6, w: 200, h: 34, c: '#5a9be0', name: 'POSTS' },
+  danger: { x: 214, y: 6, w: 212, h: 34, c: '#f09a5a', name: 'DANGER' },
+  status: { x: 470, y: 6, w: 164, h: 150, c: '#9be4ee', name: 'STATUS' },
+  comms: { x: 6, y: 46, w: 176, h: 150, c: '#dba445', name: 'COMMS' },
+  bottom: { x: 6, y: 296, w: 628, h: 58, c: '#96d66e', name: 'PANELS', inside: true },
+};
+const PLAY = { x: 6, y: 44, w: 628, h: 248 };
+
+const KIND = { radio: COL.ochre[2], ship: COL.ion[2], story: COL.captain, trade: COL.acid[2] };
+const START = {
+  captain: [
+    { kind: 'radio', from: 'CHARTER TEST DOCK', text: 'PIRATES AT OUR DOCK. ANYONE OUT THERE, WE NEED HELP.', age: 4 },
+    { kind: 'ship', text: 'SHIELD DOWN  ·  RECHARGING', age: 9 },
+    { kind: 'ship', text: 'DART BUILT  ·  2 OF 3 READY', age: 21 },
+    { kind: 'trade', text: 'JOB  ·  CARGO TO OLD PIER  ·  1:40 LEFT', age: 48 },
+  ],
+  engineer: [
+    { kind: 'ship', text: 'ENGINES DAMAGED  ·  REPAIR IN PROGRESS', age: 3 },
+    { kind: 'ship', text: 'OVERLOAD READY ON WEAPONS', age: 12 },
+    { kind: 'radio', from: 'CHARTER TEST DOCK', text: 'PIRATES AT OUR DOCK.', age: 30 },
+  ],
+  away: [
+    { kind: 'ship', text: 'ENGINEER  ·  QUIET AND QUICK WITH LOCKS AND MACHINES', age: 2 },
+    { kind: 'story', from: 'ADA IBARRA', text: 'THE CIPHER KEY IS IN THE VAULT. THE POWER FIRST.', age: 11 },
+    { kind: 'ship', text: 'GUARD TAKEN DOWN', age: 26 },
+  ],
+};
+const MORE = [
+  { kind: 'radio', from: 'WARDEN PATROL', text: 'FREIGHTER, HOLD YOUR COURSE. WE ARE ON OUR WAY.' },
+  { kind: 'ship', text: 'HULL BREACH SEALED' },
+  { kind: 'story', from: 'ADA IBARRA', text: 'SOMEBODY MADE THE SPARROW DISAPPEAR.' },
+  { kind: 'trade', text: 'PAID 240 CR  ·  BOUNTY ON THE GUNBOAT' },
+];
+let scene = 'captain', msgs = [], folded = false, more = 0, shownAt = performance.now();
+const bg = {};
+
+function drawZones(ctx) {
+  ctx.save();
+  for (const z of Object.values(ZONES)) {
+    ctx.fillStyle = z.c; ctx.globalAlpha = 0.14; ctx.fillRect(z.x, z.y, z.w, z.h);
+    ctx.globalAlpha = 0.9; rect(ctx, z.x, z.y, z.w, z.h, null, z.c);
+    ctx.globalAlpha = 1;
+    const ty = z.inside ? z.y + 3 : z.y + z.h + 3;
+    const tw = font.width(z.name) + 6;
+    rect(ctx, z.x + z.w - tw, ty - 2, tw, 11, '#05050b');
+    font.draw(ctx, z.name, z.x + z.w - 3, ty, z.c, { align: 'r' });
+  }
+  ctx.setLineDash([3, 3]); ctx.strokeStyle = '#8a8ea0'; ctx.lineWidth = 0.5; ctx.strokeRect(PLAY.x + 0.5, PLAY.y + 0.5, PLAY.w - 1, PLAY.h - 1);
+  font.draw(ctx, 'PLAY AREA', PLAY.x + PLAY.w / 2, PLAY.y + PLAY.h + 4, '#8a8ea0', { align: 'c' });
+  ctx.restore();
+}
+
+function drawTabs(ctx, active) {
+  let x = 8;
+  for (const [n, name, c] of [[1, 'CAPTAIN', COL.captain], [2, 'GUNNER', COL.gunner], [3, 'ENGINEER', COL.engineer]]) {
+    const on = name.toLowerCase() === active;
+    x = label(ctx, x, 8, `${n}  ${name}`, on ? { bg: c, fg: COL.out, border: null } : { fg: COL.dim }) + 3;
+  }
+}
+
+function drawComms(ctx, now) {
+  const z = ZONES.comms;
+  const fresh = msgs.filter((m) => m.unread).length;
+  if (folded) {
+    label(ctx, z.x + 2, z.y + 2, fresh ? `K  COMMS  ·  ${fresh} NEW` : 'K  COMMS', { fg: fresh ? COL.ochre[2] : COL.dim, border: fresh ? COL.ochre[0] : COL.line });
+    return;
+  }
+  ctx.globalAlpha = 0.86; rect(ctx, z.x + 2, z.y + 2, z.w - 4, z.h - 4, COL.panel, COL.line); ctx.globalAlpha = 1;
+  font.draw(ctx, 'COMMS', z.x + 8, z.y + 8, COL.text);
+  font.draw(ctx, fresh ? `${fresh} NEW` : 'K  FOLD', z.x + z.w - 8, z.y + 8, fresh ? COL.ochre[2] : COL.faint, { align: 'r' });
+  rect(ctx, z.x + 6, z.y + 18, z.w - 12, HAIR, COL.line);
+  let y = z.y + 23;
+  const bottom = z.y + z.h - 6;
+  msgs.forEach((m, i) => {
+    const lines = wrap(m.text, z.w - 44);
+    const head = m.from ? 1 : 0;
+    const h = (lines.length + head) * 10 + 8;
+    if (y + h > bottom) return;
+    const t = (now - m.born) / 1000;
+    const slide = Math.max(0, 1 - t / 0.25);
+    const glow = Math.max(0, 1 - t / 1.6);
+    ctx.save();
+    ctx.globalAlpha = Math.max(0.35, 1 - i * 0.16) * (1 - slide);
+    ctx.translate(-slide * 20, 0);
+    if (glow > 0) { ctx.globalAlpha *= 1; rect(ctx, z.x + 6, y - 2, z.w - 12, h - 2, `rgba(219,164,69,${0.18 * glow})`); }
+    rect(ctx, z.x + 7, y - 1, 1.5, h - 4, KIND[m.kind]);
+    let ly = y + 2;
+    if (head) { font.draw(ctx, m.from, z.x + 13, ly, KIND[m.kind]); ly += 10; }
+    lines.forEach((l) => { font.draw(ctx, l, z.x + 13, ly, i === 0 ? COL.text : COL.dim); ly += 10; });
+    const age = Math.round(m.age + t);
+    font.draw(ctx, age < 60 ? age + ' S' : Math.floor(age / 60) + ' MIN', z.x + z.w - 8, y + 2, COL.faint, { align: 'r' });
+    ctx.restore();
+    y += h;
+  });
+}
+
+function edgeArrow(ctx, x, y, a, color, text) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-3, -4); ctx.lineTo(-3, 4); ctx.closePath(); ctx.fill(); ctx.restore();
+  if (!text) return;
+  // The words go beside the arrow, on the side toward the middle of the screen, never on it.
+  const w = font.width(text);
+  const tx = x - Math.cos(a) * (w / 2 + 10);
+  const ty = y - Math.sin(a) * 14 - 3;
+  font.draw(ctx, text, tx, ty, color, { align: 'c' });
+}
+
+function drawSpaceHud(ctx, post, now) {
+  drawTabs(ctx, post);
+  // The post's own line, under the tabs.
+  const line = post === 'captain' ? 'C  SET A COURSE' : post === 'engineer' ? 'POWER  ·  REPAIRING ENGINES' : '';
+  font.draw(ctx, line, 8, 28, COL.faint);
+  // Danger, top middle, at most two lines.
+  label(ctx, W / 2, 8, 'HULL CRITICAL', { anchor: 'c', fg: COL.ember[2], border: COL.ember[0] });
+  label(ctx, W / 2, 24, 'ENEMY ALARM  ·  9 HOSTILES  ·  HERE', { anchor: 'c', fg: COL.ember[2], border: COL.ember[0] });
+  // Status, top right.
+  label(ctx, W - 8, 8, `TEST MODE  ${post.toUpperCase()}  5000 CR`, { anchor: 'r', fg: COL.ochre[2] });
+  label(ctx, W - 8, 24, 'IRON MOUTH  KILLS 0  0:04', { anchor: 'r', fg: COL.dim });
+  rect(ctx, W - 70, 42, 62, 62, '#05050b', COL.line);
+  for (const [dx, dy, c] of [[0, 0, COL.captain], [-12, 6, COL.ember[1]], [8, -10, COL.ember[1]], [14, 12, COL.ochre[2]], [-20, -18, COL.steel[2]], [20, -22, COL.steel[2]]]) rect(ctx, W - 39 + dx, 73 + dy, 2, 2, c);
+  font.draw(ctx, 'M  MAP    J  STARS', W - 8, 112, COL.faint, { align: 'r' });
+  font.draw(ctx, '4 HOSTILES IN SIGHT', W - 8, 126, COL.ember[2], { align: 'r' });
+  font.draw(ctx, 'DISTRESS  ·  CHARTER TEST DOCK  ·  2:25', W - 8, 138, COL.ochre[3], { align: 'r' });
+  // Arrows along the edge of the play area, never on the panels.
+  const P = PLAY;
+  edgeArrow(ctx, ZONES.comms.x + ZONES.comms.w + 8, 120, Math.PI, COL.ember[1], '');
+  edgeArrow(ctx, P.x + 10, 240, Math.PI, COL.ember[1], '107 M');
+  edgeArrow(ctx, 300, P.y + P.h - 6, Math.PI / 2, COL.steel[2], '114 M');
+  edgeArrow(ctx, 380, P.y + P.h - 6, Math.PI / 2, COL.ochre[2], '53 M');
+  edgeArrow(ctx, ZONES.status.x - 8, 200, 0, COL.ochre[3], 'DISTRESS 106 M');
+  // Bottom: bars left, the post's panel in the middle, the button and one help line on the right.
+  const by = 314;
+  rect(ctx, 8, by - 4, 136, 42, COL.panel, COL.line);
+  [['FUEL', 0.04, COL.ochre[2]], ['SH OFF', 0, COL.ion[2]], ['HULL', 0.06, COL.ember[1]]].forEach(([n, f, c], i) => { font.draw(ctx, n, 12, by + 1 + i * 12, COL.dim); bar(ctx, 54, by + i * 12, 84, f, c); });
+  if (post === 'captain') {
+    rect(ctx, 150, by - 4, 150, 42, COL.panel, COL.line);
+    font.draw(ctx, 'THROTTLE', 156, by + 4, COL.dim); bar(ctx, 210, by + 3, 84, 0.6, COL.captain);
+    font.draw(ctx, 'SPEED', 156, by + 18, COL.dim); font.draw(ctx, '90', 210, by + 18, COL.text);
+    label(ctx, 306, by - 4, 'GUNS  PULSE', { fg: COL.ochre[2] });
+    font.draw(ctx, 'W S THROTTLE  ·  A D TURN  ·  X STOP  ·  CLICK FIRE', W - 8, 346, COL.faint, { align: 'r' });
+    label(ctx, W - 8, 318, 'Q  DOCK', { anchor: 'r', fg: COL.text, border: COL.ion[1] });
+  } else {
+    rect(ctx, 150, by - 4, 300, 42, COL.panel, COL.line);
+    [['WEAPONS', 2, COL.ochre[2]], ['SHIELDS', 2, COL.ion[2]], ['ENGINES', 2, COL.captain], ['REPAIR', 2, COL.gunner]].forEach(([n, p, c], i) => {
+      const x = 156 + i * 74; font.draw(ctx, n, x, by + 4, i === 0 ? COL.text : COL.dim);
+      for (let k = 0; k < 4; k++) rect(ctx, x + font.width(n) + 4 + k * 5, by + 3, 4, 6, k < p ? c : '#1c1c28');
+    });
+    font.draw(ctx, 'ALL SYSTEMS 100%', 156, by + 20, COL.acid[2]);
+    font.draw(ctx, 'LEFT RIGHT PICK  ·  UP DOWN POWER  ·  Z BOOST', W - 8, 346, COL.faint, { align: 'r' });
+    label(ctx, W - 8, 318, 'V  OPEN THE PANEL', { anchor: 'r', fg: COL.text, border: COL.ion[1] });
+  }
+}
+
+function drawAwayHud(ctx, now) {
+  label(ctx, 8, 8, 'BOARDING', { bg: COL.white, fg: COL.out, border: null });
+  label(ctx, 74, 8, 'AWAY FROM YOUR POST', { fg: COL.faint });
+  font.draw(ctx, 'PIRATE TEST HOLD  ·  POWER FIRST', 8, 28, COL.ochre[2]);
+  label(ctx, W / 2, 8, 'ENEMY ALARM  ·  5 HOSTILES  ·  4 S OUT', { anchor: 'c', fg: COL.ember[2], border: COL.ember[0] });
+  label(ctx, W - 8, 8, 'CARRY  0 / 5', { anchor: 'r', fg: COL.ochre[2] });
+  label(ctx, W - 8, 24, 'CAPTAIN  5000 CR', { anchor: 'r', fg: COL.dim });
+  rect(ctx, W - 92, 42, 84, 84, '#05050b', COL.line);
+  ctx.strokeStyle = COL.steel[1]; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.arc(W - 50, 84, 32, 0, 7); ctx.stroke();
+  for (let i = 0; i < 6; i++) rect(ctx, W - 72 + (i % 3) * 14, 64 + Math.floor(i / 3) * 18, 10, 12, null, COL.steel[1]);
+  font.draw(ctx, 'MIDDLE', W - 50, 132, COL.dim, { align: 'c' });
+  // Bottom.
+  rect(ctx, 8, 330, 100, 20, COL.panel, COL.line); font.draw(ctx, 'HP', 12, 337, COL.dim); bar(ctx, 30, 336, 72, 1, '#58b0a0');
+  let x = 114;
+  for (const [t, on] of [['TELEPORT READY', 0], ['RIFLE', 1], ['R  TRANQ 6', 0], ['GRENADES 3', 0], ['T  TURRET', 0]]) x = label(ctx, x, 336, t, on ? { bg: COL.ochre[2], fg: COL.out, border: null } : { fg: COL.dim }) + 3;
+  label(ctx, W - 8, 312, 'E  BACK TO THE SHIP', { anchor: 'r', fg: COL.text, border: COL.ion[1] });
+  font.draw(ctx, 'F LAMP  ·  Q FLARE  ·  G GRENADE', W - 8, 346, COL.faint, { align: 'r' });
+}
+
+function frame(now) {
+  const c = document.getElementById('mock');
+  const ctx = c.getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(bg[scene === 'away' ? 'away' : 'space'], 0, 0, 1280, 720);
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  if (scene === 'away') {
+    // Room names under a panel are hidden; the rest stay.
+    drawAwayHud(ctx, now);
+  } else drawSpaceHud(ctx, scene, now);
+  // Folds itself after eight seconds without news.
+  if (!folded && now - shownAt > 8000 && msgs.every((m) => !m.unread)) { folded = true; }
+  msgs.forEach((m) => { if (m.unread && now - m.born > 2500 && !folded) m.unread = false; });
+  drawComms(ctx, now);
+  if (document.getElementById('showZones').checked) drawZones(ctx);
+  document.getElementById('fold').textContent = folded ? 'Öppna panelen' : 'Fäll ihop panelen';
+  requestAnimationFrame(frame);
+}
+
+function setScene(s) {
+  scene = s; const now = performance.now();
+  msgs = START[s].map((m, i) => ({ ...m, born: now - 5000 - i * 1000, unread: false }));
+  folded = false; shownAt = now;
+  for (const b of document.querySelectorAll('#scenes button')) b.setAttribute('aria-pressed', String(b.dataset.scene === s));
+}
+document.getElementById('scenes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setScene(b.dataset.scene); });
+document.getElementById('push').addEventListener('click', () => {
+  const now = performance.now();
+  msgs.unshift({ ...MORE[more++ % MORE.length], age: 0, born: now, unread: true });
+  msgs = msgs.slice(0, 7);
+  folded = false; shownAt = now;
+});
+document.getElementById('fold').addEventListener('click', () => { folded = !folded; shownAt = performance.now(); if (!folded) msgs.forEach((m) => (m.unread = false)); });
+
+const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
+Promise.all([load('../../../assets/font.png'), load('ui-zones/clean-space.jpg'), load('ui-zones/clean-away.jpg')]).then(([f, s, a]) => {
+  font = new BitmapFont(f, FONT_META); bg.space = s; bg.away = a;
+  setScene('captain'); requestAnimationFrame(frame);
+});
+</script>
+<script type="module" src="../../../src/playtest-start.js"></script>
+</body>
+</html>
