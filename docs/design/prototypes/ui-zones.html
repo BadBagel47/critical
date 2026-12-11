@@ -32,12 +32,19 @@
   .q { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin: 10px 0; }
   .q b { color: var(--warn); }
   .note { font-size: 13px; color: var(--dim); }
+  table.list { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+  table.list th, table.list td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.list th { color: var(--dim); font-weight: 600; }
+  table.list td:first-child { color: #ff6fa0; font-weight: 700; white-space: nowrap; }
+  table.list td:nth-child(2) { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+  table.list tr.group td { color: var(--accent); font-weight: 600; font-family: inherit; padding-top: 16px; }
+  .scroll { overflow-x: auto; }
 </style>
 </head>
 <body>
 <main>
 <h1>Ordning på texterna på skärmen</h1>
-<p class="lead">Designskiss för D-321, 2026-12-11 (docs/design/prototypes/ui-zones.html). Inget är byggt. Skissen visar hur skärmen ser ut i dag, var texterna krockar, och ett förslag med fasta platser och en kommunikationspanel.</p>
+<p class="lead">Designskiss för D-321, 2026-12-11 (docs/design/prototypes/ui-zones.html). Inget är byggt. Skissen visar hur skärmen ser ut i dag, var texterna krockar, <a href="#bort" style="color:var(--accent)">vad som kan tas bort</a>, och ett förslag med fasta platser och en kommunikationspanel.</p>
 
 <h2>Så ser det ut i dag</h2>
 <p>Bilderna är tagna ur spelet med pirater, ett anfall och nästan tomt bränsle. Texterna har ingen bestämd plats, så de hamnar ovanpå varandra när det händer mycket.</p>
@@ -47,6 +54,20 @@
   <figure><img class="shot" alt="Bordning i dag" src="ui-zones/away.jpg"><figcaption>Bordning: larmet och raden BOARDING ligger över rummens namn, och tre rader överst konkurrerar om samma plats.</figcaption></figure>
   <figure><div class="q" style="margin:0;height:100%"><p><b>Det som går igen</b></p><ul><li>Händelser dyker upp mitt på skärmen och försvinner, ofta i samma rad som faran.</li><li>Pilarna vid kanten vet inte var panelerna är.</li><li>Varje skärm har egna platser för samma sorts text.</li><li>Det som har sagts går bara att läsa i loggen på L.</li></ul></div></figure>
 </div>
+
+
+<h2 id="bort">Det som kan tas bort</h2>
+<p>Allt som skrivs på skärmen är genomgånget. Det som är märkt med ett id kan tas bort utan att något går förlorat: det syns redan på annat sätt, står på en annan plats, eller är en tangent som finns i hjälpen på H och på pekskärmens knappar. Det som inte är märkt behålls. Svara gärna med de id:n du vill behålla, till exempel "behåll TX3".</p>
+<div class="pair">
+  <figure><canvas class="mark" data-img="ui-zones/captain.jpg" data-marks="captain" width="1280" height="720"></canvas><figcaption>Captain i strid.</figcaption></figure>
+  <figure><canvas class="mark" data-img="ui-zones/engineer.jpg" data-marks="engineer" width="1280" height="720"></canvas><figcaption>Engineer.</figcaption></figure>
+  <figure><canvas class="mark" data-img="ui-zones/away.jpg" data-marks="away" width="1280" height="720"></canvas><figcaption>Bordning.</figcaption></figure>
+  <figure><div class="q" style="margin:0;height:100%"><p><b>Sammanfattning</b></p><ul><li>22 fasta texter och 11 sorters meddelanden kan tas bort.</li><li>Det mesta är hjälprader med tangenter, siffror som staplar och pilar redan visar, och meddelanden som bara bekräftar något man ser hända.</li><li>Det som är kvar är det man behöver för att spela: posterna, faran, kartan, skrov och bränsle, postens panel och knapparna.</li></ul></div></figure>
+</div>
+<div class="scroll"><table class="list">
+<thead><tr><th>Id</th><th>Text</th><th>Var</th><th>Varför den kan tas bort</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
 
 <h2>Förslaget: fasta platser</h2>
 <p>Varje sorts text får en egen plats som inget annat ritar i. Det som rör sig, som pilarna och rummens namn, håller sig inne på spelytan i mitten.</p>
@@ -358,6 +379,90 @@ Promise.all([load('../../../assets/font.png'), load('ui-zones/clean-space.jpg'),
   font = new BitmapFont(f, FONT_META); bg.space = s; bg.away = a;
   setScene('captain'); requestAnimationFrame(frame);
 });
+</script>
+
+<script>
+{
+  const ROWS = [
+    ['Rymden, alla poster'],
+    ['TX1', 'IRON MOUTH  KILLS 0  0:04', 'uppe till höger', 'Systemets namn står på kartan och i meddelandet när ni kommer fram. Antal nedskjutna och speltiden visas när spelet är slut.'],
+    ['TX2', 'M  MAP    J  STARS', 'under minikartan', 'Tangenterna finns i hjälpen på H, och pekskärmen har egna knappar.'],
+    ['TX3', '4 HOSTILES IN SIGHT', 'sensorremsan', 'Fienderna syns på skärmen, och pilarna visar dem utanför bild. Obs: ditt beslut MD2 sa att det som syns alltid visas i remsan, så det här ändrar det beslutet.'],
+    ['TX4', '107 M, 114 M, 53 M …', 'vid pilarna i kanten', 'Pilen räcker för att visa var något är. Avståndet till målet står redan i kursen när en kurs är satt.'],
+    ['TX5', 'DISTRESS 106 M', 'vid pilen till nödanropet', 'Står redan i sensorremsan, med tiden som är kvar. Pilen behålls.'],
+    ['TX6', 'STEERING 89%, ENGINES 100%', 'nere till höger', 'Procenttalen säger samma sak som staplarna bredvid. Namnen och staplarna behålls.'],
+    ['TX7', "K  SHIP'S COMPUTER OFF", 'ovanför skrov och bränsle', 'Behövs bara när datorn är på. Av är det vanliga, och K står i hjälpen.'],
+    ['Captain'],
+    ['TX8', 'C  SET A COURSE', 'under flikarna', 'En tangent som står i hjälpen. Kursen själv visas när den är satt.'],
+    ['TX9', 'W S THROTTLE  ·  A D TURN  ·  X STOP  ·  SHIFT AFTERBURNER', 'nere till höger', 'Tangenter som står i hjälpen.'],
+    ['TX10', '·  CLICK FIRE  ·  WHEEL WEAPON', 'efter GUNS PULSE', 'Tangenter som står i hjälpen. Vapnets namn behålls.'],
+    ['Gunner'],
+    ['TX11', 'MOUSE AIM  ·  CLICK FIRE  ·  Q OR WHEEL WEAPON', 'nere till höger', 'Tangenter som står i hjälpen.'],
+    ['Engineer'],
+    ['TX12', 'Q PULSE  ·  B BUOY', 'nere till höger', 'Tangenter som står i hjälpen och på pekskärmens knappar.'],
+    ['TX13', 'LEFT RIGHT PICK  ·  UP DOWN POWER  ·  Z CHARGE THE BOOST', 'under panelen', 'Tangenter som står i hjälpen. Det är också den raden som skrivs ovanpå ALL SYSTEMS.'],
+    ['TX14', 'CLICK PIPS AND NODES  ·  SHIFT CLICK QUEUES', 'i den öppna panelen', 'Tangenter som står i hjälpen.'],
+    ['TX15', 'M  OPEN THE MAP TO SEND PROBES', 'i den öppna panelen', 'Tangent som står i hjälpen.'],
+    ['TX16', 'LOWER ONE TO RAISE ANOTHER', 'i den öppna panelen', 'Meddelandet NO FREE POWER säger samma sak just när det behövs.'],
+    ['Bordning'],
+    ['TX17', 'AWAY FROM YOUR POST', 'uppe till vänster', 'BOARDING bredvid säger redan att man är borta från posten.'],
+    ['TX18', 'ENGINEER  ·  QUIET AND QUICK WITH LOCKS AND MACHINES', 'under BOARDING', 'Står kvar hela bordningen. Räcker som ett meddelande när man går ombord.'],
+    ['TX19', 'CAPTAIN  5000 CR', 'uppe till höger', 'Pengarna går inte att använda på en fientlig bas. De visas där man handlar.'],
+    ['TX20', 'CARRY  0 / 5', 'uppe till höger', 'Behövs först när man bär något.'],
+    ['TX21', 'TELEPORT READY', 'nere', 'Redo är det vanliga. Visas bara medan teleportern laddar.'],
+    ['TX22', 'F LAMP  ·  Q FLARE  ·  G GRENADE', 'nere till höger', 'F LAMP och Q FLARES står redan på knapparna bredvid, och G i hjälpen.'],
+    ['Meddelanden som bara bekräftar det man ser'],
+    ['TX23', 'BOARDING', 'mitt på skärmen', 'Står redan uppe till vänster.'],
+    ['TX24', 'BACK ON THE SHIP', 'mitt på skärmen', 'Man ser skeppet och postens skärm igen.'],
+    ['TX25', 'ON THE MIDDLE FLOOR, DOWN IN THE BASEMENT …', 'mitt på skärmen', 'Våningen står under minikartan.'],
+    ['TX26', 'PROBE AWAY, RADAR BUOY DROPPED, TURRET DEPLOYED', 'mitt på skärmen', 'Man ser sonden, bojen och tornet.'],
+    ['TX27', 'GUARD ASLEEP, GUARD TAKEN DOWN', 'mitt på skärmen', 'Man ser vakten falla.'],
+    ['TX28', 'ORE TO THE HOLD', 'mitt på skärmen', 'Malmen i lastrummet står över skrov och bränsle.'],
+    ['TX29', 'JUMP DRIVE CHARGING', 'mitt på skärmen', 'JUMPING TO … IN … S står redan överst.'],
+    ['TX30', 'TELEPORTER CHARGING  ·  … S', 'mitt på skärmen', 'Står redan i raden om dockningen.'],
+    ['TX31', "SHIP'S COMPUTER ON / OFF", 'mitt på skärmen', 'Flikarna visar AUTO när datorn kör en post.'],
+    ['TX32', 'BOOST', 'mitt på skärmen', 'Man ser skeppet rusa iväg.'],
+    ['TX33', 'REPAIRS STARTED, GUN SWITCHED ON', 'mitt på skärmen', 'Delen i panelen visar att den lagas, och kanonen syns.'],
+  ];
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  document.getElementById('rows').innerHTML = ROWS.map((r) =>
+    r.length === 1 ? `<tr class="group"><td colspan="4">${esc(r[0])}</td></tr>` : `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`,
+  ).join('');
+  // Where each id sits on the pictures, in their own pixels.
+  // Each mark: the id, the box round the text, and where the id goes beside it (the pictures' own pixels).
+  const MARKS = {
+    captain: [['TX1', 996, 48, 1266, 76, 958, 62], ['TX2', 1093, 216, 1266, 236, 1058, 226], ['TX3', 1082, 244, 1266, 264, 1048, 254],
+      ['TX4', 30, 130, 92, 150, 124, 140], ['TX4', 498, 626, 552, 648, 525, 606], ['TX4', 608, 624, 672, 648, 640, 606], ['TX4', 726, 626, 777, 648, 752, 606], ['TX4', 283, 634, 332, 656, 300, 614],
+      ['TX5', 898, 633, 1057, 657, 977, 612], ['TX6', 1060, 614, 1202, 660, 1028, 637], ['TX8', 14, 52, 172, 72, 206, 62],
+      ['TX9', 703, 686, 1268, 710, 672, 698], ['TX10', 426, 622, 720, 646, 573, 600]],
+    engineer: [['TX1', 996, 48, 1266, 76, 958, 62], ['TX2', 1093, 216, 1266, 236, 1058, 226], ['TX3', 1094, 244, 1266, 264, 1060, 254],
+      ['TX4', 30, 271, 92, 291, 124, 281], ['TX4', 362, 630, 422, 654, 392, 610], ['TX4', 538, 626, 742, 648, 640, 606],
+      ['TX5', 810, 630, 964, 654, 887, 610], ['TX12', 1120, 686, 1268, 710, 1088, 698], ['TX13', 370, 680, 937, 704, 970, 692]],
+    away: [['TX17', 132, 16, 374, 44, 412, 30], ['TX18', 16, 48, 558, 76, 286, 94], ['TX19', 1084, 44, 1266, 72, 1050, 58],
+      ['TX20', 1134, 16, 1266, 44, 1098, 30], ['TX21', 228, 672, 402, 700, 314, 650], ['TX22', 1158, 686, 1268, 710, 1126, 698], ['TX23', 584, 84, 696, 112, 734, 98]],
+  };
+  for (const c of document.querySelectorAll('canvas.mark')) {
+    const img = new Image();
+    img.onload = () => {
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0, c.width, c.height);
+      g.font = '700 20px system-ui, sans-serif';
+      g.textBaseline = 'middle';
+      for (const [id, x0, y0, x1, y1, x, y] of MARKS[c.dataset.marks]) {
+        g.strokeStyle = '#ff3d7f'; g.lineWidth = 3;
+        g.strokeRect(x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6);
+        const w = g.measureText(id).width + 16;
+        g.fillStyle = 'rgba(0,0,0,0.55)';
+        g.beginPath(); g.roundRect(x - w / 2 + 2, y - 13 + 3, w, 26, 13); g.fill();
+        g.fillStyle = '#ff3d7f';
+        g.beginPath(); g.roundRect(x - w / 2, y - 13, w, 26, 13); g.fill();
+        g.fillStyle = '#fff';
+        g.fillText(id, x - w / 2 + 8, y + 1);
+      }
+    };
+    img.src = c.dataset.img;
+  }
+}
 </script>
 <script type="module" src="../../../src/playtest-start.js"></script>
 </body>
