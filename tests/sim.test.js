@@ -14,7 +14,7 @@ import {
 } from '../src/sim/ship.js';
 import { damageShip } from '../src/sim/damage.js';
 import { thingsOf, portsOf, solidCircles, dockTargets, mapInfo, addThing } from '../src/sim/things.js';
-import { hurtVessel, makeVessel } from '../src/sim/vessels.js';
+import { hurtVessel, makeVessel, steer } from '../src/sim/vessels.js';
 import { weaponsOf } from '../src/sim/weapons.js';
 import { SHIPS, HULLS } from '../src/sim/kinds.js';
 import { summon } from '../src/sim/testing.js';
@@ -2738,4 +2738,29 @@ test('B-319: the test mode calls in only by its own names, never by a name every
     assert.equal(summon(s, name), null, name);
   assert.equal(summon(s, 'fighters'), 'THREE PIRATE FIGHTERS');
   assert.equal(summon(createState(6), 'fighters'), null, 'not in an ordinary game');
+});
+
+test('R-1296 F-322: the other ships build up their turns and their speed, and never swing past where they want to point', () => {
+  const c = SHIPS.fighter;
+  const v = { heading: 0, spin: 0, pace: 0 };
+  const dt = 1 / 60;
+  steer(v, c, Math.PI / 2, c.speed, dt);
+  assert.ok(v.spin > 0 && v.spin < c.turn * 0.2, 'the turn starts slowly, not at its top rate');
+  assert.ok(v.pace > 0 && v.pace < c.speed * 0.1, 'and so does the speed');
+  let most = 0;
+  let past = false;
+  for (let i = 0; i < 600; i++) {
+    const before = v.spin;
+    steer(v, c, Math.PI / 2, c.speed, dt);
+    most = Math.max(most, Math.abs(v.spin - before) / dt);
+    if (angleDiff(Math.PI / 2, v.heading) < -0.01) past = true;
+  }
+  assert.ok(Math.abs(angleDiff(Math.PI / 2, v.heading)) < 0.01, 'it ends up pointing where it wants');
+  assert.ok(!past, 'without swinging past');
+  assert.ok(most <= c.turn * B.VESSEL_TURN_ACCEL + 1e-9, 'the turn never changes faster than a ship can');
+  assert.equal(Math.round(v.pace), c.speed);
+  // A ship in a saved game from before has neither: it keeps the speed it is asked for, and starts its turn from rest.
+  const old = { heading: 0 };
+  steer(old, c, 1, 50, dt);
+  assert.equal(old.pace, 50);
 });
