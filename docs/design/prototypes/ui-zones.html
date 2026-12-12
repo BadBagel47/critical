@@ -57,7 +57,15 @@
 
 
 <h2 id="bort">Det som kan tas bort</h2>
-<p>Allt som skrivs på skärmen är genomgånget. Det som är märkt med ett id kan tas bort utan att något går förlorat: det syns redan på annat sätt, står på en annan plats, eller är en tangent som finns i hjälpen på H och på pekskärmens knappar. Det som inte är märkt behålls. Svara gärna med de id:n du vill behålla, till exempel "behåll TX3".</p>
+<p>Allt som skrivs på skärmen är genomgånget. Det som är märkt med ett id kan tas bort utan att något går förlorat: det syns redan på annat sätt, står på en annan plats, eller är en tangent som finns i hjälpen på H och på pekskärmens knappar. Det som inte är märkt behålls.</p>
+<p><b>Så väljer du:</b> klicka eller tryck på en ruta i bilderna, eller på knappen i tabellen. Första gången blir den <span style="color:#ff5a5a">överstruken, ta bort</span>, andra gången <span style="color:#6fd38a">grön, behåll</span>, tredje gången ovald igen. Samma id ändras på alla bilder. Med <b>Rita fritt</b> kan du dessutom rita med fingret eller musen, till exempel för att ringa in något som inte är märkt, och ta en skärmbild att klistra in i chatten. Valen sparas i webbläsaren.</p>
+<div class="ctl">
+  <label><input type="checkbox" id="pen"> Rita fritt</label>
+  <button id="erase">Sudda det ritade</button>
+  <button id="allRemove">Ta bort alla som inte är valda</button>
+  <button id="reset">Börja om</button>
+</div>
+<div class="q" id="summaryBox"><p><b>Ditt val</b></p><p id="summary" class="note"></p><div class="ctl"><button id="copy">Kopiera valet</button><span id="copied" class="note"></span></div><textarea id="summaryText" readonly rows="3" style="width:100%;background:#0b0b12;color:#d9dbe3;border:1px solid #2a2c3a;border-radius:6px;padding:8px;font:14px/1.5 ui-monospace,Menlo,monospace"></textarea><p class="note">Klistra in texten här i chatten, så gör jag om skissen med bara det som är kvar.</p></div>
 <div class="pair">
   <figure><canvas class="mark" data-img="ui-zones/captain.jpg" data-marks="captain" width="1280" height="720"></canvas><figcaption>Captain i strid.</figcaption></figure>
   <figure><canvas class="mark" data-img="ui-zones/engineer.jpg" data-marks="engineer" width="1280" height="720"></canvas><figcaption>Engineer.</figcaption></figure>
@@ -65,7 +73,7 @@
   <figure><div class="q" style="margin:0;height:100%"><p><b>Sammanfattning</b></p><ul><li>22 fasta texter och 11 sorters meddelanden kan tas bort.</li><li>Det mesta är hjälprader med tangenter, siffror som staplar och pilar redan visar, och meddelanden som bara bekräftar något man ser hända.</li><li>Det som är kvar är det man behöver för att spela: posterna, faran, kartan, skrov och bränsle, postens panel och knapparna.</li></ul></div></figure>
 </div>
 <div class="scroll"><table class="list">
-<thead><tr><th>Id</th><th>Text</th><th>Var</th><th>Varför den kan tas bort</th></tr></thead>
+<thead><tr><th>Id</th><th>Text</th><th>Var</th><th>Varför den kan tas bort</th><th>Val</th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
 
@@ -425,9 +433,19 @@ Promise.all([load('../../../assets/font.png'), load('ui-zones/clean-space.jpg'),
     ['TX33', 'REPAIRS STARTED, GUN SWITCHED ON', 'mitt på skärmen', 'Delen i panelen visar att den lagas, och kanonen syns.'],
   ];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const KEY = 'critical-tx-choices';
+  let pick = {};
+  try { pick = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { pick = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(pick)); } catch { /* not kept */ } };
+  const LABEL = { remove: 'Ta bort', keep: 'Behåll' };
+  const ids = ROWS.filter((r) => r.length > 1).map((r) => r[0]);
   document.getElementById('rows').innerHTML = ROWS.map((r) =>
-    r.length === 1 ? `<tr class="group"><td colspan="4">${esc(r[0])}</td></tr>` : `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`,
+    r.length === 1
+      ? `<tr class="group"><td colspan="5">${esc(r[0])}</td></tr>`
+      : `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}<td><button class="pickBtn" data-id="${esc(r[0])}"></button></td></tr>`,
   ).join('');
+  const cycle = (id) => { pick[id] = !pick[id] ? 'remove' : pick[id] === 'remove' ? 'keep' : undefined; if (!pick[id]) delete pick[id]; save(); refresh(); };
+  document.getElementById('rows').addEventListener('click', (e) => { const b = e.target.closest('.pickBtn'); if (b) cycle(b.dataset.id); });
   // Where each id sits on the pictures, in their own pixels.
   // Each mark: the id, the box round the text, and where the id goes beside it (the pictures' own pixels).
   const MARKS = {
@@ -441,27 +459,90 @@ Promise.all([load('../../../assets/font.png'), load('ui-zones/clean-space.jpg'),
     away: [['TX17', 132, 16, 374, 44, 412, 30], ['TX18', 16, 48, 558, 76, 286, 94], ['TX19', 1084, 44, 1266, 72, 1050, 58],
       ['TX20', 1134, 16, 1266, 44, 1098, 30], ['TX21', 228, 672, 402, 700, 314, 650], ['TX22', 1158, 686, 1268, 710, 1126, 698], ['TX23', 584, 84, 696, 112, 734, 98]],
   };
-  for (const c of document.querySelectorAll('canvas.mark')) {
-    const img = new Image();
-    img.onload = () => {
-      const g = c.getContext('2d');
-      g.drawImage(img, 0, 0, c.width, c.height);
-      g.font = '700 20px system-ui, sans-serif';
-      g.textBaseline = 'middle';
-      for (const [id, x0, y0, x1, y1, x, y] of MARKS[c.dataset.marks]) {
-        g.strokeStyle = '#ff3d7f'; g.lineWidth = 3;
-        g.strokeRect(x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6);
-        const w = g.measureText(id).width + 16;
-        g.fillStyle = 'rgba(0,0,0,0.55)';
-        g.beginPath(); g.roundRect(x - w / 2 + 2, y - 13 + 3, w, 26, 13); g.fill();
-        g.fillStyle = '#ff3d7f';
-        g.beginPath(); g.roundRect(x - w / 2, y - 13, w, 26, 13); g.fill();
-        g.fillStyle = '#fff';
-        g.fillText(id, x - w / 2 + 8, y + 1);
+  const COLOR = { remove: '#ff5a5a', keep: '#6fd38a' };
+  const canvases = [...document.querySelectorAll('canvas.mark')];
+  const pics = new Map();
+  const strokes = new Map(canvases.map((c) => [c, []]));
+  function draw(c) {
+    const img = pics.get(c);
+    if (!img) return;
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0, c.width, c.height);
+    g.font = '700 20px system-ui, sans-serif';
+    g.textBaseline = 'middle';
+    for (const [id, x0, y0, x1, y1, x, y] of MARKS[c.dataset.marks]) {
+      const state = pick[id];
+      const col = COLOR[state] || '#ff3d7f';
+      g.strokeStyle = col; g.lineWidth = 3;
+      g.strokeRect(x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6);
+      if (state === 'remove') {
+        g.fillStyle = 'rgba(255,60,60,0.22)'; g.fillRect(x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6);
+        g.lineWidth = 3; g.beginPath(); g.moveTo(x0 - 3, y0 - 3); g.lineTo(x1 + 3, y1 + 3); g.moveTo(x0 - 3, y1 + 3); g.lineTo(x1 + 3, y0 - 3); g.stroke();
       }
-    };
+      const text = state ? `${id} ${LABEL[state].toUpperCase()}` : id;
+      const w = g.measureText(text).width + 16;
+      g.fillStyle = 'rgba(0,0,0,0.55)';
+      g.beginPath(); g.roundRect(x - w / 2 + 2, y - 13 + 3, w, 26, 13); g.fill();
+      g.fillStyle = col;
+      g.beginPath(); g.roundRect(x - w / 2, y - 13, w, 26, 13); g.fill();
+      g.fillStyle = state === 'keep' ? '#0b2a14' : '#fff';
+      g.fillText(text, x - w / 2 + 8, y + 1);
+    }
+    g.strokeStyle = '#ffd400'; g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const line of strokes.get(c)) {
+      g.beginPath();
+      line.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
+      g.stroke();
+    }
+  }
+  function refresh() {
+    canvases.forEach(draw);
+    for (const b of document.querySelectorAll('.pickBtn')) {
+      const st = pick[b.dataset.id];
+      b.textContent = st ? LABEL[st] : 'Välj';
+      b.style.borderColor = COLOR[st] || '#2a2c3a';
+      b.style.color = COLOR[st] || '#d9dbe3';
+    }
+    const by = (st) => ids.filter((id) => pick[id] === st);
+    const left = ids.filter((id) => !pick[id]);
+    const text = `Ta bort: ${by('remove').join(', ') || 'inga'}. Behåll: ${by('keep').join(', ') || 'inga'}.` + (left.length ? ` Inte valda: ${left.join(', ')}.` : '');
+    document.getElementById('summary').textContent = `${by('remove').length} ta bort, ${by('keep').length} behåll, ${left.length} inte valda.`;
+    document.getElementById('summaryText').value = text;
+  }
+  const at = (c, e) => { const r = c.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * c.width, ((e.clientY - r.top) / r.height) * c.height]; };
+  for (const c of canvases) {
+    c.style.cursor = 'pointer';
+    c.style.touchAction = 'pan-y';
+    let line = null;
+    c.addEventListener('pointerdown', (e) => {
+      const [px, py] = at(c, e);
+      if (document.getElementById('pen').checked) {
+        line = [[px, py]]; strokes.get(c).push(line); c.setPointerCapture(e.pointerId); e.preventDefault(); return;
+      }
+      for (const [id, x0, y0, x1, y1, x, y] of MARKS[c.dataset.marks]) {
+        const inBox = px >= x0 - 10 && px <= x1 + 10 && py >= y0 - 10 && py <= y1 + 10;
+        const onBadge = Math.abs(px - x) < 60 && Math.abs(py - y) < 18;
+        if (inBox || onBadge) { cycle(id); return; }
+      }
+    });
+    c.addEventListener('pointermove', (e) => { if (line) { line.push(at(c, e)); draw(c); } });
+    const end = () => { line = null; };
+    c.addEventListener('pointerup', end);
+    c.addEventListener('pointercancel', end);
+    const img = new Image();
+    img.onload = () => { pics.set(c, img); draw(c); };
     img.src = c.dataset.img;
   }
+  document.getElementById('pen').addEventListener('change', (e) => { for (const c of canvases) { c.style.touchAction = e.target.checked ? 'none' : 'pan-y'; c.style.cursor = e.target.checked ? 'crosshair' : 'pointer'; } });
+  document.getElementById('erase').addEventListener('click', () => { for (const c of canvases) strokes.set(c, []); refresh(); });
+  document.getElementById('allRemove').addEventListener('click', () => { for (const id of ids) if (!pick[id]) pick[id] = 'remove'; save(); refresh(); });
+  document.getElementById('reset').addEventListener('click', () => { pick = {}; save(); for (const c of canvases) strokes.set(c, []); refresh(); });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const t = document.getElementById('summaryText');
+    try { await navigator.clipboard.writeText(t.value); document.getElementById('copied').textContent = 'Kopierat.'; }
+    catch { t.select(); document.getElementById('copied').textContent = 'Markerat, kopiera med Ctrl C eller Cmd C.'; }
+  });
+  refresh();
 }
 </script>
 <script type="module" src="../../../src/playtest-start.js"></script>
