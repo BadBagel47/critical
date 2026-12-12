@@ -193,6 +193,8 @@ Testbyggen sedan 2026-11-20 (användaren, DV1–DV3, projektregel i AGENTS.md):
 
 ## Decisions
 
+- Anomalier (2026-12-12, AN1, AN2, F-053): först tre sorter, ett fält där man flyger och skjuter långsammare, strålning som skadar skölden och moln som stör sensorerna; de syns på stjärnkartan när man har varit i systemet eller har systemradar.
+- NPC-skeppens svängar (2026-12-12, MJ1, F-322): mjuka svängar och fart, ingen glidning i svängarna tills vidare.
 - Missiler och raketer (2026-12-12, MI1, F-064): två olika delar. Missiler snabbare och målsökande, något långsammare vid start så att de accelererar; raketer långsammare och bara rakt fram.
 - Eskorter (2026-12-12, KO2, D-071): två åt gången, så ser vi om det räcker.
 - Adresser bakom spärren (2026-12-07, ägaren, trythis-infra Q19): GitHub-flödena använder hemligheten TRYTHIS_COUNTRY_BYPASS i critical, i huvudet x-trythis-country-bypass. Agentsessioner använder ett eget agentvärde i huvudet x-trythis-agent-token, som ägaren lägger som nätverkshemlighet i molnmiljön; sessionen ser aldrig värdet. Båda finns sedan 2026-12-07 (trythis-infra F-027): sessioner i miljön Default når critical.trythis.one och critical-dev.trythis.one direkt (proxyn lägger till huvudet; sätt det aldrig själv), och GitHub-hemligheten TRYTHIS_COUNTRY_BYPASS finns i critical (skriv aldrig ut den). Fler adresser beställs hos trythis-infra.
