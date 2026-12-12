@@ -9,6 +9,14 @@ export const B = {
   REVERSE: 0.35,
   TURN_RATE: 1.25,
   TURN_SMOOTH: 6,
+  // The other ships turn like ships (F-322): a turn builds up and eases off before the nose points where it wants,
+  // and the speed changes gradually. VESSEL_TURN_EASE is how sharply the turn eases off near the wanted heading (per
+  // second), VESSEL_TURN_ACCEL how fast a turn builds up, in its own top turn rate per second, and VESSEL_ACCEL and
+  // VESSEL_BRAKE how fast the speed changes, in its own top speed per second.
+  VESSEL_TURN_EASE: 4,
+  VESSEL_TURN_ACCEL: 4,
+  VESSEL_ACCEL: 1.2,
+  VESSEL_BRAKE: 2,
   THROTTLE_RATE: 0.9,
   // The overcharge: how long it takes to build up, how long it lasts, how long it cools, and what it gives.
   // The speed boost (F-197): the overcharge of the engines. It charges in SURGE_CHARGE seconds at two pips of
