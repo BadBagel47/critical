@@ -67,6 +67,7 @@ Testbyggen sedan 2026-11-20 (användaren, DV1–DV3, projektregel i AGENTS.md):
 - Planeringsdokumenten (BACKLOG.md, HANDOFF.md, AGENTS.md, docs/proposal-*.md) och flödena kopieras från dev till main direkt, så att backloggen och besluten alltid syns (DV3). Regelboken, ekonomibladet och katalogen följer koden och når main med Publicera.
 - Spelet flyttade till Cloudflare med D-269 (2026-11-23): först på critical.l8p1.workers.dev (OL3 ändrat 2026-11-20) och från 2026-12-01 på critical.trythis.one (F-289). Sparningar följer inte med av sig själva, eftersom webbläsaren håller dem per adress: de flyttas med EXPORT THIS GAME TO A FILE och IMPORT A SAVE FILE. Sedan workers.dev-adressen stängdes (F-317) går det inte längre att hämta sparningar därifrån.
 - GitHub-hemligheten `CLOUDFLARE_API_TOKEN` finns i critical (användaren 2026-11-20).
+- Senast publicerat 2026-12-22 (användaren sa Publicera): allt fram till B-358, kontrollerat att critical.trythis.one visar den nya versionen. Sidan har nu en `critical-build`-meta med versionen, så att spelare på olika versioner inte spelar ihop (B-352).
 
 ## Dokumentkarta
 
