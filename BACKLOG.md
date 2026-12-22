@@ -133,8 +133,8 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
-| D-326 | Regelboken mot spelet: 668 av de 898 byggda reglerna i docs/rules.md saknar test. Gå igenom dem, skriv ett test per regel som går att pröva, och rätta eller rapportera där spelet inte gör som regeln säger. Förslag av agenten 2026-12-22, när användaren hade gott om tokens | Ej påbörjad |
-| D-327 | Kodgranskning av hela spelet efter fel: simuleringen, sparningar, nätverksspelet och ritningen, med flera granskare som letar var för sig och ett andra varv som prövar varje fynd. Förslag av agenten 2026-12-22 | Ej påbörjad |
+| D-326 | Regelboken mot spelet: 668 av de 898 byggda reglerna i docs/rules.md saknar test. Gå igenom dem, skriv ett test per regel som går att pröva, och rätta eller rapportera där spelet inte gör som regeln säger. Förslag av agenten 2026-12-22, när användaren hade gott om tokens | Pågår 2026-12-22 (claude/trusting-franklin-4z4ny4) |
+| D-327 | Kodgranskning av hela spelet efter fel: simuleringen, sparningar, nätverksspelet och ritningen, med flera granskare som letar var för sig och ett andra varv som prövar varje fynd. Förslag av agenten 2026-12-22 | Pågår 2026-12-22 (claude/trusting-franklin-4z4ny4) |
 | D-328 | Ekonomin med simulerade spelomgångar (hör till EK1 och D-104): datorstyrda besättningar spelar tusentals omgångar på olika kartor, och pengar, uppgraderingar, skador och svårighet mäts över tid, som underlag när förslaget om ekonomin skrivs om. Förslag av agenten 2026-12-22 | Ej påbörjad |
 | D-329 | Storyn i stor skala: tusentals storys av varje sort, storlek och frö skapas och prövas efter luckor, upprepningar, namn som krockar och steg som inte går att klara, och manuset får fler varianter där det upprepar sig. Förslag av agenten 2026-12-22 | Ej påbörjad |
 | D-330 | Skärmgenomgång i alla lägen: bilder av varje läge i många situationer och skärmstorlekar, med automatisk kontroll av text som ligger på text, text utanför skärmen och läsbarhet, och prestandan mätt på efterliknade telefoner. Bygger vidare på D-321. Förslag av agenten 2026-12-22 | Ej påbörjad |
