@@ -60,7 +60,13 @@
     "id": "ow57KaI4rPwgaNLy7BDD"
    }
   ],
-  "text": "I'm not asking for pity. I am asking for a name. Don't call me with nothing. Call me with a name. Right call. Keep going. Twice now. I owe you a drink. That wasn't yours to give away. You're making this harder than it needs to be."
+  "text": "I'm not asking for pity. I am asking for a name. Don't call me with nothing. Call me with a name. Right call. Keep going. Twice now. I owe you a drink. That wasn't yours to give away. You're making this harder than it needs to be.",
+  "saved": {
+   "pick": 2,
+   "voice_id": "Uqb7NpL9LrnCUajkOUv7",
+   "name": "Critical - Contact, gruff",
+   "at": "2026-12-22"
+  }
  },
  {
   "key": "contact-dry",
