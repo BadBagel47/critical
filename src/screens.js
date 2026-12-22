@@ -12,7 +12,9 @@ import { turretMount } from './sim/weapons.js';
 import { CREW, enemies } from './sim/sides.js';
 import { createEffects, drawFlash } from './render/effects.js';
 import { drawSpace, drawStars } from './render/space.js';
-import { drawHud, drawOverlay, drawHelp, drawToasts, tabRects } from './render/hud.js';
+import { drawHud, drawOverlay, drawHelp, drawToasts, tabRects, statusKeepOut } from './render/hud.js';
+import { drawComms, commsRect, toggleComms, COMMS_KEY } from './render/comms.js';
+import { setKeepOut } from './render/zones.js';
 import { nextCourse } from './render/instruments.js';
 import { drawRadar, radarPlace, radarPoint } from './render/radar.js';
 import { drawBoarding, insideOrigin } from './render/boarding.js';
@@ -670,6 +672,11 @@ export function covered(game) {
   );
 }
 
+// Where the comms panel is (D-321): on the posts while looking at space, and while boarding. Not on the Engineer's own
+// screen, the maps and the panels, which use the whole screen.
+export const commsShown = (game, mode) =>
+  game.view.started && PLAYING.has(mode) && !(mode === 'engineer' && game.view.engOpen);
+
 // Modes where a press of the mouse is meant for the game, to shoot or to aim. Anywhere else it works a panel.
 const PLAYING = new Set([...POSTS, 'crew', 'away']);
 // Once a frame, after the screens have had the input and before the game takes it: a press that began on a menu,
@@ -760,7 +767,9 @@ function overButtons(game, mode) {
       : [{ name: 'story.go', ...OVER }];
   }
   if (state.won && !view.wonSeen) return [{ name: 'won', x: 0, y: 0, w: VIEW_W, h: VIEW_H }];
-  return [];
+  // A tap on the comms panel folds or opens it, and is not taken as a stick.
+  const r = commsShown(game, mode) ? commsRect(view, state.time) : null;
+  return r ? [{ name: 'comms', ...r }] : [];
 }
 function drawStory(game) {
   const { ctx, state, view, keys } = game;
@@ -793,6 +802,17 @@ export function viewKeys(game, mode) {
   if (keys.hit('KeyN')) toast(view, state, toggleMute() ? 'SOUND OFF' : 'SOUND ON', COL.text, 2);
   if (mode === 'title' || mode === 'menu') return;
   storyKeys(game);
+  // The comms panel: U, or a click or a tap on it, folds and opens it (D-321, UI4). A click on it is not a shot.
+  if (commsShown(game, mode) && !game.overCard) {
+    const r = commsRect(view, state.time);
+    const m = keys.mouse;
+    const over = !!r && m.x >= r.x && m.x < r.x + r.w && m.y >= r.y && m.y < r.y + r.h;
+    if (over) game.overAction = true;
+    if (keys.hit(COMMS_KEY) || (over && m.clicked)) {
+      toggleComms(view, state.time);
+      if (over) m.clicked = false;
+    }
+  }
   if (keys.hit('KeyO')) {
     view.panel = 'menu';
     openPage(game, 'main');
@@ -852,12 +872,25 @@ export function drawScreen(game, mode, t) {
   const font = game.assets.font;
   const screen = SCREENS[mode];
   game.me = playerById(state, view.playerId);
+  // What lies over the play area this frame, for the arrows at the edge and the names of the rooms (D-321).
+  const comms = commsShown(game, mode) ? commsRect(view, state.time, font) : null;
+  const status = !comms
+    ? []
+    : mode === 'away'
+      ? [{ x: VIEW_W - 112, y: 40, w: 112, h: 112 }]
+      : statusKeepOut(state, font);
+  setKeepOut([...(comms ? [comms] : []), ...status]);
   screen.draw(game, t);
   if (mode === 'title') {
     if (view.help) drawHelp(ctx, font, 126);
     return;
   }
-  drawToasts(ctx, font, view, state.time, ...screen.toasts);
+  // On the posts and while boarding, what happens goes to the comms panel at the left (D-321, UI3); on the panels and
+  // the maps it is shown where it does not cover what is worked with, as before.
+  if (comms || commsShown(game, mode)) {
+    view.toasts = view.toasts.filter((x) => x.until > state.time);
+    drawComms(ctx, font, view, state.time);
+  } else drawToasts(ctx, font, view, state.time, ...screen.toasts);
   drawFlash(ctx, view.fx);
   if (mode === 'menu') return;
   if (state.over) {

@@ -2,6 +2,7 @@
 // by subject (D-227): inside-tiles.js draws the floor, the walls, the doors and what stands in the rooms,
 // inside-things.js the people and the things that move, inside-light.js the light and the dark, and inside-hud.js
 // the lines, the small plan and the buttons' keys round the edge.
+import { covered } from './zones.js';
 import { COL, VIEW_H, VIEW_W } from '../config.js';
 import { B } from '../sim/balance.js';
 import { TILE } from '../sim/boarding.js';
@@ -9,8 +10,7 @@ import { label, rect, sprite } from './draw.js';
 import { drawStars } from './space.js';
 import { findDock } from '../sim/things.js';
 import { playerById } from '../sim/players.js';
-import { carryMax, level } from '../sim/upgrades.js';
-import { alarmText } from './hud.js';
+import { carryMax } from '../sim/upgrades.js';
 import { shade } from './light.js';
 import { dist } from '../sim/util.js';
 import { hunters, roomName } from './radar.js';
@@ -199,6 +199,8 @@ function drawFloor(ctx, state, place, me, assets, fx, origin) {
       if (!r.door) return;
       const text = roomName(i) + (it.uses[i] ? '  ' + it.uses[i] : '');
       const w = font.width(text);
+      // A name that would lie under something on the screen is left out (D-321).
+      if (covered(origin.x + r.door.x - w / 2 - 3, origin.y + r.door.y - 14, w + 6, 9)) return;
       rect(ctx, Math.round(r.door.x - w / 2 - 3), r.door.y - 14, w + 6, 9, '#14141c', COL.line);
       font.draw(ctx, text, r.door.x, r.door.y - 12, COL.dim, { align: 'c' });
     });
@@ -237,12 +239,7 @@ export function drawBoarding(ctx, state, view, assets) {
     border: null,
   });
   label(ctx, font, where + 4, 8, 'AWAY FROM YOUR POST', { fg: COL.faint });
-  const gift = {
-    gunner: 'GUNNER  ·  RIFLE HITS HARDER  ·  ONE CHARGE',
-    engineer: 'ENGINEER  ·  QUIET AND QUICK WITH LOCKS AND MACHINES',
-    captain: 'CAPTAIN  ·  RADAR  ·  SEES INTO THE VAULT',
-  }[me && !it.trade ? me.role : ''];
-  if (gift) label(ctx, font, 8, 24, gift, { fg: COL.text });
+  // What the role gives while boarding is not a line of its own any more (TX18, D-321); it is in the help.
   drawPlaceLine(ctx, font, state, place);
   // An alarm puts a red frame round the picture, so that it is seen at once and without sound. It swells and
   // fades slowly and does not flash, see "Lagar och regler" in HANDOFF.md.
@@ -253,9 +250,7 @@ export function drawBoarding(ctx, state, view, assets) {
     ctx.strokeRect(1.5, 1.5, VIEW_W - 3, VIEW_H - 3);
     ctx.globalAlpha = 1;
   }
-  // Only the best enemy alarm reaches the people inside.
-  const alarm = level(state.ship, 'alarm') >= 3 && alarmText(state);
-  if (alarm) label(ctx, font, VIEW_W / 2 + 60, 24, alarm, { anchor: 'c', fg: COL.ember[2], border: COL.ember[0] });
+  // The enemy alarm is not shown inside (TX35, D-321).
   if (!it.trade) {
     const carried = `CARRY  ${me ? me.carry.length : 0} / ${carryMax(state.ship, me)}`;
     label(ctx, font, VIEW_W - 8, 8, carried, { anchor: 'r', fg: COL.ochre[2] });

@@ -16,6 +16,8 @@ import { createEffects, updateEffects, updateInside } from './render/effects.js'
 import { findDock } from './sim/things.js';
 import { CREW, enemies } from './sim/sides.js';
 import { label } from './render/draw.js';
+import { drawComms, commsIsOpen, commsRect, createComms } from './render/comms.js';
+import { setKeepOut } from './render/zones.js';
 
 // How near an enemy must be for the second screen to show the fight, and how wide it shows it.
 export const FIGHT_NEAR = 900;
@@ -91,6 +93,7 @@ export function startViewer(canvas) {
   canvas.addEventListener('click', full);
   window.addEventListener('keydown', (e) => e.code === 'KeyF' && full());
 
+  const tv = { messages: [], comms: createComms() };
   const frame = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
@@ -153,6 +156,11 @@ export function startViewer(canvas) {
     if (place && place.interior) updateInside(view.fx, place.interior, dt, state.paused);
     ctx.fillStyle = '#05050a';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    // The comms panel shows on this screen too while there is news, so that everyone sees what is said (D-321,
+    // UI5). It keeps its own folding, so that it does not change the player's own.
+    tv.messages = game.view.messages || [];
+    const comms = commsIsOpen(tv, state.time) ? commsRect(tv, state.time, assets.font) : null;
+    setKeepOut(comms ? [comms] : []);
     const what = shown.what === 'boarding' && !(place && place.interior) ? 'fight' : shown.what;
     if (what === 'boarding') drawBoarding(ctx, state, view, assets);
     else if (what === 'stars') drawStarMap(ctx, state, view, assets);
@@ -160,6 +168,7 @@ export function startViewer(canvas) {
     else if (what === 'engineer') drawEngineer(ctx, state, view, assets);
     else if (what === 'radar') drawRadar(ctx, state, view, assets);
     else drawSpace(ctx, state, { ...view, zoom: view.zoom || WIDE }, assets);
+    if (comms) drawComms(ctx, assets.font, tv, state.time, true);
     // At the top: what is shown, and who sent it, for a few seconds after it changes, so that it does not lie over
     // the picture.
     const by = sent ? state.players.find((p) => p.id === sent.by) : null;

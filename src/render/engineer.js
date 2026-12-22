@@ -356,19 +356,10 @@ export function drawEngineerStrip(ctx, font, state, view) {
   const worst = hurt.some((n) => nodeStatus(n.hp) === 'critical');
   const text = hurt.length ? 'DAMAGED  ·  ' + hurt.map((n) => n.name).join(', ') : 'ALL SYSTEMS OK';
   font.draw(ctx, text, 156, 343, hurt.length ? (worst ? COL.ember[2] : COL.ochre[2]) : COL.faint);
-  // The keys for the power are shown as long as there is no damage to tell about.
-  // Beside it: the overcharge, or the keys for the power as long as there is nothing else to tell.
+  // Beside it: the overcharge while it charges or cools. The keys are in the help on H (TX13, D-321).
   const surge = surgeNote(state);
   const busy = state.ship.surge.sys || state.ship.surge.cool > 0;
-  if (!hurt.length)
-    font.draw(
-      ctx,
-      busy ? surge.text : 'LEFT RIGHT PICK  ·  UP DOWN POWER  ·  Z CHARGE THE BOOST',
-      466,
-      343,
-      busy ? surge.color : COL.faint,
-      { align: 'r' },
-    );
+  if (busy && !hurt.length) font.draw(ctx, surge.text, 466, 343, surge.color, { align: 'r' });
   else if (busy) label(ctx, font, 478, 333, surge.text, { fg: surge.color });
   drawLockCode(ctx, font, state);
 }
