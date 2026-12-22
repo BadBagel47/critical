@@ -1,0 +1,254 @@
+[
+ {
+  "key": "narrator",
+  "name": "Berättaren",
+  "description": "Weathered middle-aged man narrating a space adventure. Low, calm voice with a little gravel, the dry, unhurried manner of an old spacefarer telling a story in a ship's galley. Intimate and steady.",
+  "view": "viewstate_01maezjmqef9ass5s3yvw7h04k",
+  "previews": [
+   {
+    "file": "narrator-1.mp3",
+    "id": "2G15eXz3gfY9SswAZJSu"
+   },
+   {
+    "file": "narrator-2.mp3",
+    "id": "H48GAiaFY0Wq7eDSiyns"
+   },
+   {
+    "file": "narrator-3.mp3",
+    "id": "z3HsRgbw7GWCyz7K0UzJ"
+   }
+  ],
+  "text": "Eleven ships left port together as the Kestrel convoy... None of them arrived. Every dock worker has a theory about the convoy. None of them are good. A memorial board by the docks lists the crews of the convoy. Someone has left flowers under the third ship."
+ },
+ {
+  "key": "contact-worried",
+  "name": "Kontakten, orolig",
+  "description": "Young woman speaking over a ship's radio, quick and a little breathless, frightened but stubborn, holding herself together while asking a stranger for help.",
+  "view": "viewstate_01maezkj1je64r0etfh5s5rcyx",
+  "previews": [
+   {
+    "file": "contact-worried-1.mp3",
+    "id": "wjFv5qKr1JOsJfgGj54u"
+   },
+   {
+    "file": "contact-worried-2.mp3",
+    "id": "UoFnDoIJw1tlkbrGJUnA"
+   },
+   {
+    "file": "contact-worried-3.mp3",
+    "id": "smQM2ZABduQ26NakdahZ"
+   }
+  ],
+  "text": "Please. I can't do this alone, and nobody else will help. Did you find anything? Sorry. I'll stop asking. Call me when you do. You gave it to them? I hope you know what you're doing. This is it, isn't it? Come back. All of you."
+ },
+ {
+  "key": "contact-gruff",
+  "name": "Kontakten, butter",
+  "description": "Older man speaking over a ship's radio, short and hard, a gruff voice that says as little as possible, worn down by loss and impatient for answers.",
+  "view": "viewstate_01maezm5pceq0tevewyjhk528m",
+  "previews": [
+   {
+    "file": "contact-gruff-1.mp3",
+    "id": "ms7w1b7YWh92FAYnQV93"
+   },
+   {
+    "file": "contact-gruff-2.mp3",
+    "id": "Uqb7NpL9LrnCUajkOUv7"
+   },
+   {
+    "file": "contact-gruff-3.mp3",
+    "id": "ow57KaI4rPwgaNLy7BDD"
+   }
+  ],
+  "text": "I'm not asking for pity. I am asking for a name. Don't call me with nothing. Call me with a name. Right call. Keep going. Twice now. I owe you a drink. That wasn't yours to give away. You're making this harder than it needs to be."
+ },
+ {
+  "key": "contact-dry",
+  "name": "Kontakten, torr",
+  "description": "Middle-aged woman speaking over a ship's radio, dry humor, calm and a little tired, a fixer who has seen too many crews come and go and finds it all faintly amusing.",
+  "view": "viewstate_01maezmg08fvwv3rtzfkdv7pcn",
+  "previews": [
+   {
+    "file": "contact-dry-1.mp3",
+    "id": "44UkABzDhFKoUqkW9TFw"
+   },
+   {
+    "file": "contact-dry-2.mp3",
+    "id": "NmShT1lksbI1vXNApF52"
+   },
+   {
+    "file": "contact-dry-3.mp3",
+    "id": "3qnqmSDGGrVf9ANHyxpQ"
+   }
+  ],
+  "text": "I'd do it myself, but I'd like to live. Still alive? Good. That puts you ahead of the last crew I hired. Look at you, making friends. Careful. People will start to trust you. Bold. Stupid, maybe, but bold. If you die in there, I'm not paying."
+ },
+ {
+  "key": "villain-cold",
+  "name": "Skurken, kall",
+  "description": "Woman in her forties, the cold leader of a pirate syndicate, quiet and fully controlled, never raises her voice, every word measured and menacing.",
+  "view": "viewstate_01maezmrv0exhvv9n7etex6pem",
+  "previews": [
+   {
+    "file": "villain-cold-1.mp3",
+    "id": "Bx1cLffjjPMEx7qj8UZr"
+   },
+   {
+    "file": "villain-cold-2.mp3",
+    "id": "uW3VgWBQqmYEyW4pbioZ"
+   },
+   {
+    "file": "villain-cold-3.mp3",
+    "id": "e7s3tHeccOBdMeBDI0I2"
+   }
+  ],
+  "text": "You are asking about the convoy. Stop. You found the name. It changes nothing. Little crew, big questions. I like you. That's going to make this sad. So now you know. Congratulations."
+ },
+ {
+  "key": "villain-mocking",
+  "name": "Skurken, hånfull",
+  "description": "Man in his thirties, a mocking pirate boss, playful and cruel, you can hear him smiling as he toys with the people he is about to destroy.",
+  "view": "viewstate_01maezn1txffhs4hw92sf4xe70",
+  "previews": [
+   {
+    "file": "villain-mocking-1.mp3",
+    "id": "CtgCbuJBH5MkxQLgMPMc"
+   },
+   {
+    "file": "villain-mocking-2.mp3",
+    "id": "lFrSLoe4wE21UOUJVeya"
+   },
+   {
+    "file": "villain-mocking-3.mp3",
+    "id": "egEw73WhXBrlxzvFQ1rs"
+   }
+  ],
+  "text": "Little crew, big questions. I like you. That's going to make this sad. So now you know. Congratulations. Come up and tell me all about it. You are asking about the convoy. Stop."
+ },
+ {
+  "key": "rival-cocky",
+  "name": "Rivalen, kaxig",
+  "description": "Young man, a cocky rival ship captain on the radio, self-assured and fast-talking, loving the sound of his own voice and sure he will win.",
+  "view": "viewstate_01maezn9ktf6hbjb9a1261rmrg",
+  "previews": [
+   {
+    "file": "rival-cocky-1.mp3",
+    "id": "6VldJPhDmByHkCI09WV5"
+   },
+   {
+    "file": "rival-cocky-2.mp3",
+    "id": "goaS3iL1XeD6aeFUMaup"
+   },
+   {
+    "file": "rival-cocky-3.mp3",
+    "id": "Utpzg8vEiAiuJ1lYXOP4"
+   }
+  ],
+  "text": "Whatever they're paying you, I'm getting paid more to stop you. Turn around. I don't want to do this either. Whatever they're paying you, I'm getting paid more."
+ },
+ {
+  "key": "rival-weary",
+  "name": "Rivalen, trött",
+  "description": "Middle-aged woman, a weary rival ship captain on the radio, worn out and sarcastic, doing a job she no longer believes in.",
+  "view": "viewstate_01maeznh61e8cv82tmtrw5e1gr",
+  "previews": [
+   {
+    "file": "rival-weary-1.mp3",
+    "id": "4mU7azJCjBiiVp727ZXW"
+   },
+   {
+    "file": "rival-weary-2.mp3",
+    "id": "Z3Yi2gGDZaX7qS2bQY08"
+   },
+   {
+    "file": "rival-weary-3.mp3",
+    "id": "3YJWBXbbMwDRUCkECKkB"
+   }
+  ],
+  "text": "Turn around. I don't want to do this either. Whatever they're paying you, I'm getting paid more to stop you. Turn around. I don't want to do this either."
+ },
+ {
+  "key": "charter",
+  "name": "Charter",
+  "description": "Polished corporate voice of the Charter, a trading company in space, warm but businesslike, a smooth representative who makes every threat sound like a contract clause.",
+  "view": "viewstate_01maeznrfxf43r7gt1pb719157",
+  "previews": [
+   {
+    "file": "charter-1.mp3",
+    "id": "5mlJ7fApq9sJ7eW98l4l"
+   },
+   {
+    "file": "charter-2.mp3",
+    "id": "M7mfUQ28auznKPaAQOxV"
+   },
+   {
+    "file": "charter-3.mp3",
+    "id": "93I4oLTNeqrhgaCdKurg"
+   }
+  ],
+  "text": "The Charter will remember who you sided with. Noted. The Charter has a long memory. That is twice now. The Charter does not forget."
+ },
+ {
+  "key": "wardens",
+  "name": "Wardens",
+  "description": "Clipped military officer of the Wardens, a space patrol force, speaking over a radio, curt and formal, with the slight compression of a ship's comm channel.",
+  "view": "viewstate_01maeznze2ev8t3zannft4q9db",
+  "previews": [
+   {
+    "file": "wardens-1.mp3",
+    "id": "9epp31KeeMDNdoyKCaRd"
+   },
+   {
+    "file": "wardens-2.mp3",
+    "id": "4mUIIOXIp6oQlTM7w7NM"
+   },
+   {
+    "file": "wardens-3.mp3",
+    "id": "m9NoWTMRZWKEh7z6yO46"
+   }
+  ],
+  "text": "The Wardens will remember who you sided with. Noted. The Wardens has a long memory. That is twice now. The Wardens does not forget."
+ },
+ {
+  "key": "drifters",
+  "name": "Drifters",
+  "description": "Laid-back, rough voice of the Drifters, nomads who live on old ships, relaxed and weathered, a little husky, speaking slowly as if nothing could hurry them.",
+  "view": "viewstate_01maezp837egebpszdnm5zgyvm",
+  "previews": [
+   {
+    "file": "drifters-1.mp3",
+    "id": "x4lhFu3hmT4ltyugIT2K"
+   },
+   {
+    "file": "drifters-2.mp3",
+    "id": "eDWwtI2sfyQ88XlGexA9"
+   },
+   {
+    "file": "drifters-3.mp3",
+    "id": "z61t4RAOGo2esmDbrOQy"
+   }
+  ],
+  "text": "The Drifters will remember who you sided with. Noted. The Drifters has a long memory. That is twice now. The Drifters does not forget."
+ },
+ {
+  "key": "pirates",
+  "name": "Piraterna",
+  "description": "Raw, hoarse and loud pirate voice over the radio, rowdy and threatening, a brawler who shouts more than he talks.",
+  "view": "viewstate_01maezpg38e68bj5bebkg578zb",
+  "previews": [
+   {
+    "file": "pirates-1.mp3",
+    "id": "TwvJdiCMR4OTBIlpsJJC"
+   },
+   {
+    "file": "pirates-2.mp3",
+    "id": "U9gNlwewSmFg6BdmTBm1"
+   },
+   {
+    "file": "pirates-3.mp3",
+    "id": "B0JZSLcempfuxxuimlA2"
+   }
+  ],
+  "text": "The pirates will remember who you sided with. Noted. The pirates have a long memory. That is twice now. The pirates do not forget."
+ }
+]

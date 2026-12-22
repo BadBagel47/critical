@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelets egna röster – välj</title>
+<style>
+  :root { --bg: #0b0b12; --panel: #13131d; --line: #2a2c3a; --text: #d9dbe3; --dim: #8a8ea0; --accent: #9be4ee; --pick: #dba445; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .lead { color: var(--dim); max-width: 72ch; }
+  .voice { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  .voice h2 { font-size: 19px; margin: 0 0 4px; }
+  .desc { color: var(--dim); font-size: 14px; margin: 0 0 6px; }
+  .line { font-size: 14px; font-style: italic; margin: 0 0 10px; }
+  .takes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .take { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .take.on { border-color: var(--pick); box-shadow: 0 0 0 1px var(--pick) inset; }
+  .take label { display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 15px; }
+  audio { width: 100%; }
+  .sum { position: sticky; bottom: 0; background: #0f0f18; border-top: 1px solid var(--line); padding: 12px 16px; margin: 24px -20px 0; }
+  textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font: 14px/1.5 ui-monospace, Menlo, monospace; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>Spelets egna röster</h1>
+<p class="lead">D-325, 2026-12-22. Tolv röster gjorda med ElevenLabs röstdesign, tre förslag var. Lyssna och välj ett förslag per röst. Valen sparas i webbläsaren. När du är klar: kopiera valet nere och klistra in det i chatten, så sparar jag de valda rösterna och spelar in provstoryn med dem.</p>
+<div id="list"></div>
+<div class="sum">
+  <p id="count" class="desc"></p>
+  <textarea id="out" rows="2" readonly></textarea>
+  <p><button id="copy">Kopiera valet</button> <span id="copied" class="desc"></span></p>
+</div>
+</main>
+<script>
+{
+  const KEY = 'critical-voices-v2';
+  let pick = {};
+  try { pick = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { pick = {}; }
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  let voices = [];
+  const show = () => {
+    for (const el of document.querySelectorAll('.take')) el.classList.toggle('on', pick[el.dataset.key] === Number(el.dataset.n));
+    const done = voices.filter((v) => pick[v.key]);
+    document.getElementById('count').textContent = `${done.length} av ${voices.length} valda.`;
+    document.getElementById('out').value = 'Röster: ' + voices.map((v) => `${v.key} ${pick[v.key] || '-'}`).join(', ');
+  };
+  fetch('voices-v2/voices.json').then((r) => r.json()).then((list) => {
+    voices = list;
+    document.getElementById('list').innerHTML = list.map((v) => `
+      <section class="voice">
+        <h2>${esc(v.name)}</h2>
+        <p class="desc">${esc(v.description)}</p>
+        <p class="line">"${esc(v.text)}"</p>
+        <div class="takes">${v.previews.map((p, i) => `
+          <div class="take" data-key="${esc(v.key)}" data-n="${i + 1}">
+            <label><input type="radio" name="${esc(v.key)}" value="${i + 1}" ${pick[v.key] === i + 1 ? 'checked' : ''}> Förslag ${i + 1}</label>
+            <audio controls preload="none" src="voices-v2/${esc(p.file)}"></audio>
+          </div>`).join('')}
+        </div>
+      </section>`).join('');
+    document.getElementById('list').addEventListener('change', (e) => {
+      const r = e.target.closest('input[type=radio]');
+      if (!r) return;
+      pick[r.name] = Number(r.value);
+      try { localStorage.setItem(KEY, JSON.stringify(pick)); } catch { /* not kept */ }
+      show();
+    });
+    // Only one plays at a time.
+    document.getElementById('list').addEventListener('play', (e) => {
+      for (const a of document.querySelectorAll('audio')) if (a !== e.target) a.pause();
+    }, true);
+    show();
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const t = document.getElementById('out');
+    try { await navigator.clipboard.writeText(t.value); document.getElementById('copied').textContent = 'Kopierat.'; }
+    catch { t.select(); document.getElementById('copied').textContent = 'Markerat, kopiera med Ctrl C eller Cmd C.'; }
+  });
+}
+</script>
+<script type="module" src="../../../src/playtest-start.js"></script>
+</body>
+</html>
