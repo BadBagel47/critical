@@ -193,6 +193,7 @@ Testbyggen sedan 2026-11-20 (användaren, DV1–DV3, projektregel i AGENTS.md):
 
 ## Decisions
 
+- Texter på skärmen (2026-12-22, D-321, F-323): användaren tar bort TX1, TX2, TX3, TX8, TX9, TX13, TX18, TX22, TX23 och rutan ENEMY ALARM i rymden och vid bordning (TX34, TX35). Det ändrar MD2 (antalet fiender i sikte visas inte i sensorremsan, R-1265) och MD1 (fiendelarmet när fienderna är här står inte längre överst, R-1263). Övriga TX behålls tills vidare.
 - Anomalier (2026-12-12, AN1, AN2, F-053): först tre sorter, ett fält där man flyger och skjuter långsammare, strålning som skadar skölden och moln som stör sensorerna; de syns på stjärnkartan när man har varit i systemet eller har systemradar.
 - NPC-skeppens svängar (2026-12-12, MJ1, F-322): mjuka svängar och fart, ingen glidning i svängarna tills vidare.
 - Missiler och raketer (2026-12-12, MI1, F-064): två olika delar. Missiler snabbare och målsökande, något långsammare vid start så att de accelererar; raketer långsammare och bara rakt fram.
