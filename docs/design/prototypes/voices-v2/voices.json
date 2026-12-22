@@ -23,77 +23,86 @@
  {
   "key": "contact-worried",
   "name": "Kontakten, orolig",
-  "description": "Young woman speaking over a ship's radio, quick and a little breathless, frightened but stubborn, holding herself together while asking a stranger for help.",
-  "view": "viewstate_01maezkj1je64r0etfh5s5rcyx",
+  "description": "Young woman, quick and a little breathless, frightened but stubborn, holding herself together while asking a stranger for help. Recorded close and clean in a quiet room, natural full voice.",
+  "view": "viewstate_01maf0fpmeewyacxbg0z78m5dj",
   "previews": [
    {
     "file": "contact-worried-1.mp3",
-    "id": "wjFv5qKr1JOsJfgGj54u"
+    "id": "SNUUZoka5HTA4nGEEdjB"
    },
    {
     "file": "contact-worried-2.mp3",
-    "id": "UoFnDoIJw1tlkbrGJUnA"
+    "id": "9KSJT3uiabysGfKMnW65"
    },
    {
     "file": "contact-worried-3.mp3",
-    "id": "smQM2ZABduQ26NakdahZ"
+    "id": "FrbOqx60BXaDiQ1WIxW0"
    }
   ],
-  "text": "Please. I can't do this alone, and nobody else will help. Did you find anything? Sorry. I'll stop asking. Call me when you do. You gave it to them? I hope you know what you're doing. This is it, isn't it? Come back. All of you."
+  "text": "Please. I can't do this alone, and nobody else will help. Did you find anything? Sorry. I'll stop asking. Call me when you do. You gave it to them? I hope you know what you're doing. This is it, isn't it? Come back. All of you.",
+  "round": 2
  },
  {
   "key": "contact-gruff",
   "name": "Kontakten, butter",
-  "description": "Older man speaking over a ship's radio, short and hard, a gruff voice that says as little as possible, worn down by loss and impatient for answers.",
-  "view": "viewstate_01maezm5pceq0tevewyjhk528m",
+  "description": "Older man, short and hard, a gruff voice that says as little as possible, worn down by loss and impatient for answers. Recorded close and clean in a quiet room, natural full voice.",
+  "view": "viewstate_01maf0g1zjfsp8qchxr3ds7xw6",
   "previews": [
    {
     "file": "contact-gruff-1.mp3",
-    "id": "ms7w1b7YWh92FAYnQV93"
+    "id": "YwpzZZEd11CGSYfnh6NJ"
    },
    {
     "file": "contact-gruff-2.mp3",
-    "id": "Uqb7NpL9LrnCUajkOUv7"
+    "id": "kZqnYLWJlDHK0sT2esbJ"
    },
    {
     "file": "contact-gruff-3.mp3",
-    "id": "ow57KaI4rPwgaNLy7BDD"
+    "id": "m0PlidZFnmIw8fkATsGc"
    }
   ],
   "text": "I'm not asking for pity. I am asking for a name. Don't call me with nothing. Call me with a name. Right call. Keep going. Twice now. I owe you a drink. That wasn't yours to give away. You're making this harder than it needs to be.",
-  "saved": {
-   "pick": 2,
-   "voice_id": "Uqb7NpL9LrnCUajkOUv7",
-   "name": "Critical - Contact, gruff",
-   "at": "2026-12-22"
-  }
+  "replaced": [
+   {
+    "pick": 2,
+    "voice_id": "Uqb7NpL9LrnCUajkOUv7",
+    "name": "Critical - Contact, gruff",
+    "at": "2026-12-22",
+    "why": "radio sound baked in (RD1, 2026-12-22)"
+   }
+  ],
+  "round": 2
  },
  {
   "key": "contact-dry",
   "name": "Kontakten, torr",
-  "description": "Middle-aged woman speaking over a ship's radio, dry humor, calm and a little tired, a fixer who has seen too many crews come and go and finds it all faintly amusing.",
-  "view": "viewstate_01maezmg08fvwv3rtzfkdv7pcn",
+  "description": "Middle-aged woman with dry humor, calm and a little tired, a fixer who has seen too many crews come and go and finds it all faintly amusing. Recorded close and clean in a quiet room, natural full voice.",
+  "view": "viewstate_01maf0gbzvf0cszvag4686evwd",
   "previews": [
    {
     "file": "contact-dry-1.mp3",
-    "id": "44UkABzDhFKoUqkW9TFw"
+    "id": "67zNQmcbqwIB307nzKyD"
    },
    {
     "file": "contact-dry-2.mp3",
-    "id": "NmShT1lksbI1vXNApF52"
+    "id": "9Or9jR9Em7Ob28giy8vq"
    },
    {
     "file": "contact-dry-3.mp3",
-    "id": "3qnqmSDGGrVf9ANHyxpQ"
+    "id": "maASYLZnVBZXe1NyKlUZ"
    }
   ],
   "text": "I'd do it myself, but I'd like to live. Still alive? Good. That puts you ahead of the last crew I hired. Look at you, making friends. Careful. People will start to trust you. Bold. Stupid, maybe, but bold. If you die in there, I'm not paying.",
-  "saved": {
-   "pick": 3,
-   "voice_id": "3qnqmSDGGrVf9ANHyxpQ",
-   "name": "Critical - Contact, dry",
-   "at": "2026-12-22"
-  }
+  "replaced": [
+   {
+    "pick": 3,
+    "voice_id": "3qnqmSDGGrVf9ANHyxpQ",
+    "name": "Critical - Contact, dry",
+    "at": "2026-12-22",
+    "why": "radio sound baked in (RD1, 2026-12-22)"
+   }
+  ],
+  "round": 2
  },
  {
   "key": "villain-cold",
@@ -152,50 +161,55 @@
  {
   "key": "rival-cocky",
   "name": "Rivalen, kaxig",
-  "description": "Young man, a cocky rival ship captain on the radio, self-assured and fast-talking, loving the sound of his own voice and sure he will win.",
-  "view": "viewstate_01maezn9ktf6hbjb9a1261rmrg",
+  "description": "Young man, a cocky rival ship captain, self-assured and fast-talking, loving the sound of his own voice and sure he will win. Recorded close and clean in a quiet room, natural full voice.",
+  "view": "viewstate_01maf0gmxmf8manmkrdtrqcwg5",
   "previews": [
    {
     "file": "rival-cocky-1.mp3",
-    "id": "6VldJPhDmByHkCI09WV5"
+    "id": "0qSqrmGuODtPeSKSCrLi"
    },
    {
     "file": "rival-cocky-2.mp3",
-    "id": "goaS3iL1XeD6aeFUMaup"
+    "id": "sQ3wdnDtpGr34XlCFVe3"
    },
    {
     "file": "rival-cocky-3.mp3",
-    "id": "Utpzg8vEiAiuJ1lYXOP4"
+    "id": "Z67Q1r3a3K7DPyMogYXW"
    }
   ],
   "text": "Whatever they're paying you, I'm getting paid more to stop you. Turn around. I don't want to do this either. Whatever they're paying you, I'm getting paid more.",
-  "saved": {
-   "pick": 1,
-   "voice_id": "6VldJPhDmByHkCI09WV5",
-   "name": "Critical - Rival, cocky",
-   "at": "2026-12-22"
-  }
+  "replaced": [
+   {
+    "pick": 1,
+    "voice_id": "6VldJPhDmByHkCI09WV5",
+    "name": "Critical - Rival, cocky",
+    "at": "2026-12-22",
+    "why": "radio sound baked in (RD1, 2026-12-22)"
+   }
+  ],
+  "round": 2
  },
  {
   "key": "rival-weary",
   "name": "Rivalen, trött",
-  "description": "Middle-aged woman, a weary rival ship captain on the radio, worn out and sarcastic, doing a job she no longer believes in.",
-  "view": "viewstate_01maeznh61e8cv82tmtrw5e1gr",
+  "description": "Middle-aged woman, a weary rival ship captain, worn out and sarcastic, doing a job she no longer believes in. Recorded close and clean in a quiet room, natural full voice.",
+  "view": "viewstate_01maf0gxvveav8zgzw8g2vkp6r",
   "previews": [
    {
     "file": "rival-weary-1.mp3",
-    "id": "4mU7azJCjBiiVp727ZXW"
+    "id": "QodXABv1V2OAOm8FQ1hR"
    },
    {
     "file": "rival-weary-2.mp3",
-    "id": "Z3Yi2gGDZaX7qS2bQY08"
+    "id": "qhJqXOV5Kp6CqcKw4Bdl"
    },
    {
     "file": "rival-weary-3.mp3",
-    "id": "3YJWBXbbMwDRUCkECKkB"
+    "id": "wD6odCUuhUKrjy7n3aA0"
    }
   ],
-  "text": "Turn around. I don't want to do this either. Whatever they're paying you, I'm getting paid more to stop you. Turn around. I don't want to do this either."
+  "text": "Turn around. I don't want to do this either. Whatever they're paying you, I'm getting paid more to stop you. Turn around. I don't want to do this either.",
+  "round": 2
  },
  {
   "key": "charter",
@@ -221,23 +235,24 @@
  {
   "key": "wardens",
   "name": "Wardens",
-  "description": "Clipped military officer of the Wardens, a space patrol force, speaking over a radio, curt and formal, with the slight compression of a ship's comm channel.",
-  "view": "viewstate_01maeznze2ev8t3zannft4q9db",
+  "description": "Clipped military officer of the Wardens, a space patrol force, curt and formal, precise diction and quiet authority. Recorded close and clean in a quiet room, natural full voice.",
+  "view": "viewstate_01maf0h4sme2a8rkvyy6p9s02r",
   "previews": [
    {
     "file": "wardens-1.mp3",
-    "id": "9epp31KeeMDNdoyKCaRd"
+    "id": "7iVRha2AqQzOqjNYrsyJ"
    },
    {
     "file": "wardens-2.mp3",
-    "id": "4mUIIOXIp6oQlTM7w7NM"
+    "id": "huuX2zCWFZEXGRKl2jyd"
    },
    {
     "file": "wardens-3.mp3",
-    "id": "m9NoWTMRZWKEh7z6yO46"
+    "id": "Tx8tFeiUgu4lSF41UbMJ"
    }
   ],
-  "text": "The Wardens will remember who you sided with. Noted. The Wardens has a long memory. That is twice now. The Wardens does not forget."
+  "text": "The Wardens will remember who you sided with. Noted. The Wardens has a long memory. That is twice now. The Wardens does not forget.",
+  "round": 2
  },
  {
   "key": "drifters",
@@ -263,22 +278,23 @@
  {
   "key": "pirates",
   "name": "Piraterna",
-  "description": "Raw, hoarse and loud pirate voice over the radio, rowdy and threatening, a brawler who shouts more than he talks.",
-  "view": "viewstate_01maezpg38e68bj5bebkg578zb",
+  "description": "Raw, hoarse and loud pirate, rowdy and threatening, a brawler who shouts more than he talks. Recorded close and clean in a quiet room, natural full voice.",
+  "view": "viewstate_01maf0hd2yfr6v7hf6aqdqdpps",
   "previews": [
    {
     "file": "pirates-1.mp3",
-    "id": "TwvJdiCMR4OTBIlpsJJC"
+    "id": "6gPuv24MX4RPEQPreey8"
    },
    {
     "file": "pirates-2.mp3",
-    "id": "U9gNlwewSmFg6BdmTBm1"
+    "id": "eMJbnaCTqIqL5nHThvMw"
    },
    {
     "file": "pirates-3.mp3",
-    "id": "B0JZSLcempfuxxuimlA2"
+    "id": "OLf7hYNGu5mzV5R7RS2Y"
    }
   ],
-  "text": "The pirates will remember who you sided with. Noted. The pirates have a long memory. That is twice now. The pirates do not forget."
+  "text": "The pirates will remember who you sided with. Noted. The pirates have a long memory. That is twice now. The pirates do not forget.",
+  "round": 2
  }
 ]
