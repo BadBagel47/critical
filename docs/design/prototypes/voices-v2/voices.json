@@ -135,7 +135,13 @@
     "id": "egEw73WhXBrlxzvFQ1rs"
    }
   ],
-  "text": "Little crew, big questions. I like you. That's going to make this sad. So now you know. Congratulations. Come up and tell me all about it. You are asking about the convoy. Stop."
+  "text": "Little crew, big questions. I like you. That's going to make this sad. So now you know. Congratulations. Come up and tell me all about it. You are asking about the convoy. Stop.",
+  "saved": {
+   "pick": 2,
+   "voice_id": "lFrSLoe4wE21UOUJVeya",
+   "name": "Critical - Villain, mocking",
+   "at": "2026-12-22"
+  }
  },
  {
   "key": "rival-cocky",
