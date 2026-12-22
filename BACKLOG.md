@@ -21,7 +21,8 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - B-354 – Hopp mitt i Wardens skanning räknas som flykt
 - B-353 – Skanningsrutan och mållistan hamnar inte under andra paneler
 - Besked KG1 (2026-12-22): ja, enligt rekommendationen. De andra räknas som borta när en sparning från nätverksspel laddas ensam, så att deras poster blir fria, och de får tillbaka sina platser när de ansluter.
-- Besked KG2 (2026-12-22): enligt rekommendationen. Ett utslaget skepp som besättningen lagar (R-1288) kommer tillbaka med halva skrovet, så att det inte slås ut av första skottet.
+- Besked KG2 (2026-12-22): enligt rekommendationen. Ett utslaget skepp som besättningen lagar (R-1288) kommer tillbaka med halva skrovet, så att det inte slås ut av första skottet. Ändrat samma dag av användaren: från halva skrovet fortsätter besättningen att laga skeppet över tid, upp till fullt. Fråga KG10 om takten.
+- Fråga KG10: Hur fort lagar besättningen resten? Rekommendation: i samma takt som de första 90 sekunderna, så att skeppet är helt efter ungefär 90 sekunder till, och lagningen står still medan skeppet tar skada.
 - Fråga KG3: Vad ska hända när en del tas bort och sätts tillbaka? Rekommendation: borttagningen tar tillbaka det delen gav (skrov och sköld), och raketerna som fanns kvar följer med delen i stället för att fyllas på.
 - Besked KG4 (2026-12-22): enligt rekommendationen. När en station sluter fred medan någon är inne kommer de som är inne hem till skeppet med det de bär, som när man teleporteras ut.
 - Besked KG5 (2026-12-22): enligt rekommendationen. Ett räddningsuppdrag vars vrak sprängs misslyckas med ett meddelande, och platsen blir ledig.
