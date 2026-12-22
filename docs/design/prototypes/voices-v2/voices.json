@@ -168,7 +168,13 @@
     "id": "Utpzg8vEiAiuJ1lYXOP4"
    }
   ],
-  "text": "Whatever they're paying you, I'm getting paid more to stop you. Turn around. I don't want to do this either. Whatever they're paying you, I'm getting paid more."
+  "text": "Whatever they're paying you, I'm getting paid more to stop you. Turn around. I don't want to do this either. Whatever they're paying you, I'm getting paid more.",
+  "saved": {
+   "pick": 1,
+   "voice_id": "6VldJPhDmByHkCI09WV5",
+   "name": "Critical - Rival, cocky",
+   "at": "2026-12-22"
+  }
  },
  {
   "key": "rival-weary",
