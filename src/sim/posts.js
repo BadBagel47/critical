@@ -29,7 +29,10 @@ function undock(state) {
   const recalled = teleportAllHome(state, id);
   if (recalled) state.events.push({ type: 'recalled', count: recalled });
   ship.docked = null;
-  for (const p of state.players) p.lockedOut = null;
+  for (const p of state.players) {
+    p.lockedOut = null;
+    p.gearLeft = null; // a new docking, a fresh lot of gear (RB9)
+  }
   const f = forward(ship.heading);
   ship.vx = -f.x * 14;
   ship.vy = -f.y * 14;

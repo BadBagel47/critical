@@ -27,6 +27,7 @@ export function createPlayer(id, name, post) {
     hp: B.CREW_HP,
     inside: null,
     lockedOut: null,
+    gearLeft: null, // what was left of the gear at the place the ship is docked at (RB9)
     tele: 0,
     away: null,
   };

@@ -60,8 +60,10 @@ function alarmDoors(state, it) {
     it.loot.some((l) => l.x >= r.c0 * TILE && l.x < (r.c1 + 1) * TILE && l.y >= r.r0 * TILE && l.y < (r.r1 + 1) * TILE);
   const rooms = it.rooms.filter((r, i) => i !== it.vault && r.door && holds(r));
   const shut = new Set();
+  // The ladder doors of a base have their alarms besides: only the rooms count here (RB2, R-631).
+  const before = it.alarmed.length;
   for (const r of rooms) {
-    if (it.alarmed.length >= B.ALARMED_DOORS) break;
+    if (it.alarmed.length - before >= B.ALARMED_DOORS) break;
     if (rand(state) < 0.35) continue;
     const t = tile(r.door);
     const key = t.ty * it.w + t.tx;

@@ -129,3 +129,51 @@ test('B-358: a keeper with a limit holds only the places used last', async () =>
   assert.equal(k.get({ planSeed: 2 }), 2, 'one used lately stays');
   assert.equal(k.get({ planSeed: 3 }), undefined);
 });
+
+test('R-631: a hostile base has alarms on its four ladder doors and on three doors of rooms with something to take', async () => {
+  const { step } = await import('../src/sim/step.js');
+  const { createInterior } = await import('../src/sim/boarding.js');
+  const { gatherForTesting } = await import('../src/sim/sectors.js');
+  for (let seed = 1; seed <= 6; seed++) {
+    const s = createState(seed);
+    gatherForTesting(s);
+    const st = thingsOf(s, 'station').find((x) => !x.home && !x.sanctuary && x.side !== 'pirate');
+    s.standing[st.side] = -100;
+    step(s, {}, 1 / 60);
+    const it = createInterior(s, st);
+    const ladders = it.alarmed.filter((a) => a.tiles).length;
+    assert.equal(ladders, 4, `seed ${seed}: the ladder doors`);
+    assert.equal(it.alarmed.length - ladders, 3, `seed ${seed}: three room doors`);
+  }
+});
+
+test('R-711: bounty hunters fight the crew only, and the pirates leave them be', () => {
+  const s = createState(1);
+  assert.ok(!enemies(s, 'hunter', 'pirate'));
+  assert.ok(!enemies(s, 'pirate', 'hunter'));
+});
+
+test('R-562 R-540 R-544: the gear is for one docking: out and in again gives back what was left, a new docking a fresh lot', async () => {
+  const { step } = await import('../src/sim/step.js');
+  const { tryBoard } = await import('../src/sim/boarding.js');
+  const { oldShip, withWreck } = await import('./helpers.js');
+  const s = createState(1);
+  oldShip(s);
+  withWreck(s, 1);
+  s.spawn.timer = s.raidTimer = s.traffic.timer = s.siegeTimer = 1e9;
+  const w = thingsOf(s, 'wreck')[0];
+  Object.assign(s.ship, { docked: w.id, vx: 0, vy: 0 });
+  w.lock = 'open';
+  assert.ok(tryBoard(s, 0));
+  const it = w.interior;
+  let av = it.avatars[0];
+  const full = av.grenades;
+  av.grenades = 0;
+  step(s, { away: { 0: { usePressed: true } } }, 1 / 20);
+  assert.equal(s.players[0].inside, null, 'out through the airlock');
+  step(s, { system: { board: [0] } }, 1 / 20);
+  av = it.avatars[0];
+  assert.equal(av.grenades, 0, 'no fresh grenades on the same docking');
+  assert.equal(s.players[0].gearLeft.place, w.id);
+  assert.ok(full > 0, 'there were grenades to begin with');
+});

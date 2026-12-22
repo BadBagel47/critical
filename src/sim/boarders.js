@@ -138,6 +138,9 @@ export function tryBoard(state, playerId) {
     weapon: 'rifle',
   };
   gearUp(state, av);
+  // The gear is for one docking: going out and in again gives back what was left, not a fresh lot (RB9).
+  const left = player.gearLeft;
+  if (left && left.place === wreck.id) for (const k of GEAR_KEPT) av[k] = Math.min(av[k], left[k]);
   it.avatars.push(av);
   state.events.push({ type: 'boarded', player: playerId, wreck: wreck.id });
   return true;
@@ -156,8 +159,13 @@ export function gearUp(state, av) {
   av.darts = gearLevel(ship, 'tranq', av.role) ? B.TRANQ_DARTS : 0;
 }
 
+const GEAR_KEPT = ['grenades', 'sentries', 'flares', 'darts'];
+
 export function leave(state, it, av, teleported) {
   const player = playerById(state, av.player);
+  // What is left of the gear stays with the player until the ship undocks (RB9).
+  player.gearLeft = { place: player.inside };
+  for (const k of GEAR_KEPT) player.gearLeft[k] = av[k] || 0;
   const placeId = player.inside;
   it.avatars = it.avatars.filter((a) => a !== av);
   if (teleported) {
