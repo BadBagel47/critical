@@ -47,6 +47,8 @@ export function knockOut(state, v) {
 // A knocked-out ship is hit. Its hull is the ship's own, and when that is gone it blows up, as the ship would have.
 export function hurtHulk(state, place, dmg, by = CREW, ion = false) {
   const ship = place.crew.ship;
+  // Blown up already this step: it is not blown up, and paid for, again (B-341).
+  if (ship.hp <= 0) return;
   ship.hp -= ion ? dmg * B.ION_HULL : dmg;
   if (ship.hp > 0) return;
   blowHulk(state, place, by);
@@ -100,9 +102,24 @@ export function stepHulks(state, dt) {
 
 function repaired(state, place) {
   const ship = { ...place.crew.ship, x: place.x, y: place.y, heading: place.heading };
+  // Half its hull, so that the first shot does not knock it out again, and the rest mended as it flies (B-343).
+  ship.hp = Math.max(ship.hp, ship.hpMax * B.REPAIRED_HP);
+  ship.mending = (ship.hpMax * (1 - B.REPAIRED_HP)) / B.DISABLED_FOR;
+  ship.mendPause = 0;
   removeThing(state, place);
   state.vessels.push(ship);
   state.events.push({ type: 'hulkRepaired', id: ship.id, name: SHIPS[ship.kind].name });
+}
+
+// A repaired ship's crew goes on mending it until it is whole, but not while it is being hit (KG10).
+export function mendVessel(v, dt) {
+  if (!v.mending) return;
+  if (v.mendPause > 0) {
+    v.mendPause -= dt;
+    return;
+  }
+  v.hp = Math.min(v.hpMax, v.hp + v.mending * dt);
+  if (v.hp >= v.hpMax) delete v.mending;
 }
 
 // The inside of a knocked-out ship, once it has been made as a wreck's: its power is on and its crew on its guard

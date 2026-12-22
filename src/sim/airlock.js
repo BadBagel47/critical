@@ -17,7 +17,14 @@ export function setTiles(it, tiles, c) {
   for (const i of tiles) next[i] = c;
   it.tiles = next;
 }
-const tileOf = (it, p) => Math.floor(p.y / TILE) * it.w + Math.floor(p.x / TILE);
+// Whether a body of radius `r` at p reaches into tile i.
+function touches(it, i, p, r) {
+  const x0 = (i % it.w) * TILE;
+  const y0 = Math.floor(i / it.w) * TILE;
+  const nx = Math.max(x0, Math.min(p.x, x0 + TILE));
+  const ny = Math.max(y0, Math.min(p.y, y0 + TILE));
+  return (p.x - nx) ** 2 + (p.y - ny) ** 2 < r * r;
+}
 
 // The airlock that a boarder can work from where they stand: at its hatch, or by its inner door from either
 // side. -1 when there is none.
@@ -44,7 +51,10 @@ export function cycleLock(state, it, k) {
   const door = innerDoor(it, k);
   if (lock.open === 'inner') {
     // The inner door does not shut on someone who stands in the doorway.
-    const inWay = [...it.avatars, ...it.guards, ...it.civilians].some((p) => door.tiles.includes(tileOf(it, p)));
+    // Anyone the door would touch, not only one whose middle is on it, or it shuts them in fast (B-356).
+    const inWay = [...it.avatars, ...it.guards, ...it.civilians].some((p) =>
+      door.tiles.some((i) => touches(it, i, p, B.CREW_RADIUS)),
+    );
     if (inWay) {
       state.events.push({ type: 'lockBlocked' });
       return false;

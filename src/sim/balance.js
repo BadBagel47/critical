@@ -9,6 +9,14 @@ export const B = {
   REVERSE: 0.35,
   TURN_RATE: 1.25,
   TURN_SMOOTH: 6,
+  // The other ships turn like ships (F-322): a turn builds up and eases off before the nose points where it wants,
+  // and the speed changes gradually. VESSEL_TURN_EASE is how sharply the turn eases off near the wanted heading (per
+  // second), VESSEL_TURN_ACCEL how fast a turn builds up, in its own top turn rate per second, and VESSEL_ACCEL and
+  // VESSEL_BRAKE how fast the speed changes, in its own top speed per second.
+  VESSEL_TURN_EASE: 4,
+  VESSEL_TURN_ACCEL: 4,
+  VESSEL_ACCEL: 1.2,
+  VESSEL_BRAKE: 2,
   THROTTLE_RATE: 0.9,
   // The overcharge: how long it takes to build up, how long it lasts, how long it cools, and what it gives.
   // The speed boost (F-197): the overcharge of the engines. It charges in SURGE_CHARGE seconds at two pips of
@@ -498,6 +506,10 @@ export const B = {
   // hold is whole: this many times the crates of a wreck.
   DISABLE_AT: 0.25,
   DISABLED_FOR: 90,
+  // A repaired ship flies again with half its hull, and its crew mends the rest in as long again, but not while it
+  // is being hit (KG2, KG10, B-343).
+  REPAIRED_HP: 0.5,
+  MEND_PAUSE: 3,
   CREWED_LOOT: 2,
   // The ion gun (SL1): fires like the pulse gun, eats shields twice as fast, hurts a hull little, and burns
   // through a ship's systems: when they have taken this share of its full hull, it is knocked out.

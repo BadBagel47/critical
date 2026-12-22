@@ -7,8 +7,11 @@ import { playerById } from '../sim/players.js';
 import { scannerOf, wavesMeet } from '../sim/scan.js';
 import { B } from '../sim/balance.js';
 import { rect } from './draw.js';
+import { COMMS } from './comms.js';
 
-const BOX = { x: 8, y: 118, w: 160, h: 92 };
+// Under the comms panel at its biggest, so that the message the scan itself sends does not cover it (KG8, B-353).
+const BOX = { x: COMMS.x, y: COMMS.y + COMMS.h + 6, w: 160, h: 92 };
+export const scanRect = (state) => (state.scan ? BOX : null);
 const WAVE = { x: BOX.x + 6, y: BOX.y + 22, w: BOX.w - 12, h: 34 };
 // The dials' arrows: which key each presses, and where it is.
 const ARROWS = [

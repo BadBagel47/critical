@@ -12,7 +12,9 @@ import { turretMount } from './sim/weapons.js';
 import { CREW, enemies } from './sim/sides.js';
 import { createEffects, drawFlash } from './render/effects.js';
 import { drawSpace, drawStars } from './render/space.js';
-import { drawHud, drawOverlay, drawHelp, drawToasts, tabRects } from './render/hud.js';
+import { drawHud, drawOverlay, drawHelp, drawToasts, tabRects, statusKeepOut } from './render/hud.js';
+import { drawComms, commsRect, toggleComms, COMMS_KEY } from './render/comms.js';
+import { setKeepOut } from './render/zones.js';
 import { nextCourse } from './render/instruments.js';
 import { drawRadar, radarPlace, radarPoint } from './render/radar.js';
 import { drawBoarding, insideOrigin } from './render/boarding.js';
@@ -35,7 +37,7 @@ import {
 } from './render/engineer.js';
 import { drawActions, actionButtons } from './render/actions.js';
 import { drawTouch } from './render/touch.js';
-import { drawScan, myScanTurn, scanButtons } from './render/scan.js';
+import { drawScan, myScanTurn, scanButtons, scanRect } from './render/scan.js';
 import { pursesLine } from './sim/purses.js';
 
 // What is kept about the screen. None of it is part of the game: two players look at the same game differently.
@@ -59,6 +61,8 @@ export function createView(input) {
     log: false,
     storySeen: null,
     storyButtons: [],
+    // A choice in the story made on the card, sent with the next input (B-336).
+    storyPick: null,
     wonSeen: false,
     engRow: 0,
     // The Engineer's own screen is folded away from the start, so that they see space like the others.
@@ -400,7 +404,12 @@ function jobsInput(game, out) {
   if (pick >= 0) out.jobs = [{ take: rows[pick].job.id }];
 }
 // The stores, opened with I anywhere on board (R-1171). What is there is seen, but nothing is bought here.
+// E leaves it like any panel (R-1239), which is also what CLOSE on a touch screen and B on a pad send (B-337).
 function storesInput(game, out) {
+  if (game.keys.hit('KeyE')) {
+    game.view.panel = null;
+    return;
+  }
   onBoard(game, out);
   workShop(game, null, out);
 }
@@ -670,6 +679,11 @@ export function covered(game) {
   );
 }
 
+// Where the comms panel is (D-321): on the posts while looking at space, and while boarding. Not on the Engineer's own
+// screen, the maps and the panels, which use the whole screen.
+export const commsShown = (game, mode) =>
+  game.view.started && PLAYING.has(mode) && !(mode === 'engineer' && game.view.engOpen);
+
 // Modes where a press of the mouse is meant for the game, to shoot or to aim. Anywhere else it works a panel.
 const PLAYING = new Set([...POSTS, 'crew', 'away']);
 // Once a frame, after the screens have had the input and before the game takes it: a press that began on a menu,
@@ -688,10 +702,15 @@ export function playerInput(game) {
   const mode = settle(game);
   // In the menu the keys work the menu, and the player's post keeps running as it was set.
   if (mode === 'menu') return out;
-  if (keys.hit('KeyP', 'Escape')) out.pause = true;
+  // Escape closes the table in the bar, and does not pause as well (B-350).
+  if (keys.hit('KeyP') || (keys.hit('Escape') && mode !== 'jobs')) out.pause = true;
   // A click or a tap on the pause goes on, the same as P (B-313).
   else if (state.paused && !state.over && keys.mouse.clicked) out.pause = true;
   if (state.paused || state.over) return out;
+  // A choice in the story goes into the steps like anything else the player does, so that it is the same for the
+  // whole crew online (B-336).
+  if (game.view.storyPick === 0 || game.view.storyPick === 1) out.story = game.view.storyPick;
+  game.view.storyPick = null;
   game.me = playerById(state, game.view.playerId);
   const screen = SCREENS[mode];
   if (screen.input) screen.input(game, out);
@@ -737,7 +756,7 @@ function storyKeys(game) {
     const k = keys.hit('Digit1') ? 0 : keys.hit('Digit2') ? 1 : click ? Number(click.name.slice(6)) : null;
     keys.pressed.delete('Digit1');
     keys.pressed.delete('Digit2');
-    if (k !== null) game.actions.storyChoice(k);
+    if (k !== null) view.storyPick = k;
     return;
   }
   if (keys.hit('Enter', 'NumpadEnter', 'Space') || clicked) {
@@ -760,7 +779,9 @@ function overButtons(game, mode) {
       : [{ name: 'story.go', ...OVER }];
   }
   if (state.won && !view.wonSeen) return [{ name: 'won', x: 0, y: 0, w: VIEW_W, h: VIEW_H }];
-  return [];
+  // A tap on the comms panel folds or opens it, and is not taken as a stick.
+  const r = commsShown(game, mode) ? commsRect(view, state.time) : null;
+  return r ? [{ name: 'comms', ...r }] : [];
 }
 function drawStory(game) {
   const { ctx, state, view, keys } = game;
@@ -785,14 +806,27 @@ export function sentView(game, mode) {
 export function viewKeys(game, mode) {
   const { keys, state, view } = game;
   if (keys.hit('KeyH')) view.help = !view.help;
-  // A click closes the help as well (B-313).
-  if (view.help && keys.mouse.clicked) {
+  // A click closes the help as well (B-313). Once the ship is lost the help is not shown, and the click is the one
+  // that goes on (B-358).
+  if (view.help && keys.mouse.clicked && !state.over) {
     view.help = false;
     keys.mouse.clicked = false;
   }
   if (keys.hit('KeyN')) toast(view, state, toggleMute() ? 'SOUND OFF' : 'SOUND ON', COL.text, 2);
   if (mode === 'title' || mode === 'menu') return;
-  storyKeys(game);
+  // Story cards are not shown on a lost ship, and take no clicks there (B-358).
+  if (!state.over) storyKeys(game);
+  // The comms panel: U, or a click or a tap on it, folds and opens it (D-321, UI4). A click on it is not a shot.
+  if (commsShown(game, mode) && !game.overCard) {
+    const r = commsRect(view, state.time);
+    const m = keys.mouse;
+    const over = !!r && m.x >= r.x && m.x < r.x + r.w && m.y >= r.y && m.y < r.y + r.h;
+    if (over) game.overAction = true;
+    if (keys.hit(COMMS_KEY) || (over && m.clicked)) {
+      toggleComms(view, state.time);
+      if (over) m.clicked = false;
+    }
+  }
   if (keys.hit('KeyO')) {
     view.panel = 'menu';
     openPage(game, 'main');
@@ -816,8 +850,11 @@ export function viewKeys(game, mode) {
   const dials = myScanTurn(game);
   if (mode === 'engineer' && !dials && keys.hit('KeyV')) view.engOpen = !view.engOpen;
   // B opens the Captain's boarding radar, and closes it.
-  if (mode === 'radar' && keys.hit('KeyB', 'KeyE', 'Escape')) view.panel = null;
-  else if (mode === 'captain' && !dials && keys.hit('KeyB') && radarPlace(state)) view.panel = 'radar';
+  if (mode === 'radar' && keys.hit('KeyB', 'KeyE', 'Escape')) {
+    view.panel = null;
+    // The key that closed it does nothing more this frame: E would board, Escape pause (B-350).
+    for (const c of ['KeyB', 'KeyE', 'Escape']) keys.pressed.delete(c);
+  } else if (mode === 'captain' && !dials && keys.hit('KeyB') && radarPlace(state)) view.panel = 'radar';
   const canOpenMap = mode === 'map' || mode === 'stars' || POSTS.includes(mode) || mode === 'crew';
   if (keys.hit('KeyM') && canOpenMap) view.panel = mode === 'map' ? null : 'map';
   // I opens the stores, and closes them (R-1171).
@@ -852,12 +889,26 @@ export function drawScreen(game, mode, t) {
   const font = game.assets.font;
   const screen = SCREENS[mode];
   game.me = playerById(state, view.playerId);
+  // What lies over the play area this frame, for the arrows at the edge and the names of the rooms (D-321).
+  const comms = commsShown(game, mode) ? commsRect(view, state.time, font) : null;
+  const status = !comms
+    ? []
+    : mode === 'away'
+      ? [{ x: VIEW_W - 112, y: 40, w: 112, h: 112 }]
+      : statusKeepOut(state, font, game.me && game.me.post);
+  const scan = scanRect(state);
+  setKeepOut([...(comms ? [comms] : []), ...status, ...(scan ? [scan] : [])]);
   screen.draw(game, t);
   if (mode === 'title') {
     if (view.help) drawHelp(ctx, font, 126);
     return;
   }
-  drawToasts(ctx, font, view, state.time, ...screen.toasts);
+  // On the posts and while boarding, what happens goes to the comms panel at the left (D-321, UI3); on the panels and
+  // the maps it is shown where it does not cover what is worked with, as before.
+  if (comms || commsShown(game, mode)) {
+    view.toasts = view.toasts.filter((x) => x.until > state.time);
+    drawComms(ctx, font, view, state.time);
+  } else drawToasts(ctx, font, view, state.time, ...screen.toasts);
   drawFlash(ctx, view.fx);
   if (mode === 'menu') return;
   if (state.over) {

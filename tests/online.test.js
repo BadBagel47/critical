@@ -201,3 +201,83 @@ test('D-264: pictures kept for a place, a thing or a boarder are found again in 
   assert.equal(kept.get(loose), 'loose');
   assert.equal(kept.get({ x: 1 }), undefined);
 });
+
+test('B-333: inputs that piled up while the host had no frames are caught up, and none that was pressed is lost', () => {
+  const { game, o, room } = hosted();
+  room.emit('peer', { event: 'join', id: 'b', name: 'BO' });
+  steps(o, 3);
+  // The host's tab hidden for 9 s: BO's page went on sending, and asked for the Engineer's post in the middle.
+  for (let k = 0; k < (9 * 60) / 3; k++) {
+    const list = k === 40 ? [{ take: 'engineer' }, {}, {}] : [{}, {}, {}];
+    room.emit('message', { from: 'b', data: { t: 'in', list } });
+  }
+  for (let f = 0; f < (5 * 60) / 3; f++) {
+    room.emit('message', { from: 'b', data: { t: 'in', list: [{}, {}, {}] } });
+    steps(o, 3);
+  }
+  assert.ok(o.queues.get(1).length <= 10, `BO is less than a fraction of a second behind (${o.queues.get(1).length})`);
+  assert.equal(game.state.players.find((p) => p.name === 'BO').post, 'engineer', 'the post asked for was taken');
+});
+
+test('B-334: two who join between two steps get a place each, and someone gone for good gets theirs back', () => {
+  const { game, o, room } = hosted();
+  room.emit('peer', { event: 'join', id: 'b', name: 'BO' });
+  room.emit('peer', { event: 'join', id: 'c', name: 'CY' });
+  steps(o, 3);
+  assert.deepEqual(room.data.table, { a: 0, b: 1, c: 2 });
+  assert.deepEqual(
+    game.state.players.map((p) => [p.id, p.name]),
+    [
+      [0, 'ADA'],
+      [1, 'BO'],
+      [2, 'CY'],
+    ],
+  );
+  // BO is gone for good, and comes back later with the same id, as the room gives it.
+  room.emit('peer', { event: 'gone', id: 'b', name: 'BO' });
+  steps(o, 3);
+  room.emit('peer', { event: 'join', id: 'b', name: 'BO' });
+  steps(o, 3);
+  assert.equal(game.state.players.length, 3, 'no second BO');
+  assert.equal(room.data.table.b, 1);
+});
+
+test('B-338: a page made host before it has the game goes on from the game the room kept', async () => {
+  const { packState } = await import('../src/saves.js');
+  const kept = createState(3);
+  kept.players[0].name = 'ADA';
+  const snapshot = { tick: 500, state: packState({ ...kept, events: [] }) };
+  let played = null;
+  const game = { state: createState(1), view: { playerId: 0 } };
+  const o = createOnline(game, {
+    stepped() {},
+    ended() {},
+    play(state, pid) {
+      played = state;
+      game.state = state;
+      game.view.playerId = pid;
+    },
+  });
+  const room = { ...fakeRoom('b'), room: { data: { table: { a: 0 } } }, player: () => ({ status: 'offline' }) };
+  o.attach(room, 'guest');
+  o.myName = 'BO';
+  room.emit('host', { snapshot });
+  assert.equal(o.role, 'host');
+  assert.ok(o.ready);
+  assert.equal(played.seed, kept.seed, 'the game the room kept');
+  steps(o, 3);
+  assert.equal(o.table.b, 1, 'with a place of its own');
+  assert.ok(game.state.players.some((p) => p.name === 'BO'));
+});
+
+test('B-352: a guest on another build of the game is told to reload, and does not play out of step', () => {
+  const game = { state: createState(1), view: { playerId: 0 } };
+  let ended = false;
+  const o = createOnline(game, { stepped() {}, ended: () => (ended = true), play() {} });
+  const room = fakeRoom('b');
+  o.attach(room, 'guest');
+  o.build = 'aaa';
+  room.emit('message', { from: 'a', data: { t: 'full', tick: 1, state: null, table: { a: 0, b: 1 }, build: 'bbb' } });
+  assert.ok(ended);
+  assert.ok(o.lines.some((l) => /RELOAD THE PAGE/.test(l.text)));
+});

@@ -24,8 +24,8 @@ import {
 } from './sides.js';
 import { addThing, thingsOf, findThing } from './things.js';
 import { currentSector, createWreck } from './sectors.js';
-import { knockedOut, knockOut } from './hulks.js';
-import { forward, headingTo, angleDiff, turnToward, toWorld, dist, rand, randRange, TAU, clamp } from './util.js';
+import { knockedOut, knockOut, mendVessel } from './hulks.js';
+import { forward, headingTo, angleDiff, toWorld, dist, rand, randRange, TAU, clamp } from './util.js';
 
 export const classOf = (v) => SHIPS[v.kind];
 export const pirates = (state) => state.vessels.filter((v) => v.side === PIRATE);
@@ -113,6 +113,7 @@ export function hurtVessel(state, v, dmg, by = CREW, ion = false) {
   const left = ion ? Math.max(0, dmg - absorbed / B.ION_SHIELD) : dmg - absorbed;
   v.hp -= ion ? left * B.ION_HULL : left;
   if (ion) v.ion = (v.ion || 0) + left;
+  if (v.mending) v.mendPause = B.MEND_PAUSE;
   const c = SHIPS[v.kind];
   const crew = by === CREW;
   // Shooting at someone who is not an enemy costs their good will. They fight back, or run if they cannot.
@@ -427,6 +428,7 @@ export function stepVessels(state, dt) {
   for (const v of state.vessels) {
     const c = SHIPS[v.kind];
     v.cool -= dt;
+    mendVessel(v, dt);
     const trouble = troubleFor(state, v, c);
     if (trouble) fleeFrom(state, v, trouble);
     // A ship that can fight goes for its target. Without one, or without guns, it gets on with its errand.
@@ -443,14 +445,28 @@ export function stepVessels(state, dt) {
         }
       }
     }
-    v.heading = turnToward(v.heading, want, c.turn * dt);
+    steer(v, c, want, speed, dt);
     const f = forward(v.heading);
     // Adding zero turns a negative zero into a plain one, which is what a saved game brings back.
-    v.vx = f.x * speed + 0;
-    v.vy = f.y * speed + 0;
+    v.vx = f.x * v.pace + 0;
+    v.vy = f.y * v.pace + 0;
     v.x += v.vx * dt;
     v.y += v.vy * dt;
   }
+}
+
+// How a ship turns and changes speed (F-322, R-1296): the turn it wants eases off as the nose comes round, so that
+// it never overshoots, and the turn and the speed it has follow what it wants at a limited rate. Before, the nose
+// swung at full rate from the first moment and stopped dead, and jerked each time the wanted heading moved.
+export function steer(v, c, want, speed, dt) {
+  const turnWanted = clamp(angleDiff(want, v.heading) * B.VESSEL_TURN_EASE, -c.turn, c.turn);
+  const spin = v.spin || 0;
+  const maxSpin = c.turn * B.VESSEL_TURN_ACCEL * dt;
+  v.spin = spin + clamp(turnWanted - spin, -maxSpin, maxSpin);
+  v.heading = (v.heading + v.spin * dt + TAU) % TAU;
+  const pace = v.pace ?? speed;
+  const rate = c.speed * (speed > pace ? B.VESSEL_ACCEL : B.VESSEL_BRAKE) * dt;
+  v.pace = pace + clamp(speed - pace, -rate, rate);
 }
 
 // The enemy alarm counts hostile ships inside its range and estimates how soon the first one arrives.

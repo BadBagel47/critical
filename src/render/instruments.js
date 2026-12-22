@@ -1,4 +1,5 @@
 // What each post has that the others do not: the Gunner's list of targets and the Captain's course.
+import { edgeSpot } from './zones.js';
 import { VIEW_W, VIEW_H, ZOOM, COL } from '../config.js';
 import { B } from '../sim/balance.js';
 import { SHIPS } from '../sim/kinds.js';
@@ -27,11 +28,16 @@ export function targetsOf(state) {
     .sort((a, b) => b.danger - a.danger);
 }
 const ROWS = 4;
-export function drawTargets(ctx, font, state, cam) {
+// Where the Gunner's list of targets lies, under the sensor lines at `top` (KG8, B-353), or null with none.
+export function targetsRect(state, top) {
+  const n = targetsOf(state).length;
+  return n ? { x: VIEW_W - 128, y: top, w: 120, h: 14 + Math.min(ROWS, n) * 11 } : null;
+}
+export function drawTargets(ctx, font, state, cam, top = 122) {
   const list = targetsOf(state);
   if (!list.length) return;
   const x = VIEW_W - 128,
-    y = 122;
+    y = top;
   rect(ctx, x, y, 120, 14 + Math.min(ROWS, list.length) * 11, COL.panel, COL.line);
   font.draw(ctx, 'TARGETS', x + 4, y + 3, COL.dim);
   if (list.length > ROWS) font.draw(ctx, '+' + (list.length - ROWS), x + 116, y + 3, COL.dim, { align: 'r' });
@@ -64,10 +70,8 @@ export function nextCourse(state, view) {
 export function drawCourse(ctx, font, state, view, cam) {
   const ship = state.ship;
   const k = state.known.find((x) => x.id === view.course);
-  if (!k) {
-    if (state.known.length) font.draw(ctx, 'C  SET A COURSE', 8, 28, COL.faint);
-    return;
-  }
+  // Without a course nothing is shown; C is in the help on H (TX8, D-321).
+  if (!k) return;
   const thing = findThing(state, k.id);
   const name = thing ? nameOf(thing) : k.name || 'MARK';
   const far = dist(k.x, k.y, ship.x, ship.y);
@@ -89,12 +93,8 @@ export function drawCourse(ctx, font, state, view, cam) {
     brackets(ctx, p.x, p.y, 20, COL.captain, 6);
     return;
   }
-  const cx = VIEW_W / 2,
-    cy = VIEW_H / 2;
-  const dx = p.x - cx,
-    dy = p.y - cy;
-  const s = Math.min((cx - 26) / Math.abs(dx || 1e-6), (cy - 44) / Math.abs(dy || 1e-6));
-  label(ctx, font, cx + dx * s, cy + dy * s, name, { anchor: 'c', fg: COL.captain, border: COL.captain });
+  const at = edgeSpot(p.x, p.y, { w: font.width(name) / 2 + 6, h: 9 });
+  label(ctx, font, at.x, at.y - 7, name, { anchor: 'c', fg: COL.captain, border: COL.captain });
 }
 
 // ---------- the speed boost and the marks ----------
@@ -131,12 +131,8 @@ export function drawMarks(ctx, font, state, cam, post) {
       font.draw(ctx, text, p.x, p.y - 24, color, { align: 'c' });
       return;
     }
-    const cx = VIEW_W / 2,
-      cy = VIEW_H / 2;
-    const dx = p.x - cx,
-      dy = p.y - cy;
-    const k = Math.min((cx - 40) / Math.abs(dx || 1e-6), (cy - 56) / Math.abs(dy || 1e-6));
-    label(ctx, font, cx + dx * k, cy + dy * k, text, { anchor: 'c', fg: color, border: color });
+    const at = edgeSpot(p.x, p.y, { w: font.width(text) / 2 + 6, h: 9 });
+    label(ctx, font, at.x, at.y - 7, text, { anchor: 'c', fg: color, border: color });
   };
   const m = state.marks;
   if (m.gunner !== null) draw(m.gunner, COL.gunner, post === 'gunner' ? 'YOUR MARK' : "GUNNER'S MARK");

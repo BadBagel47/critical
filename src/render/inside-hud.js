@@ -211,10 +211,7 @@ export function drawBoarderHud(ctx, font, state, view, player, place, me, origin
   bar(ctx, x + 26, 333, 50, ship.shield / shieldMax(ship), COL.ion[1], 5);
   bar(ctx, x + 26, 340, 50, ship.hull / hullMax(ship), COL.steel[2], 5);
   if (state.time - ship.lastHit < 1.5) font.draw(ctx, 'UNDER FIRE', x, 346, COL.ember[2]);
-  if (x < 470) {
-    const keys = x < 400 ? 'W A S D MOVE  ·  CLICK FIRE  ·  G GRENADE' : 'G GRENADE';
-    font.draw(ctx, keys, VIEW_W - 8, 346, COL.faint, { align: 'r' });
-  }
+  // The keys are on the buttons and in the help on H (TX22, D-321).
   // What is being worked on shows where it happens. The key for it is on a button, see actions.js.
   const at = me && useTarget(it, me);
   if (it.hacking && it.hack && it.mainframe) {

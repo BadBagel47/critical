@@ -102,6 +102,8 @@ export function stepDarts(state, cmd, dt) {
   decide(state, cmd);
   launchAndBuild(state, dt);
   for (const d of state.darts) {
+    // A Dart shot down this step is lost, also if it was nearly home (B-356).
+    if (d.hp <= 0) continue;
     d.cool -= dt;
     let fly;
     if (!ship.dartsOut) fly = flyHome(state, d);

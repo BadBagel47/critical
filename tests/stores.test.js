@@ -146,3 +146,20 @@ test('R-1129: the Gunner switches the shield on and off, it starts off, takes no
   step(s, { captain: { shield: true } }, DT);
   assert.equal(s.ship.shieldOn, false, 'only the Gunner switches it');
 });
+
+test('R-1300: a part taken out and put in again gives nothing new: the hull and shield it gave, its rockets and its Darts', async () => {
+  const { fit } = await import('./helpers.js');
+  const { removePart, installPart } = await import('../src/sim/upgrades.js');
+  const s = createState(1);
+  for (const id of ['armor', 'emit', 'rockets']) fit(s, id);
+  fit(s, 'bay', 2);
+  Object.assign(s.ship, { hull: 20, shield: 0, rockets: 1, dartStock: 0 });
+  const before = { hull: s.ship.hull, shield: s.ship.shield, rockets: s.ship.rockets, darts: s.ship.dartStock };
+  for (let k = 0; k < 2; k++) {
+    for (const id of ['armor', 'emit', 'rockets', 'bay']) removePart(s, id);
+    for (const id of ['armor', 'emit', 'rockets', 'bay', 'bay']) installPart(s, id);
+  }
+  const after = { hull: s.ship.hull, shield: s.ship.shield, rockets: s.ship.rockets, darts: s.ship.dartStock };
+  assert.deepEqual(after, before);
+  assert.deepEqual(s.ship.kept, {}, 'and what was kept is back in its part');
+});

@@ -11,18 +11,28 @@ export function keyOf(o) {
 }
 
 // A store for what is kept: by key where there is one, and by the object (let go with it) where there is none.
-export function keeper() {
+// With a `limit`, only that many keys are kept, those used last: big pictures are not held for every place ever
+// seen (B-358).
+export function keeper(limit = Infinity) {
   const byKey = new Map();
   const byObject = new WeakMap();
   return {
     get(o) {
       const k = keyOf(o);
-      return typeof k === 'string' ? byKey.get(k) : byObject.get(k);
+      if (typeof k !== 'string') return byObject.get(k);
+      const v = byKey.get(k);
+      if (v !== undefined && limit < Infinity) {
+        byKey.delete(k);
+        byKey.set(k, v);
+      }
+      return v;
     },
     set(o, value) {
       const k = keyOf(o);
-      if (typeof k === 'string') byKey.set(k, value);
-      else byObject.set(k, value);
+      if (typeof k !== 'string') return byObject.set(k, value);
+      byKey.delete(k);
+      byKey.set(k, value);
+      while (byKey.size > limit) byKey.delete(byKey.keys().next().value);
     },
   };
 }

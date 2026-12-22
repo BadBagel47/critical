@@ -156,3 +156,17 @@ test('R-1262 R-935: the Engineer works the dials, else the Captain, else the Gun
   run(s, { 2: { scan: { a: 1, b: 0 } } }, 0.5);
   assert.notEqual(s.scan.dial.a, was.a);
 });
+
+test('R-1303: a jump away while a Warden ship scans is flight: the scan ends and the Wardens take it amiss', async () => {
+  const { arrive } = await import('../src/sim/sectors.js');
+  const s = quiet(createState(1));
+  smuggleJob(s);
+  warden(s);
+  run(s, {}, DT * 2);
+  assert.ok(s.scan);
+  const before = standingOf(s, 'wardens');
+  arrive(s, s.sectors.find((x) => x.id !== s.sector).id);
+  assert.equal(s.scan, null);
+  assert.ok(standingOf(s, 'wardens') < before, 'standing lost, as for flying off');
+  assert.ok(s.events.some((e) => e.type === 'scanFled'));
+});

@@ -209,6 +209,9 @@ export function unpackInterior(saved) {
   const it = { planSeed: saved.planSeed, planFrom: saved.planFrom, ...copy, ...saved };
   for (const [i, c] of Object.entries(saved.changed || {})) it.tiles[+i] = c;
   delete it.changed;
+  // The way in is one of the airlocks, not a copy of it, or its hatch is taken for open (B-340).
+  const e = it.entry && it.airlocks && it.airlocks.find((a) => a.x === it.entry.x && a.y === it.entry.y);
+  if (e) it.entry = e;
   return it;
 }
 

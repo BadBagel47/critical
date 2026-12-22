@@ -51,7 +51,10 @@ export function deposit(state, av) {
     } else if (item.type === 'part') {
       openFoundSlot(state, item);
     } else if (item.type === 'survivor') {
-      // A survivor from a rescue job is home (D-073): jobs.js pays for it.
+      // A survivor from a rescue job is home (D-073): jobs.js pays for it. The job is marked here, not through the
+      // event, since the events are cleared once a frame and a frame can hold one step or several (B-332).
+      const job = state.jobs && state.jobs.taken.find((j) => j.id === item.job);
+      if (job) job.home = true;
       state.events.push({ type: 'survivorHome', job: item.job });
     } else credits += item.value;
   }

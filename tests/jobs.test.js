@@ -100,6 +100,22 @@ test('R-1251: a rescue is done when the survivor from the wreck is carried home'
   assert.equal(s.jobs.done, 1);
 });
 
+test('B-332: a rescue is done even when the events are cleared between the deposit and the next step', () => {
+  const { s, st } = atBar(4);
+  const job = offerOf(s, st, 'rescue');
+  takeJob(s, st, job.id);
+  go(s, job.to.sector);
+  stepJobs(s);
+  const wreck = thingsOf(s, 'wreck').find((w) => w.job === job.id);
+  wreck.interior = createInterior(s, wreck);
+  stepJobs(s);
+  const survivor = wreck.interior.loot.find((l) => l.type === 'survivor');
+  deposit(s, { player: 0, carry: [survivor] });
+  s.events = []; // the main loop clears them once a frame, and at 60 Hz a frame is one step
+  stepJobs(s);
+  assert.equal(s.jobs.done, 1);
+});
+
 test('R-1253: a job with a time limit that runs out pays nothing and costs a little standing', () => {
   const { s, st } = atBar(5);
   let job = null;
@@ -145,4 +161,18 @@ test('R-1255: a faction that has shut its bases to the crew gives jobs on free b
     return;
   }
   assert.fail('no free base that trades in the first systems');
+});
+
+test('R-1302: a rescue whose wreck is gone has failed, with its own message, and frees its place', () => {
+  const { s, st } = atBar(4);
+  const job = offerOf(s, st, 'rescue');
+  takeJob(s, st, job.id);
+  go(s, job.to.sector);
+  stepJobs(s);
+  const wreck = thingsOf(s, 'wreck').find((w) => w.job === job.id);
+  s.things = s.things.filter((t) => t !== wreck); // blown up, its reactor (R-533)
+  s.events = [];
+  stepJobs(s);
+  assert.ok(!s.jobs.taken.some((j) => j.id === job.id), 'no longer held');
+  assert.ok(s.events.some((e) => e.type === 'jobFailed' && e.why === 'wreck'));
 });

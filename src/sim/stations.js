@@ -7,7 +7,7 @@ import { CREW, PIRATE, ownSide, moodOf, enemies, changeStanding, provoke, isAngr
 import { thingsOf, findThing, findDock, mapInfo } from './things.js';
 import { makeVessel } from './vessels.js';
 import { currentSector } from './sectors.js';
-import { teleportAllHome, setMood } from './boarding.js';
+import { teleportAllHome, homeWithAll, setMood } from './boarding.js';
 import { restorePower, openCommand } from './pressure.js';
 import {
   buyUpgrade,
@@ -136,6 +136,10 @@ function goHostile(state, st) {
 }
 
 function makePeace(state, st, align) {
+  // Whoever is still inside comes home with what they carry, as through the airlock: the inside is made anew, and
+  // nobody may be left in one that is gone (KG4, B-345).
+  const it = st.interior;
+  if (it) for (const av of [...it.avatars]) homeWithAll(state, it, av);
   st.align = align;
   st.lock = 'open';
   st.breakin = null;
@@ -499,7 +503,11 @@ function stepOwned(state, dt) {
       st.purse = (st.purse || 0) + B.STATION_INCOME.station;
       earn(state, B.STATION_INCOME.crew);
     }
-    if (sector !== state.sector) st.shield = Math.min(stationShieldMax(st), st.shield + B.STATION_SHIELD_RECHARGE * dt);
+    // Not while it is under attack: a small band of attackers would never get through it, and the attack would hang
+    // for good (B-355, R-215).
+    const besieged = state.siege && state.siege.station === st.id;
+    if (sector !== state.sector && !besieged)
+      st.shield = Math.min(stationShieldMax(st), st.shield + B.STATION_SHIELD_RECHARGE * dt);
     if (st.fix === null) continue;
     if (st.fix === 'hull') {
       st.hp = Math.min(B.STATION_HP, st.hp + B.STATION_FIX_HULL * dt);

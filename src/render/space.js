@@ -1,4 +1,5 @@
 // The space view: world, ships, shots and effects. Used by the Captain and Gunner posts.
+import { edgeSpot, inSight, claim, PLAY } from './zones.js';
 import { VIEW_W, VIEW_H, ZOOM, COL } from '../config.js';
 import { B, SHIP_GEOM, WING_MOUNTS } from '../sim/balance.js';
 import { SHIPS, BASE } from '../sim/kinds.js';
@@ -355,15 +356,9 @@ export function dockingInfo(state) {
 function edgeMarker(ctx, font, cam, x, y, color, text) {
   const sx = (x - cam.x) * ZOOM + VIEW_W / 2;
   const sy = (y - cam.y) * ZOOM + VIEW_H / 2;
-  if (sx > 0 && sx < VIEW_W && sy > 24 && sy < VIEW_H - 24) return;
-  const cx = VIEW_W / 2;
-  const cy = VIEW_H / 2;
-  const dx = sx - cx;
-  const dy = sy - cy;
-  const k = Math.min((cx - 12) / Math.abs(dx || 1e-6), (cy - 30) / Math.abs(dy || 1e-6));
-  const ex = cx + dx * k;
-  const ey = cy + dy * k;
-  const a = Math.atan2(dy, dx);
+  if (inSight(sx, sy)) return;
+  // On the edge of the play area, never on the panels or the comms panel (D-321).
+  const { x: ex, y: ey, a } = edgeSpot(sx, sy, { w: 8, h: 8 });
   ctx.save();
   ctx.translate(ex, ey);
   ctx.rotate(a);
@@ -376,9 +371,12 @@ function edgeMarker(ctx, font, cam, x, y, color, text) {
   ctx.fill();
   ctx.restore();
   if (!text) return;
-  const tx = Math.max(30, Math.min(VIEW_W - 30, ex - Math.cos(a) * 16));
-  const ty = Math.max(30, Math.min(VIEW_H - 36, ey - Math.sin(a) * 12 - 3));
-  font.draw(ctx, text, tx, ty, color, { align: 'c' });
+  // The words beside the arrow, on the side toward the middle, never on it.
+  const w = font.width(text);
+  const tx = Math.max(PLAY.x + w / 2, Math.min(PLAY.x + PLAY.w - w / 2, ex - Math.cos(a) * (w / 2 + 10)));
+  const ty = Math.max(PLAY.y + 2, Math.min(PLAY.y + PLAY.h - 8, ey - Math.sin(a) * 12 - 3));
+  // Where the words would lie on words already put at the edge, only the arrow is drawn.
+  if (claim(tx - w / 2 - 2, ty - 2, w + 4, 10)) font.draw(ctx, text, tx, ty, color, { align: 'c' });
 }
 
 // Arrows point at what the crew knows about: hostile ships in sight or inside the alarm range,
@@ -393,7 +391,11 @@ function drawArrows(ctx, font, state, cam) {
     if (known) edgeMarker(ctx, font, cam, v.x, v.y, COL.ember[1]);
   }
   const raided = state.raid ? state.raid.station : null;
-  for (const k of state.known) {
+  // The distress call first, so that its words win a place at the edge over the others.
+  const known = raided
+    ? [...state.known].sort((a, b) => Number(b.id === raided) - Number(a.id === raided))
+    : state.known;
+  for (const k of known) {
     const look = THING_LOOK[k.kind];
     if (!look || !look.arrow) continue;
     const far = Math.round(dist(ship.x, ship.y, k.x, k.y) / 10) + ' M';

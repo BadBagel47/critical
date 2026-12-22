@@ -29,9 +29,8 @@ import { createState } from './sim/state.js';
 import { tryBoard } from './sim/boarding.js';
 import { step, stepPlayers } from './sim/step.js';
 import { summon } from './sim/testing.js';
-import { chooseStory } from './sim/questline.js';
 import { findThing, thingsOf } from './sim/things.js';
-import { holderOf, playerById } from './sim/players.js';
+import { holderOf, playerById, takeUpAlone } from './sim/players.js';
 import { resetEffects, updateEffects, updateInside } from './render/effects.js';
 import { pressActions } from './render/actions.js';
 import { label } from './render/draw.js';
@@ -118,17 +117,34 @@ function play(state) {
   game.loss = null;
   const cam = { x: state.ship.x, y: state.ship.y };
   Object.assign(view, { started: true, panel: null, toasts: [], wonSeen: state.won, cam });
+  // Nothing of the game before is carried over: who the player was in a room, the story cards seen, the log, the
+  // course and the messages (B-335). Online, the room sets the player again after this.
+  Object.assign(view, { playerId: 0, storySeen: null, log: false, course: null, starPick: null, touchLock: null });
+  Object.assign(view, { messages: [], comms: undefined });
   resetEffects(view.fx);
   keys.endFrame();
 }
 
+// A saved game put on the screen by one player: they are the player of that name in it, or the first, and the others
+// are away until they come back online, so that their posts are free (KG1, KG7, B-339, B-348).
+function playSaved(state, name = storedName()) {
+  play(state);
+  game.view.playerId = takeUpAlone(state, name).id;
+}
+// Online, the game is the room's: a guest cannot change it, and the host leaves the room first (KG6, B-347).
+const inRoom = () => !!(game.online && game.online.active());
+
 function load(slot) {
+  if (inRoom()) {
+    game.view.menu.note = 'LEAVE THE ROOM FIRST';
+    return;
+  }
   const save = readSlot(game.storage, slot);
   if (!save) {
     game.view.menu.note = 'THAT SAVE COULD NOT BE READ';
     return;
   }
-  play(save.state);
+  playSaved(save.state);
   toast(game.view, game.state, 'GAME LOADED', COL.acid[2]);
 }
 
@@ -139,12 +155,16 @@ function save(slot) {
   refreshSaves();
   if (slot !== AUTO) game.view.menu.note = ok ? 'SAVED' : 'THE BROWSER HAS NO ROOM FOR THE SAVE';
   else if (ok) toast(game.view, game.state, 'GAME SAVED', COL.dim, 2);
+  // Hardcore has no other save: a save that fails is told (B-357).
+  else toast(game.view, game.state, 'COULD NOT SAVE  ·  THE BROWSER HAS NO ROOM', COL.ochre[2], 4);
   return ok;
 }
 
 // A save file is the same text as a save in the browser, so that it can be moved to another computer.
 function exportGame() {
-  const text = JSON.stringify(packSave(game.state, Date.now()));
+  // Online, a guest draws a guess of the game; what is written is the real one, as in save (B-357).
+  const real = (game.online && game.online.confirmed) || game.state;
+  const text = JSON.stringify(packSave(real, Date.now()));
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   link.download = `critical-st8-${new Date().toISOString().slice(0, 10)}.json`;
@@ -162,8 +182,9 @@ picker.addEventListener('change', async () => {
   if (!file) return;
   const { save: found, error } = parseSave(await file.text());
   if (error) game.view.menu.note = error;
+  else if (inRoom()) game.view.menu.note = 'LEAVE THE ROOM FIRST';
   else {
-    play(found.state);
+    playSaved(found.state);
     toast(game.view, game.state, 'GAME LOADED FROM THE FILE', COL.acid[2]);
   }
 });
@@ -214,7 +235,7 @@ async function hostOnline(fromSave) {
     const latest = latestSlot(game.saves);
     const save = latest && readSlot(game.storage, latest);
     if (!save) return tell('NO SAVED GAME', 'START A NEW GAME ONLINE INSTEAD.');
-    play(save.state);
+    playSaved(save.state, name);
   } else play(createState(newSeed(), { size: game.view.menu.size, computer: { ...game.view.menu.computer } }));
   const me = playerById(game.state, game.view.playerId);
   if (me) me.name = name;
@@ -291,7 +312,6 @@ game.actions = {
   // The game saves itself every time the ship docks.
   autosave: () => save(AUTO),
   // The crew picks who gets the item at a choice in the story (questline.js).
-  storyChoice: (k) => chooseStory(game.state, k),
   // In a test game: call in pirates, a raid or traffic, and say what came.
   summon(what) {
     const came = summon(game.state, what);
@@ -309,6 +329,7 @@ function planAfterLoss() {
     refreshSaves();
     return { line: 'HARDCORE  ·  THIS RUN IS OVER  ·  PRESS R OR CLICK FOR THE TITLE SCREEN', go: game.actions.quit };
   }
+  if (inRoom()) return { line: 'THE SHIP IS LOST  ·  O FOR THE MENU TO LEAVE THE ROOM', go: () => {} };
   const latest = latestSlot(game.saves);
   if (latest) return { line: 'PRESS R OR CLICK TO LOAD THE LAST SAVE', go: () => load(latest) };
   const computer = state.computer ? { ...state.computer.allowed } : undefined;
@@ -345,7 +366,8 @@ let acc = 0;
 function runOnline(dt) {
   const { view } = game;
   acc += dt;
-  if (acc < STEP && (keys.pressed.size || keys.mouse.clicked || keys.mouse.rightClicked)) acc = STEP;
+  if (acc < STEP && (keys.pressed.size || keys.mouse.clicked || keys.mouse.rightClicked || keys.mouse.wheel))
+    acc = STEP;
   const inputs = [];
   while (acc >= STEP) {
     inputs.push(inputs.length ? heldInput() : playerInput(game));
@@ -388,7 +410,8 @@ function runGame(dt) {
   const { state, view } = game;
   acc += dt;
   // A key press or click must never be lost, so a frame that carries one always runs a step.
-  if (acc < STEP && (keys.pressed.size || keys.mouse.clicked || keys.mouse.rightClicked)) acc = STEP;
+  if (acc < STEP && (keys.pressed.size || keys.mouse.clicked || keys.mouse.rightClicked || keys.mouse.wheel))
+    acc = STEP;
   let first = true;
   while (acc >= STEP) {
     smoother.remember(moversNow());

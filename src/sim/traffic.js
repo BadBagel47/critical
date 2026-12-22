@@ -94,6 +94,7 @@ export function stepTraffic(state, dt) {
   const others = state.vessels.reduce((n, v) => n + (v.side === PIRATE ? 0 : 1), 0);
   if (!stations.length || others >= B.TRAFFIC_MAX) return;
   const side = pickFaction(state);
-  if (rand(state) < B.TRAFFIC_FREIGHTERS) sendFreighter(state, side, stations);
+  // A patrol comes two by two: it only comes when there is room for both (R-349, B-356).
+  if (rand(state) < B.TRAFFIC_FREIGHTERS || others + 2 > B.TRAFFIC_MAX) sendFreighter(state, side, stations);
   else sendPatrol(state, side, stations);
 }
