@@ -303,7 +303,7 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-212 | Bordningsskeppet skyddas av stationens dockningssköld, precis som ert eget skepp. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
 | R-213 | Övertagandet stoppas bara inne i stationen, av det inre försvaret eller av besättningen. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
 | R-214 | Varje bordare som slås ut försvagar anfallet, men klockan fram till mainframen går ändå. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
-| R-215 | Ett anfall tar fyra till sex minuter från första varningen till avgörandet om ingen hjälper till. | byggd | station-boarding.md §14 | saknas |
+| R-215 | När ingen hjälper avgörs en attack mot en egen station på omkring två till tre minuter från första varningen, och ett starkt försvar slår tillbaka den fortare. | byggd | station-boarding.md §14; omskriven 2026-12-22 efter beslut RB10 (D-361), uppmätt efter B-355 | saknas |
 | R-216 | En nyss övertagen station lämnas i fred i fem minuter. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
 | R-217 | Det går minst åtta minuter mellan två anfall, och fler egna stationer ger inte fler anfall. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
 | R-218 | En station som faller blir angriparens och behåller halva det försvar ni köpt, och ni får tillbaka den halvan om ni tar den igen. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
