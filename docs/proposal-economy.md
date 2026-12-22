@@ -1,301 +1,291 @@
-# Ekonomi, loot och straff i låsspel: samlat förslag (D-104, D-097, D-172)
+# Ekonomin: förslag efter simuleringen (D-104, D-097, D-172)
 
-**Inte godkänt än.** Inget av förslagen är byggt. Dokumentet är ett underlag att säga ja eller nej till. Ett ja här är inte klartecken att bygga: varje steg i avsnitt 4 läggs i backloggen och körs först när du säger till.
+**Omskriven 2026-12-22 (D-370, efter besked EK1). Inte godkänd.** Det som gäller står i regelboken (`docs/rules.md`). Det här är ett underlag att säga ja eller nej till, och ett ja är inte klartecken att bygga: varje förslag läggs i backloggen och körs när du säger till.
 
-Det gäller tre punkter i backloggen: D-104 (hur belöningar, priser, händelser och anseende hänger ihop), D-097 (vad olika skepp lämnar efter sig och hur ofta) och D-172 (vilka minispel som straffar ett misslyckande, och hur).
-
-Det som är märkt **Bestämt** står redan som beslut. Det som är märkt **Så fungerar det i dag** är avläst ur spelet som det är byggt, med de verkliga siffrorna. Det som är märkt **Förslag** är agentens. Alla föreslagna siffror är startvärden att provspela med.
+Märkningen: **Byggt** är så spelet fungerar i dag, med regelns nummer. **Bestämt** är ditt beslut som inte är byggt än. **Förslag** är agentens, och siffrorna i förslagen är startvärden att pröva i simuleringen.
 
 ## Sammanfattning
 
-- I dag tjänar en ensam spelare ungefär 3 500 krediter i timmen enligt min uppskattning, och ett köp kostar i snitt 183. Det räcker till ungefär 18 köp i timmen. Hela butiken är köpt på under två timmar, och det går att göra utan att lämna första sektorn.
-- Förslaget är ungefär fem köp i timmen: dubbla priserna i shipyard och armory, och halvera krediterna i vrak och pods. Tjänster som bränsle och reparation kostar som i dag.
-- Belöningar ska växa med faran: 25 procent mer per sektornivå. I dag är de lika överallt.
-- Anseende ska tjänas, inte droppa in. I dag ger varje nedskjuten pirat plus hos alla sidor man har mött, och efter ungefär hundra pirater är de vänliga allihop.
-- Loot ska följa vad skeppet var. I dag avgör bara risken, och ett Gunboat-vrak innehåller lika mycket som ett fraktskepp.
-- De tre låsspelen straffar väldigt olika. Det lättaste låset (vrak) har det hårdaste straffet: allt är borta. Det svåraste målet (station) har det mildaste: två Fighters.
-- Förslaget är en gemensam regel: ett enstaka misstag kostar bara marginal inne i låset, ett helt misslyckande gör att stället svarar, och priset står på skärmen innan klockan startar.
-- Sist finns tolv frågor där du behöver välja.
+Den förra versionen (2026-11-15) byggde på en uppskattning: en ensam spelare skulle tjäna ungefär 3 500 i timmen och kunna köpa allt i första sektorn. Sedan dess har världen blivit en karta av system, vrak blivit en bonus och sidouppdragen byggts. Och den 22 december spelade datorstyrda besättningar 360 hela spel i det riktiga spelet (D-328, `docs/economy-sim.md`). Det visade att antagandena var fel:
 
-## 1. Ekonomin (D-104)
+- **Starten avgjorde nästan allt.** 93 % av skeppen förlorades, de flesta minuterna efter att besättningen lämnat fristaden, och 187 av 200 utan en enda installerad del.
+- **Pengarna kom inte för fort i början, utan för fort senare.** De första 20–30 minuterna hade varje kassa 100–200 krediter. De som klarade starten satt efter 90 minuter med 79 % av det de tjänat kvar.
+- **Ekonomibladet räknade fel.** Det räknar med 8 sekunder per pirat, malm som säljs och 4 110 krediter den första timmen. I spelet var malmen 1 % av inkomsten, och i fristaden fick besättningarna ungefär en tiondel av vad bladet säger.
 
-D-104 (utredningen om hur belöningar, priser, händelser och anseende hänger ihop) rör också F-050 (svårare start och uppgraderingar som är värda pengarna), F-068 (handel med varor), D-073 (uppdrag) och F-088 (inkomst från egna stationer). De tre sista är inte byggda. Förslaget ger dem en plats att passa in i.
+Du svarade med EN1–EN5 samma dag. EN1, EN2, EN4 och EN5 är byggda, och en ny körning visar att starten är mycket snällare: 58 % förlorar skeppet i stället för 93 %. Men tre saker är fortfarande ur balans: pengarna hopar sig efter 30–45 minuter, piraterna ger nu över hälften av inkomsten, och bränsle och lagning kostar nästan ingenting.
 
-### 1.1 Så fungerar det i dag: inkomster
+Förslaget i den här versionen är därför inte längre att göra allt dyrare. Starten ska vara som nu, och det ska finnas mer att köpa senare: dyrare högre nivåer, ett eget varv, tjänster som kostar mer där det är farligt, och belöningar som växer med faran. Sist finns åtta frågor, EV1–EV8.
 
-Man börjar med 0 krediter, 60 av 100 i bränsle, två hardpoints och två system slots.
+## 1. Underlaget och vad det inte säger
 
-| Källa | Vad den ger | Snitt | Hur ofta |
-|---|---|---|---|
-| Fighter, pirat | 5 krediter, och 35 procents chans på ett bärgningsgods värt 10 till 25 | 11 | Vågor på 1 till 4 skepp. Ensam var 60:e till 85:e sekund |
-| Gunboat, pirat | 25 krediter, alltid två bärgningsgods à 20 till 40, och ett vrak att borda | 85 plus vraket | Från andra sektorn. Ungefär var tredje våg där, varannan i de sista sektorerna |
-| Cruiser | 500 krediter och sex bärgningsgods à 20 till 80 | 800 | En gång, i The Maw |
-| Vrak, risk 1 | 3 lådor à 30 till 70, 2 lådor i valvet à 90 till 160, 4 bränsleceller | 400 krediter, 100 bränsle | Tre vrak per sektor, fem i Hollow Reach |
-| Vrak, risk 2 | 4 lådor, 2 i valvet, 5 bränsleceller | 450 krediter, 125 bränsle | Se ovan |
-| Vrak, risk 3 | 5 lådor, 2 i valvet, 6 bränsleceller | 500 krediter, 150 bränsle | Se ovan |
-| Fientlig station | Som vrak med risk 3. Dessutom blir stationen er, med shipyard | 500 krediter, 150 bränsle | Fem från start. Fler om stationer faller till piraterna |
-| Pod | 60 till 140 krediter, 50 procents chans på 25 bränsle | 100 | Tre per sektor |
-| Valv, extra | Stjärnkarta: 35 procent i vrak om en karta saknas, alltid i en stations valv. En slot: 20 procent | | En karta man redan har ger 60 krediter |
-| Pod, extra | En slot: 15 procent | | |
-| Besvarat nödanrop | Vänlig station: 100 krediter. Neutral station: 40 procent rabatt på allt i tre minuter. Plus 20 i anseende. Bara om besättningen själv träffat någon angripare | | Första anropet två till tre minuter efter att man kommit till en ny sektor. Nästa två och en halv till fyra minuter efter att det förra är över |
-| Vänlig station | Gratis bränsle | | |
+Simuleringen: tre botar, en på varje post, spelar genom samma kommandon som en människa och i mänskligt tempo. Tre spelstilar (försiktig handlare, kämpe, upptäckare), alla tre kartstorlekar, högst 90 minuter per spel. Före besluten: 216 spel med tre spelare. Efter besluten: 72 spel.
 
-- Bara besättningens egna nedskjutningar ger krediter (**bestämt**). Bärgningsgods blir däremot liggande oavsett vem som sköt, och försvinner efter 90 sekunder.
-- En bränslecell ger 25 bränsle. Tanken rymmer 100, så ett enda vrak fyller den.
-- Ett vrak sprängs alltid när reaktorn har räknat ner, 130 till 170 sekunder efter första steget in. Klockan går vidare även när alla har gått ut. När färre än tre vrak finns kvar dyker ett nytt upp. Vrak tar alltså aldrig slut.
-- Uppdrag, handel och inkomst från egna stationer finns inte än.
+Det botarna inte gör, och som siffrorna därför inte säger något om:
+- De smyger inte, och de tar sällan uppdrag. Det gör uppdragens andel för låg och piraternas för hög.
+- De slår inte av raffinaderiet, så malmen blir aldrig någon inkomst.
+- De använder inte darts, tung laser, jonkanon, flares, sövningspistol eller utplacerbart torn, och de tar inte stationer inifrån.
+- Ingen bot kom till slutet, så vägen till slutbossen är **inte mätt**.
 
-### 1.2 Så fungerar det i dag: kostnader
+Ekonomibladet (`docs/economy.md`) skapas ur koden och stämmer med priserna, men dess timme bygger på antaganden som simuleringen visade ligger långt ifrån spelet:
 
-Priset stiger med hälften för varje nivå man redan har. Uppgraderingar i HULL och SYSTEMS kräver shipyard. ARMORY säljs på alla stationer som handlar.
-
-| HULL | Pris | SYSTEMS | Pris | ARMORY | Pris |
-|---|---|---|---|---|---|
-| Twin Wing Turrets | 150 | Shield Emitters | 180 | Rifle Upgrade, två nivåer | 120, 180 |
-| Heavy Laser | 220 | Enemy Alarm, tre nivåer | 120, 180, 240 | Cargo Pack | 140 |
-| Rocket Pods | 200 | Target Scanner | 140 | Suit Armor | 160 |
-| Fighter Bay (tar två hardpoints) | 320 | Targeting Computer | 130 | Breaching Charges | 130 |
-| Armor Plating | 160 | Power Core | 240 | Flares | 60 |
-| Point Defense | 220 | Afterburner | 160 | Deployable Turret | 180 |
-| Fuel Tank (ingen slot) | 140 | Jump Coils | 180 | Hacking Kit | 150 |
-| Dart Autolaunch (ingen slot) | 150 | Tractor Beam | 150 | Teleporter Coils | 150 |
-| Extra Hardpoint, två gånger | 250, 375 | Repair Drones | 200 | | |
-| | | Docking Field | 150 | | |
-| | | Extra System Slot, två gånger | 200, 300 | | |
-| **Summa** | **2 185** | | **2 570** | | **1 270** |
-
-Allt i butiken kostar 6 025 krediter, fördelat på 33 köp. Snittet är 183 per köp.
-
-| Tjänst | Vänlig station | Neutral station |
+| | Ekonomibladet | Simuleringen |
 |---|---|---|
-| Bränsle | Gratis | 1 per enhet. Full tank från tom: 100 |
-| Reparation | 0,25 per skadepoäng | 0,50 per skadepoäng |
-| Raketer | 2 styck. Full laddning på åtta: 16 | 4 styck. Full laddning: 32 |
-| Stjärnkarta | 100 | 150 |
+| Strid | 8 sekunder per pirat, utan skada | 2,7 nedskjutna fighters i minuten, och fyra–fem på en gång var döden utan noskanon |
+| Malm | 2 033 i timmen i fristaden | 1 % av inkomsten |
+| Fristaden | 2 333 i timmen | Runt 200 per kassa på 12 minuter |
+| Början | 4 110 den första timmen (6 187 efter EN5) | 19 per kassa och minut de första tio minuterna, 33 de nästa tio (före besluten) |
 
-- En reparation lagar allt på en gång. Ett skepp med halva skrovet kvar och lite skadade delar kostar ungefär 40 hos en vänlig station och 80 hos en neutral. Ett nästan förstört skepp kostar som mest ungefär 95 respektive 190.
-- En avvaktande station tar 1,5 gånger priset på allt. Rabatten efter ett nödanrop (0,6 gånger priset) gäller också allt, även uppgraderingar.
-- Uppgraderingar kostar lika mycket hos vänliga och neutrala. Det är **bestämt** i D-044 (samma priser hos neutrala som hos vänliga så länge spelet testas).
-- Ett hopp kostar 25 bränsle, 15 med Jump Coils. Full gas drar ungefär 0,2 bränsle i sekunden, så en full tank räcker till åtta till tio minuters gas.
-- Att skeppet går förlorat kostar inga krediter. Senaste sparningen laddas om.
+## 2. Så fungerar ekonomin i dag
 
-### 1.3 Hur lång tid tar det att få råd?
+### 2.1 Det som ändrades 2026-12-22
 
-Det här är en uppskattning, inte en mätning. Ingen har spelat med klocka. Jag antar en ensam spelare i första sektorn som hinner fem vrak i timmen (flyga dit, lås, två till tre vändor in, en piratvåg emellan) och skjuter ner hundra Fighters.
-
-| Under en timme | Uträkning | Krediter |
+| Besked | Byggt | Regel |
 |---|---|---|
-| Fem vrak | 5 × 400 till 450 | ungefär 2 000 |
-| Tre pods | 3 × 100 | 300 |
-| Hundra Fighters | 100 × 11 | 1 100 |
-| Ett nödanrop | 100, eller rabatt | 100 |
-| **Summa in** | | **ungefär 3 500** |
-| Löpande kostnader | två reparationer och en stjärnkarta | 150 till 300 |
+| EN1 | Noskanonen sätts på där den köps, vid vilken handelsstation som helst, också i fristaden | R-1308, R-1132 |
+| EN2 | I de lugnaste systemen högst två pirater per våg och högst tre samtidigt | R-1309 |
+| EN3 | Ingen startkassa än. Mät igen först | (väntar, se avsnitt 5) |
+| EN4 | Engineer slår av och på raffinaderiet med R. Avslaget blir malmen kvar för att säljas | R-1310 |
+| EN5 | En Fighter ger 18 krediter (förut 5), en Gunboat 55 (förut 25), och sidouppdragen betalar 300–800 | R-1311, R-1253 |
 
-- 3 500 minus 250 är 3 250. Delat med 183 blir det ungefär **18 köp i timmen**.
-- Det första vraket ligger nära starten och har risk 1. Efter ungefär fem minuter har man 400 krediter, vilket räcker till både Heavy Laser och Twin Wing Turrets.
-- Skeppet rymmer inte allt. Med båda extra hardpoints och båda extra system slots, fyra uppgraderingar av varje sort, Fuel Tank och hela armory blir det ungefär 4 000 krediter. Det är intjänat på en dryg timme.
-- Hela butiken, 6 025 krediter, är intjänad på under två timmar.
+Samma dag rättades i koden två fel som simuleringen hittade: prisjaktuppdragens mål som kom tillbaka i det oändliga (B-368), och basernas kanoner som inte gick att träffa (B-369). Ingen körning har mätt prisjakt eller piratbaser efter rättningen.
 
-### 1.4 Det som är ur balans eller oklart
+### 2.2 Grunderna
 
-1. **Pengarna kommer för fort.** F-050 (svårare start) vill att det ska vara svårt i början. I dag köper man två vapen efter första vraket.
-2. **Vrak tar aldrig slut.** Varje vrak sprängs efter besöket och ersätts. Det är bra som skyddsnät mot att fastna, men det betyder att första sektorn räcker till allt.
-3. **Belöningen följer inte faran.** Pirater tål 15 procent mer per sektornivå, men prispengar, lådor och pods är lika överallt. Det enda som växer är en låda och en bränslecell till per risknivå.
-4. **Löpande kostnader märks inte.** De är under en tiondel av inkomsten. Bränsle köps nästan aldrig, eftersom vraken ger mer än tanken rymmer.
-5. **Anseende kommer av sig självt.** Varje nedskjuten pirat ger 0,5 hos alla sidor man har träffat. Hundra pirater räcker för att bli vänlig med alla. Du har bestämt att man ska få jobba för anseendet.
-6. **Att vara vänlig är nästan inget värt.** Det ger gratis bränsle och halva reparationspriset, ungefär 100 till 200 krediter i timmen.
-7. **Tacken efter ett nödanrop är ojämn.** 40 procent rabatt på en Fighter Bay är värd 128 krediter, och mer om man köper flera saker. En vänlig station ger alltid 100. I första sektorn har den enda stationen som kan anfallas ingen shipyard, så rabatten gäller bara armory och tjänster.
-8. **Att råna fraktskepp lönar sig.** Ett förstört fraktskepp ger tre bärgningsgods (ungefär 75) och ett vrak (450 till 500). Det kostar 25 i anseende plus 2 per träff. Med vanliga lasern blir det ungefär 24 träffar och minus 73 totalt. Med Heavy Laser blir det två träffar och minus 29. Vapnet avgör alltså straffet.
-9. **Hittade slots har inget tak.** Köpta slots tar slut efter två av varje sort, men valv och pods kan ge hur många som helst.
-10. **Pengar har inget att gå till sent i spelet.** När butiken är tömd finns bara reparationer kvar. Uppgraderingar av egna stationer och handel kommer senare.
-11. **Tre spelare får piratvågor drygt dubbelt så ofta som en ensam.** Det ger mer prispengar till samma priser. Det är oklart om det är meningen.
+- Varje roll har en egen kassa, och varje kassa får hela beloppet när besättningen tjänar något (R-1103, R-1104). Siffrorna nedan är därför per kassa.
+- Skeppet börjar med bränsle för ett hopp, och tanken byggs ut ett hopp i taget till högst sex (R-1125). Det är ditt beslut och ändras inte här.
+- Fristaden har inget varv (R-253) och bara grunderna: sälja malm, bränsle, lagning, saker för högst 150 och enkla jobb (R-882). Priserna är som hos en neutral bas (R-1091).
+- Delar till skeppet installeras på ett varv, gratis, utom noskanonen (R-1132, R-1138, R-1308). Ungefär en fjärdedel av baserna har ett varv (R-1194).
 
-### 1.5 Förslag: regler
+### 2.3 Inkomster
 
-1. **Måttstocken är köp per timme.** En ensam spelare i första sektorn ska ha råd med ungefär fem köp i timmen, och det första efter ungefär tio minuter. Det som får plats på skeppet ska ta tre till fyra timmar, hela butiken fem till sex.
-2. **Tre ben.** Ungefär hälften av inkomsten ska komma från att borda (vrak, pods, stationer), en fjärdedel från att skjuta (prispengar och bärgningsgods) och en fjärdedel från jobb (nödanrop i dag, senare uppdrag, handel och egna stationer). Ingen källa ska ensam ge mer än hälften.
-3. **Mer fara, mer betalt.** Lådor, pods och prispengar ger 25 procent mer per sektornivå. Kestrel Drift är nivå 0, Ash Belt och Hollow Reach 1, The Narrows 2 och The Maw 3.
-4. **Löpande kostnader ska kännas men aldrig stoppa.** Bränsle, reparation, raketer och kartor ska ta 10 till 15 procent av inkomsten. De behåller dagens priser, och andelen blir rätt när inkomsten sjunker.
-5. **Anseende ändrar priser i en enda stege.** Vänlig: gratis bränsle, halva reparationspriset som i dag, och 10 procent rabatt på uppgraderingar. Neutral: listpris. Avvaktande: 1,5 gånger priset som i dag. Stängd: ingen handel. Fientlig: eld. Rabatten på uppgraderingar införs först när testperioden i D-044 är över.
-6. **Anseende tjänas, det droppar inte in.** En pirat ger 0,1 i stället för 0,5. En räddad station ger 20 som i dag. Ett uppdrag ger 8, och ett misslyckat kostar 5. Vägen tillbaka från ett dåligt anseende finns kvar som **bestämt**: pirater, nödanrop och uppdrag på andras baser. I dag stiger ett dåligt anseende också av sig självt, upp till avvaktande. Det är **bestämt** att det tas bort när uppdragen finns.
-7. **Händelser betalar bäst per minut, men går inte att beställa.** Ett nödanrop tar två till tre minuter och ger 100 krediter eller rabatt. Det är mer per minut än något annat, och det är meningen: händelser ska dra besättningen över kartan.
-8. **Det man äger ger lite, och kräver besök.** En övertagen station ger en liten inkomst som hämtas när man dockar där. Den ska löna sig att försvara men inte ersätta att spela.
-9. **Aldrig fast.** Det här hör till D-100 (att man inte ska kunna låsa sig utan pengar eller bränsle). Ekonomin ska lova tre saker: den egna varvsstationen ger alltid gratis bränsle (**bestämt**), nya vrak med bränsle fortsätter dyka upp (**bestämt**), och kartor är alltid billiga nog att köpa efter ett enda vrak.
+Vad varje källa ger (ur koden, `docs/economy.md`):
 
-### 1.6 Förslag: målsiffror
+| Källa | Krediter |
+|---|---|
+| Fighter | 18, och 35 % chans på bärgningsgods värt 10–25 |
+| Gunboat | 55, och två bärgningsgods à 20–40 |
+| Låda i ett vrak / i ett valv | 30–70 / 90–160 |
+| Pod | 60–140, och hälften av gångerna 25 bränsle |
+| Malm, per bit | 6, eller 4 bränsle |
+| Nödanrop | 100 hos en vänlig station, rabatt hos en neutral |
+| Sidouppdrag | 300–800 efter avstånd och fara, hälften till med tidsgräns |
+| Egen station | 25 i minuten till varje kassa, 50 till stationens egen |
 
-| Sak | I dag | Förslag |
+Andelen av inkomsten, **före** EN1–EN5 (216 spel), krediter per kassa och minut:
+
+| Minuter | Prispengar | Bärgning | Vrak | Pods | Uppdrag | Övrigt | Summa |
+|---|---|---|---|---|---|---|---|
+| 0–10 | 0 | 0 | 0 | 17 | 2 | 0 | 19 |
+| 10–20 | 4 | 10 | 4 | 2 | 13 | 0 | 33 |
+| 20–30 | 8 | 19 | 5 | 2 | 23 | 1 | 59 |
+| 30–45 | 13 | 25 | 18 | 3 | 24 | 1 | 86 |
+| 45–60 | 21 | 31 | 30 | 5 | 48 | 4 | 140 |
+| 75–90 | 32 | 59 | 45 | 3 | 23 | 7 | 169 |
+
+**Efter** EN1, EN2, EN4 och EN5 (72 spel) finns bara totalerna, inte samma tabell per källa:
+
+| | Före | Efter |
 |---|---|---|
-| Köp per timme, ensam, första sektorn | ungefär 18 | ungefär 5 |
-| Priser i shipyard och armory | 60 till 375, snitt 183 | Gånger två. Snitt 365, hela butiken 12 050 |
-| Bränsle, reparation, raketer, kartor | Se 1.2 | Oförändrat |
-| Låda i ett rum | 30 till 70 | 15 till 35 |
-| Låda i ett valv | 90 till 160 | 45 till 80 |
-| Pod | 60 till 140 | 30 till 70 |
-| Fighter | 5, och 35 procent på 10 till 25 | 5, och 25 procent på 10 till 20 |
-| Gunboat | 25, och två gods à 20 till 40 | Oförändrat |
-| Påslag per sektornivå | Inget | 25 procent på lådor, pods och prispengar |
-| Inkomst per timme, ensam, första sektorn | ungefär 3 500 | ungefär 2 100 |
-| Tack efter nödanrop | 100 krediter eller 40 procent i tre minuter | Oförändrat |
-| Anseende per pirat | 0,5 hos alla | 0,1 hos alla |
-| Rabatt på uppgraderingar hos vänliga | Ingen | 10 procent, efter testperioden |
-| Uppdrag (D-073, finns inte) | | Ungefär 150 krediter för tio minuters arbete, hälften mer med tidsgräns |
-| Handel (F-068, finns inte) | | En timmes ren handel ska ge ungefär 70 procent av en timmes strid och bordning, eftersom den är säkrare |
-| Egen station (F-088, finns inte) | | 2 krediter i minuten, sparar högst 200, hämtas vid dockning |
+| Pirater, andel av inkomsten | 13–14 % | 53 % |
+| Uppdrag, andel av inkomsten | 20–35 % | 6–11 % |
+| Tjänat per kassa och minut | 150–170 efter starten | 75 efter 10 minuter, 120–150 efter 20 |
 
-Så räknar jag med förslaget, för en timme i första sektorn: fem vrak à ungefär 200 är 1 000, tre pods à 50 är 150, hundra Fighters à ungefär 9 är 875 och ett nödanrop 100. Det blir ungefär 2 100. Minus 250 i löpande kostnader är 1 850, och delat med 365 blir det fem köp.
+Vrak, pods och malm efter besluten är **inte mätta** var för sig. Före besluten var vrak 15–18 %, pods 12–16 % och malm 0–1 %.
 
-Varför dubbla priser och halverad loot i stället för bara det ena: en Fighter är redan bara värd 5 krediter och går inte att sänka mycket mer, och fyrdubbla priser ger siffror som känns ouppnåeliga i början. Att dela ändringen på två håller siffrorna läsbara.
+### 2.4 Vad saker kostar
 
-F-050 handlar också om hur mycket varje uppgradering gör, inte bara vad den kostar. Det tas inte upp här. Priserna ovan bör ses över en gång till när nivåerna för vapen, sköld och motorer är justerade.
+| Sak | Pris |
+|---|---|
+| Delar till skeppet | 120–320. Noskanonen 140, vingtorn 150, pansar 160, raketer 200, punktförsvar 220, fighter bay 320 |
+| Bränsletank | 140, 180, 220, 260, 300 |
+| Extra plats | System 200 och 300, skrov 250 och 375 |
+| Bordarnas utrustning | 50–180 |
+| Hela butiken för en roll | 3 700–5 400 |
+| Bränsle, ett hopp | 25 hos en neutral bas och i fristaden, ungefär 18 hos en vänlig, gratis på ett eget varv (bestämt, R-1092) |
+| Lagning | 0,5 per skrovpoäng hos en neutral, 0,25 hos en vänlig. Ett skepp med 200 i skrov lagas från noll för 100 |
+| Raket, stjärnkarta | 4 och 150 hos en neutral, 2 och 100 hos en vänlig |
+| Egen stations försvar | 250, 450 och 700 per nivå för sköld, kanoner och säkerhet, och den stora kanonen 600. Allt 4 800, betalt ur stationens egen kassa (R-1115) |
 
-## 2. Loot (D-097)
+En sak som säljs ger hälften tillbaka (R-1139). En högre nivå kostar hälften mer än den förra (R-855), men de flesta delar har bara en nivå.
 
-D-097 (planen för vad olika skepp lämnar efter sig och hur ofta) gäller både det som blir liggande i rymden och det som finns inne i det man bordar.
+### 2.5 När saker köps
 
-### 2.1 Vad varje sak lämnar
+Före besluten (median, minuter från start):
 
-Krediter i kolumnen Förslag är räknade med de halverade lådorna i 1.6, i första sektorn.
-
-| Sak | Lämnar i dag | Snitt i dag | Förslag | Snitt med förslaget |
-|---|---|---|---|---|
-| Fighter, pirat | 5 krediter. 35 procent: ett bärgningsgods à 10 till 25 | 11 | 5 krediter. 25 procent: ett gods à 10 till 20 | 9 |
-| Gunboat, pirat | 25 krediter. Alltid två gods à 20 till 40. Ett vrak, om sektorn har färre än fem | 85 plus vraket | Oförändrat | 85 plus vraket |
-| Fighter eller Gunboat i en faktions patrull | Samma gods som piraternas, inga prispengar. Kostar 25 i anseende | 6 eller 60 | Oförändrat. Regel 6 i 1.5 gör anseendet dyrare att ta tillbaka | 6 eller 60 |
-| Fraktskepp (faktion, obeväpnat) | Alltid tre gods à 15 till 35. Ett vrak. Kostar 25 i anseende | 75 plus vraket | Ett gods och en pod i stället för tre gods. När F-068 (handel med varor) finns innehåller poden varor | 25 plus pod och vrak |
-| Cruiser | 500 krediter. Alltid sex gods à 20 till 80. Inget vrak | 800 | Oförändrat | 800 |
-| Kanontorn på en station | Inget | 0 | Inget, så att det aldrig lönar sig att skjuta på stationer | 0 |
-| Station | Kan inte förstöras, den tystnar bara | 0 | Oförändrat | 0 |
-| Egen Dart | Inget. En ny är klar efter 40 sekunder | 0 | Oförändrat | 0 |
-| Vrak av en Gunboat (risk 1 till 2) | Som risk 1 eller 2 i avsnitt 1.1 | 400 till 450 | 2 lådor, 1 låda i valvet, 2 bränsleceller | 110 |
-| Vrak av okänt skrov (risk 1 till 3) | Som risk 1, 2 eller 3 | 400 till 500 | 3 lådor, 2 i valvet, 3 bränsleceller | 200 |
-| Vrak av ett fraktskepp (risk 2 till 3) | Som risk 2 eller 3 | 450 till 500 | 5 lådor, 2 i valvet, 4 bränsleceller. Med handel: varor i lastrummet | 250 |
-| Fientlig station | 5 lådor, 2 i valvet, 6 bränsleceller, alltid kartan om den saknas | 500 | 5 lådor, 3 i valvet, 4 bränsleceller, alltid kartan | 310 |
-| Pod | 60 till 140 krediter. 50 procent: 25 bränsle | 100 | 30 till 70 krediter. 50 procent: 25 bränsle | 50 |
-| Vakter och turrets inne | Inget | 0 | Inget. Det som finns att hämta ska synas i rummen | 0 |
-
-| Ovanligt fynd | Chans i dag | Förslag |
+| Sak | Köpt i andel av spelen | Minut |
 |---|---|---|
-| Stjärnkarta i ett vraks valv, om en saknas | 35 procent | Oförändrat |
-| Stjärnkarta i en stations valv, om en saknas | Alltid | Oförändrat |
-| Slot i ett valv | 20 procent, lika för alla | Gunboat-vrak 10, övriga vrak 20, fientlig station 30 procent |
-| Slot i en pod | 15 procent | 10 procent |
-| Tak för hittade slots | Inget | Två hardpoints och två system slots |
+| Noskanon | 66 % | 7 |
+| Bränsletank | 48 % | 9 |
+| Pansar, skannerpuls | 26–29 % | 13 |
+| Extra skrovplats (Gunner), vingtorn | 25–28 % | 17–18 |
+| Ryggsäck, hoppspolar, sköld | 13–16 % | 20–21 |
+| Raketer, punktförsvar, systemradar | 9–11 % | 25–30 |
+| Fighter bay | 0,5 % | 41 |
 
-### 2.2 Förslag: regler för loot
+Allt botarna hade nytta av kostade runt 3 000 per kassa och var köpt kring minut 35 (mellan 23 och 64). Hur många som har noskanonen på vid första hoppet efter EN1 är **inte mätt**.
 
-1. **Större och farligare skepp lämnar mer.** Det stämmer redan i rymden: 11, 85 och 800 i dag. Det ska stämma inne i vraken också.
-2. **Skrovet avgör vad som finns, risken avgör hur svårt det är.** I dag avgör risken båda. Ett fraktskepp är dubbelt så långt som en Gunboat att gå igenom men innehåller lika mycket. Med förslaget ger högre risk 25 procent mer i valvets lådor, fler vakter och kortare tid, som i dag, men inte fler lådor.
-3. **Det ska synas vad skeppet var.** En Fighter lämnar skrot. En Gunboat lämnar skrot och ett vrak. Ett fraktskepp lämnar last, alltså en pod.
-4. **Slumpen får inte avgöra framsteg.** Kartan till nästa sektor går alltid att köpa och finns alltid i en fientlig stations valv. Slots går alltid att köpa. Hittade slots är en bonus med tak, så att man fortfarande måste välja vad som får plats.
-5. **Bärgningsgods är småpengar.** Det stora ska ligga där man måste gå in och hämta det.
+### 2.6 Pengar i kassan över tiden
 
-### 2.3 Så fungerar det för en ensam spelare
+- Före besluten: 100–200 per kassa de första 20–30 minuterna. Hos de få som klarade starten växte kassan sedan snabbare än något gick att köpa för, till 3 500–14 700 efter 90 minuter.
+- De 15 besättningar som klarade 90 minuter hade tjänat 12 200 per kassa och hade 9 700 kvar (79 %).
+- Efter besluten håller 42 % i 90 minuter (förut 7 %), och de som förlorar skeppet gör det efter 40–67 minuter i stället för 19. Hur kassan växer efter besluten är **inte mätt** minut för minut.
 
-- En bordare bär tre saker åt gången, fem med Cargo Pack. Ett vrak med risk 1 har i dag nio saker, alltså tre vändor. Ett vrak med risk 3 har tretton, alltså fem vändor på 130 sekunder med fyra vakter och två turrets. Det hinner ingen ensam.
-- Ett obevakat skepp går förlorat på drygt två minuter när pirater anfaller (provat i simulering, står i besluten). En ensam spelare kan alltså inte använda hela reaktortiden ändå.
-- Förslaget lägger värdet i färre saker. Ett vrak av okänt skrov har fem lådor och tre bränsleceller. Två vändor räcker för alla lådor och en cell. Valvet är värt mest och ligger längst in, så valet blir: valvet först, eller det som ligger nära luftslussen.
-- Bärgningsgods ligger kvar i 90 sekunder. Den som är inne i ett vrak hinner inte hämta det. Det är godtagbart eftersom det är småpengar, och Tractor Beam hjälper den som vill.
-- Tre spelare hinner mer per vrak och får fler pirater. De tjänar mer än en ensam. Förslaget ändrar inte på det. Se fråga 12.
+### 2.7 Vad pengarna går till
 
-## 3. Straff i låsspelen (D-172)
+- Före besluten gick 21–38 % av det tjänade åt, efter besluten 15–23 %. Resten blev liggande.
+- Nästan allt som gick åt var köp. Bränsle och lagning kostade 30–60 per kassa och spel.
 
-D-172 (genomgången av vilka minispel som straffar ett misslyckande, och hur) hör ihop med F-171 (att Engineer ska hacka fram stationskoden en siffra i taget, inte byggt) och F-163 (podlåset med tre ringar, byggt).
+## 3. Det som fortfarande är ur balans
 
-### 3.1 Så fungerar det i dag
+1. **Pengarna hopar sig efter 30–45 minuter.** Efter besluten går bara 15–23 % av det tjänade åt. Allt botarna ville ha var köpt kring minut 35, och inkomsten fortsätter stiga till 120–150 i minuten. Det finns inget att köpa som är värt pengarna.
+2. **Piraterna ger nu 53 % av inkomsten.** Uppdragen har sjunkit till 6–11 %. En del beror på botarna, som sällan tar uppdrag, men piraterna ger nu mer än alla andra källor tillsammans.
+3. **Bränsle och lagning kostar nästan ingenting.** 30–60 per kassa och spel, mot tusentals i inkomst. Ett hopp kostar 25 och en full lagning 100 var man än är, också i de farligaste systemen.
+4. **Belöningen följer inte faran.** Skadan per minut stiger från 29 i de lugnaste systemen till 76 på farlighet 3, och piraterna tål 15 % mer per nivå (R-728). Prispengar, lådor och pods är ändå lika överallt. Bara uppdragen betalar 60 mer per nivå. Efter besluten når bara 0–13 % av besättningarna farlighet 2.
+5. **Delar som bara visar något.** Målskanner, siktdator och fiendelarm tar en plats men ändrar inget i spelet. De köptes sist eller aldrig. Fiendelarmets ruta i rymden och vid bordning är dessutom borttagen (TX34, TX35).
+6. **Captainens extra skrovplats går inte att använda.** Ingen av Captainens delar sitter på skrovet, men platsen säljs för 250 och 375.
+7. **Andra delar än noskanonen väntar fortfarande på ett varv.** Fristaden har inget (R-253, bestämt), och hur långt det är till närmaste varv från fristaden är **inte mätt**. Före EN1 hade 187 av 200 förlorade skepp inte en enda installerad del.
+8. **Malmen är fortfarande ingen inkomst i simuleringen**, eftersom botarna inte slår av raffinaderiet. Hur mycket en människa tjänar på malm efter EN4 är **inte mätt**. Ekonomibladet räknar fortfarande med 2 033 i timmen från malm i fristaden.
+9. **Besättningarna kommer sällan förbi de första systemen.** Det beror delvis på botarna, men det betyder att mitten och slutet av ekonomin nästan inte är mätta.
 
-| | Rör (vrak) | Kod (fientlig station) | Visare (pod) |
-|---|---|---|---|
-| Uppgift | Vrid rörbitar tills strömmen når låset. Rutnätet är 5 × 3, 6 × 3 eller 6 × 4 efter risk | Slå in fyra siffror mellan 1 och 6. Koden visas på Engineer-skärmen och byts var sextonde sekund | Stoppa visaren i markeringen på tre ringar, utifrån och in. Markeringen krymper (54, 42 och 33 grader) och visaren går fortare |
-| Tid | 60, 50 eller 42 sekunder efter risk | 50 sekunder | 25 sekunder |
-| Tid med Hacking Kit | 84, 70 eller 59 | 70 | 35 |
-| Enstaka misstag | Kostar ingenting utom tiden. En bit går att vrida tillbaka | Koden kontrolleras först när fjärde siffran är inslagen. Är den fel rensas allt och 6 sekunder dras av. Man får inte veta vilken siffra som var fel | En miss förbrukar en av tre. Missarna räknas för hela låset, inte per ring. Ringar som är upplåsta förblir upplåsta |
-| Helt misslyckande | Tiden tar slut | Tiden tar slut | Tre missar, eller tiden tar slut |
-| Vad det kostar | Vraket sprängs och allt i det är borta: 400 till 500 krediter och 100 till 150 bränsle. Ligger skeppet dockat kastas det loss och tar 60 i skada | Stationen skickar ut två Fighters. Låset får ny kod och full tid. Inget går förlorat | Poden larmar i minst 20 sekunder och nästa piratvåg kommer direkt. Låset börjar om. Lasten är kvar |
-| Går det att försöka igen | Nej | Ja, direkt | Ja. Jag hittar inget i spelet som hindrar ett nytt försök medan larmet går |
-| Vad skärmen säger | `IF TIME RUNS OUT THE WRECK BLOWS UP` | `IF TIME RUNS OUT THE STATION FIGHTS BACK`, och efter första felet `WRONG CODE · 6 S LOST EACH TIME` | `THREE MISSES SET OFF AN ALARM THAT BRINGS PIRATES` |
+## 4. Förslag
 
-Gemensamt för alla tre:
-- Klockan startar när låset öppnas på skärmen. Raden om vad ett misslyckande kostar står i samma ruta, så man ser den först när klockan redan går.
-- Innan låset öppnas står bara att målet är låst. Med Target Scanner står också risken.
-- Klockan går vidare om man stänger rutan, och även om skeppet lägger ut. Ett vrak med påbörjat lås sprängs alltså ändå när tiden är slut.
-- De 60 i skada från ett vrak som sprängs tas först av dockningsskölden (40) och sedan av den vanliga skölden. Med hel sköld tar skrovet ingen skada alls.
+Alla är förslag för dig att ta ställning till. Inget ändrar R-1125 (bränsle för ett hopp) eller R-253 (inget varv i fristaden). Där ett förslag rör en annan regel står det.
 
-### 3.2 Bedömning mot dina tre frågor
+**Förslag 1. Ett nytt mål för ekonomin.** Ersätter den förra versionens mål "fem köp i timmen" (R-887) och "dubbla priser, halva lådor" (R-888), som dras tillbaka.
+- Det ska fortsätta gå att köpa och sätta på noskanonen innan första hoppet (byggt, R-1308). Priserna i fristaden ändras inte.
+- Det ska finnas något nytt och värt pengarna att köpa ungefär var 10–15:e minut, hela spelet.
+- Efter 90 minuter ska minst hälften av det tjänade ha gått åt. I dag 15–23 %.
+- _Ändrar:_ inget i spelet i sig. Det är måttet som förslag 2–5 prövas mot i simuleringen.
+- _Varför:_ starten är redan svår nog, och problemet är det som händer efter minut 35.
 
-**Är straffen lagom och begripliga?** Var för sig går de att förstå, men tillsammans hänger de inte ihop.
-- Straffet står inte i proportion till bytet. Vraket har det lättaste låset och det hårdaste straffet: allt är borta för gott. Stationen är det svåraste målet och har det mildaste: två Fighters, som dessutom ger prispengar om de är pirater.
-- Vrakets straff har två delar, och fel del är hård. Skadan på skeppet märks knappt. Förlusten av hela vraket är stor men nämns bara som att vraket sprängs.
-- Podens straff är lagom i storlek, men går att strunta i om man kan öppna låset igen medan larmet går.
-- Stationens kod säger inte vilken siffra som var fel, och koden kan bytas mitt i en inmatning. För en ensam spelare, som måste växla mellan låset och Engineer-skärmen, känns det som otur snarare än som ett eget misstag.
+**Förslag 2. Dyrare högre nivåer.** De viktigaste delarna (vapnen, pansaret, skölden, punktförsvaret) får nivå 2 och 3. Nivå 2 kostar 2,5 gånger nivå 1 och nivå 3 fem gånger, till exempel noskanonen 140, 350 och 700.
+- Mål: ett fullt utbyggt skepp för en roll, sex delar på högsta nivå och alla platser, ska kosta ungefär 10 000 (min uppskattning, med delar på 140–240). Det är något under de 12 200 som en besättning som klarade 90 minuter hade tjänat.
+- _Ändrar:_ R-855 (hälften mer per nivå) för de nya nivåerna. Vad varje nivå gör bestäms med F-050, som du har sagt ska komma efter ekonomin (SV1).
+- _Varför:_ hela butiken för en roll kostar 3 700–5 400, och det mesta är köpt kring minut 35.
 
-**Ska ett enstaka misstag kosta något, eller bara ett helt misslyckande?** I dag gäller tre olika svar: ingenting (rör), 6 sekunder och hela inmatningen (kod), ett av tre försök (visare). Min bedömning är att ett enstaka misstag ska kosta lite, men bara inne i låset. Annars finns ingen anledning att vara noggrann. Det ska aldrig kosta något utanför låset.
+**Förslag 3. Eget varv och egna stationer som den stora utgiften i mitten av spelet.**
+- Varvet på en egen bas (bestämt, R-874) kostar 2 000–3 000, alltså 15–25 minuters inkomst efter starten.
+- Besättningen kan lägga in egna pengar i stationens kassa, så att försvaret (allt 4 800) kan köpas fortare än stationens egna 50 i minuten räcker till.
+- _Ändrar:_ ger R-874 ett pris och följer förslaget R-886 (varvet är dyrt). R-1115 står kvar: försvaret betalas fortfarande ur stationens kassa.
+- _Varför:_ pengar som blir liggande. Hur mycket egna stationer ger och kostar är **inte mätt**, eftersom botarna inte tar stationer.
 
-**Ska spelaren få veta priset i förväg?** Ja. I dag får man veta det när klockan redan går, och koden nämner sitt tidsavdrag först efter första felet. Priset för både misstag och misslyckande bör stå där man väljer att öppna låset.
+**Förslag 4. Tjänster som kostar mer där det är farligt.** Bränsle, lagning och raketer kostar 1, 1,5, 2 och 3 gånger dagens pris på farlighet 0, 1, 2 och 3. Ett hopp kostar då 25 till 75, en full lagning 100 till 300.
+- Mål: bränsle, lagning, raketer och kartor ska ta 10–15 % av inkomsten (förslaget R-893 står kvar).
+- _Ändrar:_ priset på tjänster. Fristaden kostar som i dag (R-1091), och bränslet är fortfarande gratis på eget varv (R-1092).
+- _Varför:_ i dag 30–60 per kassa och spel. R-010 säger att man ska kunna få slut på pengar, men så länge tjänsterna kostar så lite händer det inte efter starten.
 
-### 3.3 Förslag: en gemensam regel
+**Förslag 5. Belöningar som växer med faran.** Prispengar, lådor och pods ger 25 % mer per farlighetsnivå. För att inte ge mer i de lugnaste systemen, där nästan all tid spenderas, börjar en Fighter på 15 på farlighet 0 och ger sedan ungefär 19, 23 och 29. En Gunboat börjar på 50.
+- _Ändrar:_ R-1311. På farlighet 0 och 1 ligger det inom ditt band i EN5 (fighter 15–20, gunboat 50–60), längre ut går det över bandet. Uppdragen (R-1253) ändras inte. Den förra versionens R-891 står kvar, men räknat per farlighetsnivå i stället för sektor.
+- _Varför:_ skadan per minut är två och en halv gång så stor på nivå 3 som på nivå 0, men betalningen är densamma.
 
-1. **Ett enstaka misstag kostar bara marginal inne i låset:** tid eller ett försök. Aldrig skada, krediter, anseende eller loot.
-2. **Ett helt misslyckande gör att stället svarar.** Svaret står i proportion till vad som finns att vinna. Det förstör aldrig bytet första gången, och låset börjar om med ett nytt pussel.
-3. **Priset står på skärmen innan klockan startar.** En rad under knappen medan skeppet ligger dockat, och samma rad i låset hela tiden. Raden säger både vad ett misstag och vad ett misslyckande kostar.
-4. **Marginalen visas likadant i alla lås:** tiden som en klocka, försöken som tre markeringar.
+**Förslag 6. Ingen inkomstkälla över hälften.** Mål för en besättning som tar uppdrag: prispengar för pirater högst ungefär en tredjedel, uppdrag 25–35 %, resten bärgning, vrak, pods, malm och nödanrop.
+- _Ändrar:_ ersätter förslaget R-892 (hälften från bordning), som krockar med att vrak är en bonus (R-1097). Inga belopp ändras förrän simuleringen har mätt med botar som tar uppdrag (avsnitt 5).
+- _Varför:_ piraterna ger 53 %, men det är mätt med botar som nästan aldrig tar uppdrag.
 
-### 3.4 Förslag: exakt straff per låsspel
+**Förslag 7. Delar som bara visar något tar ingen plats.** Målskanner, siktdator och fiendelarm blir som systemradarn och bränsletanken: de köps och gäller utan att ta en plats. Priset står kvar.
+- _Ändrar:_ vilken plats de tre tar.
+- _Varför:_ de konkurrerar i dag om samma platser som vapen och sköld, och köptes sist eller aldrig. Alternativet är att ge dem en egen verkan, men vilken är **inte utredd**.
 
-| | Rör (vrak) | Kod (station), dagens lås | Kod (station), med F-171 | Visare (pod) |
-|---|---|---|---|---|
-| Enstaka misstag | Ingenting, som i dag | Fel kod kostar 6 sekunder, som i dag | En fel siffra förbrukar ett av tre försök. Ingen tid dras. En rätt siffra låses fast och blir grön | En miss förbrukar ett av tre försök, som i dag |
-| Helt misslyckande | Tiden tar slut | Tiden tar slut | Tredje felet, eller tiden tar slut | Tredje missen, eller tiden tar slut |
-| Straff | Reaktorn tappar 40 sekunder av tiden inne: 170 blir 130, 150 blir 110, 130 blir 90. Nytt pussel. Ingen skada på skeppet. Tredje misslyckandet på samma vrak spränger det, som i dag | Två Fighters, som i dag. Ny kod | Två Fighters och ny kod, så Engineer får hacka om från början. När lockdown finns: stationen är i larm i stället för lockdown när ni kommer in | Larm och piratvåg direkt, som i dag. Nytt: poden går inte att öppna medan den larmar |
-| Rad på skärmen | `A SLIP COSTS NOTHING  ·  OUT OF TIME: THE REACTOR LOSES 40 S` | `WRONG CODE: 6 S LOST  ·  OUT OF TIME: THE STATION FIGHTS BACK` | `WRONG DIGIT: ONE OF THREE TRIES  ·  FAIL: THE STATION FIGHTS BACK` | `A MISS: ONE OF THREE TRIES  ·  FAIL: ALARM AND PIRATES` |
+**Förslag 8. Captainens skrovplats tas bort ur butiken och lootet** tills Captainen har en del som sitter på skrovet.
+- _Ändrar:_ R-1178 (tre skrovplatser per roll), som du har sagt provas.
+- _Varför:_ den kostar 250 och 375 och går inte att använda.
 
-Skälen:
-- **Vrak.** Att tappa 40 sekunder inne är ungefär en vända mindre, alltså tre saker. Det är ett straff som svider men som man kan spela vidare från. Att reaktorn spränger vraket när den räknat ner är **bestämt** och ändras inte.
-- **Kod med F-171.** När Engineer får fram en siffra i taget måste varje siffra kunna slås in för sig. Då behövs en gräns för felen, annars lönar det sig att gissa i stället för att vänta på hacket: en gissning är rätt en gång av sex. Tre försök är samma gräns som på poden, så den som lärt sig ett lås känner igen det andra. I förslaget till F-171 byts koden inte längre av sig själv, så den otur som finns i dag försvinner.
-- **Kod, straffet.** Två Fighters är **bestämt** och ligger kvar. Tillägget med larm knyter låset till förslaget om bordning av stationer: den som klantar till låset förlorar chansen att smyga. Det går att bygga först när lockdown och larm finns.
-- **Pod.** Tre ringar på 25 sekunder med tre försök är lagom som det är. Det enda som saknas är att larmet ska betyda något: först piraterna, sedan lasten.
-- **Ensam spelare.** Den som sitter i ett lås kan inte skjuta. Ingen av ändringarna gör det farligare än i dag, och vraket blir förlåtande i stället för allt eller inget.
+**Förslag 9. Ett varv nära starten.** Minst en bas med varv inom två hopp från fristaden, men aldrig i den.
+- _Ändrar:_ hur kartan görs, inom R-1194 (ungefär en fjärdedel av baserna). R-253 står kvar.
+- _Varför:_ allt utom noskanonen väntar på ett varv. Mät först hur långt det är i dag (avsnitt 5). Är det redan nära behövs inget.
 
-### 3.5 Läget 2026-11-16
+### Förslag på ordning
 
-Sedan förslaget skrevs har en del av det byggts:
-- **Vrak:** ett misslyckat lås kostar 40 sekunder av reaktortiden, och det tredje misslyckandet spränger vraket (fråga 10 och steg 2, byggt).
-- **Kod med F-171:** Engineer hackar fram koden en siffra i taget, och koden byts inte längre av sig själv (byggt). Hur fel siffror ska straffas är inte ändrat än.
-- **Lockdown och larm finns nu** (2026-11-15). Tillägget om att en station är i larm i stället för lockdown efter ett misslyckat lås kan alltså byggas.
+1. Nästa mätning (avsnitt 5), och EN3 avgörs.
+2. Förslag 7 och 8: små, och tar bort döda köp.
+3. Förslag 4 och 5, prövade i simuleringen mot målet i förslag 1.
+4. Förslag 2, tillsammans med nivåerna i F-050.
+5. Förslag 3 och 9, när varvet på egen bas byggs.
 
-Kvar för D-172 (genomgången av straff i låsspelen), som väntar på dina svar:
-1. Fråga 11: ett enstaka misstag kostar aldrig något utanför låset, som fast regel.
-2. Steg 1: priset för ett misstag och ett misslyckande står på skärmen innan klockan startar.
-3. Podens lås går inte att öppna medan den larmar.
-4. Ett misslyckat stationslås gör att stationen är i larm, inte i lockdown, när besättningen kommer in. Rekommendation: ja, nu när lockdown finns. Den som klantar till låset förlorar chansen att smyga.
+## 5. Nästa mätning, och EN3
 
-## 4. Förslag på ordning
+Du bestämde att startkassan (EN3) väntar tills det är mätt igen efter EN1 och EN2. Förslag på vad nästa körning mäter:
 
-Varje steg är litet nog att provspela för sig. Inget steg startar utan ditt klartecken.
+- Kassan per roll vid första hoppet, och hur många som har noskanonen på då.
+- Förluster per timme på farlighet 0 (2,1 före besluten, efter är **inte mätt**).
+- Hur kassan växer minut för minut efter besluten.
+- Botar som tar uppdrag, också prisjakt nu när B-368 är rättat, och som går in i piratbaser nu när B-369 är rättat.
+- Botar som slår av raffinaderiet när tanken räcker, så att malmen syns som inkomst.
+- Hur många hopp det är från fristaden till närmaste varv.
 
-| Steg | Innehåll | Vad det ger |
-|---|---|---|
-| 1 | Raden om priset visas innan låset öppnas och i låset, med dagens straff | Svar på din tredje fråga i D-172 (genomgången av straff i minispel), utan att någon regel ändras |
-| 2 | Vraket sprängs inte av ett misslyckat lås utan tappar reaktortid. Poden går inte att öppna medan den larmar | Straffen hänger ihop |
-| 3 | Dubbla priser i shipyard och armory, halverade lådor och pods, mindre gods från Fighters. Mäts först med en simulerad spelare, sedan provspelar du en timme | Tempot i 1.5, regel 1 |
-| 4 | Påslag på 25 procent per sektornivå | Det lönar sig att resa vidare |
-| 5 | Loot efter skrov, tak för hittade slots | Loot som följer skeppet |
-| 6 | Anseende per pirat sänks till 0,1 | Anseende måste tjänas |
-| 7 | Tillsammans med F-171 (Engineer hackar fram koden): koden slås in en siffra i taget med tre försök | Engineers hack och låset passar ihop |
-| Senare | Uppdrag, handel och inkomst från egna stationer byggs mot målsiffrorna i 1.6. Rabatt hos vänliga när testperioden är över. Larm efter misslyckat stationslås när lockdown finns | |
+**Kriteriet för EN3 (förslag):** har färre än tre av fyra besättningar noskanonen på vid första hoppet, eller har kassan då i median mindre än 140 (noskanonens pris), får varje kassa 150 från start, alltså en sak i fristaden (R-882). Annars ingen startkassa.
 
-## 5. Frågor till dig
+**Ekonomibladet:** antagandena i `tools/economy.mjs` (8 sekunder per pirat, malm som säljs) rättas efter simuleringen, och bladet visar en kort sammanfattning ur `tools/econsim.mjs` vid sidan av sin egen timme, så att skillnaden syns när priserna ändras.
 
-1. **Hur fort ska man få råd?** Rekommendation: ungefär fem köp i timmen för en ensam spelare i första sektorn, mot ungefär 18 i dag. Det gör varje köp till ett val, vilket är vad F-050 (svårare start och uppgraderingar som är värda pengarna) ber om.
-2. **Hur ska tempot sänkas?** Rekommendation: dubbla priserna i shipyard och armory och halvera krediterna i lådor och pods. Alternativen är att bara fyrdubbla priserna eller bara skära belöningarna till en fjärdedel, och båda ger sämre siffror att titta på.
-3. **Ska nya vrak fortsätta dyka upp utan gräns?** Rekommendation: ja. Det är redan bestämt och det är skyddsnätet mot att fastna utan bränsle. Tempot styrs med vad vraken innehåller.
-4. **Ska belöningar växa med sektorn?** Rekommendation: ja, 25 procent per nivå. I dag finns ingen ekonomisk anledning att lämna första sektorn.
-5. **Ska pirater ge mindre anseende?** Rekommendation: ja, 0,1 i stället för 0,5. I dag blir man vänlig med alla av att bara spela, vilket går emot ditt besked att man ska få jobba för det.
-6. **Ska vänliga stationer ge rabatt på uppgraderingar?** Rekommendation: ja, 10 procent, när testperioden med samma priser är över. Annars är ett gott anseende nästan inget värt.
-7. **Ska hittade slots ha ett tak?** Rekommendation: ja, två av varje sort. Utan tak får allt plats till slut, och då finns inget val kvar.
-8. **Ska vrakens innehåll följa skrovet?** Rekommendation: ja, enligt tabellen i 2.1. Ett fraktskepp ska vara värt mer än en Gunboat.
-9. **Ska ett fraktskepp lämna en pod i stället för tre bärgningsgods?** Rekommendation: ja, men först tillsammans med handeln, så att poden kan innehålla varor.
-10. **Ska ett misslyckat lås på ett vrak spränga vraket?** Rekommendation: nej. Reaktorn tappar 40 sekunder, och först tredje misslyckandet spränger det. I dag har det lättaste låset det hårdaste straffet.
-11. **Ska ett enstaka misstag aldrig kosta något utanför låset?** Rekommendation: ja, som fast regel för alla lås, även kommande minispel. Då vet spelaren alltid vad som står på spel.
-12. **Ska tre spelare tjäna mer än en ensam?** Rekommendation: ja, tills vidare. De får fler pirater och hinner mer per vrak, men delar på ett skepp och en kassa. Mät skillnaden i steg 3 innan något ändras.
+## 6. Loot (D-097): läget
+
+Det mesta av den förra versionens lootdel är byggt på annat sätt eller ersatt:
+
+| Det förra förslaget | Läget |
+|---|---|
+| Vrak ska inte ta slut | Ersatt: vrak är en bonus (R-1097), inga i fristaden (R-1100), inget nytt driver in (R-1101) |
+| Vrakets innehåll följer skrovet (R-897) | Delvis byggt: skrovet avgör risken (Gunboat 1–2, okänt skrov 1–3, fraktskepp 2–3), och risken avgör antalet lådor (2 plus risken, och 2 i valvet). Förslaget dras tillbaka |
+| Bränsleceller per vrak | Ersatt: 0 eller 1 cell per vrak, en i stationens valv (R-1086) |
+| Halverade lådor och pods (R-888) | Dras tillbaka, se förslag 1 |
+| Fighter 5 och 25 % gods (R-890) | Ersatt av R-1311 (18 och 35 %) |
+| Tak och chanser för hittade platser (R-900) | Ersatt: man kan inte ha fler delar än platser (R-1173, R-1175), och platser hittas sällan (R-1179), 20 % i ett valv och 15 % i en pod |
+| Gunboat och fraktskepp lämnar alltid vrak | Ersatt: ibland (R-1102) |
+| Fraktskepp lämnar en pod med varor (R-899) | Står kvar, väntar på handeln (R-1143, HA1, HA2) |
+| Mer betalt med högre risk (R-898) | Ersatt av förslag 5: vakterna blir fler med systemets farlighet, men lådorna inte, och det är det som ska ändras |
+
+Bärgningsgods är småpengar per bit, men tillsammans var det 23–29 % av inkomsten före besluten. Efter besluten är det **inte mätt** för sig.
+
+## 7. Straff i låsspelen (D-172): läget
+
+Byggt sedan förslaget skrevs:
+- Ett misslyckat vraklås kostar 40 sekunder av reaktortiden och ger ett nytt pussel, och det tredje misslyckandet spränger vraket (R-642, R-643).
+- Engineer hackar fram stationskoden en siffra i taget, och koden byts inte av sig själv (R-612, R-614, R-647). En miss i hacket kostar 6 sekunder (R-648).
+- Fel kod på stationslåset kostar 6 sekunder, och går tiden ut kommer två Fighters och en ny kod (R-645, R-646).
+
+Kvar som förslag, oförändrade och utan nya siffror från simuleringen (botarna mäter inte lås):
+1. Ett enstaka misstag kostar aldrig något utanför låset, i alla lås (R-662).
+2. Priset för ett misstag och ett misslyckande står på skärmen innan klockan startar (R-663).
+3. En pod går inte att öppna medan den larmar (R-661).
+4. Ett misslyckat stationslås gör att stationen är i larm när besättningen kommer in (R-666).
+
+R-660 (tre försök per siffra), R-664 och R-665 hör till samma regel och följer med punkt 1–2.
+
+## 8. Anseende: läget
+
+Ingenting här är mätt i simuleringen.
+- Anseende höjs genom uppdrag, inte av sig självt (byggt, R-405). Ett klart uppdrag ger 8 och ett misslyckat kostar 4.
+- En nedskjuten pirat ger fortfarande 0,5 hos alla sidor man har träffat (R-377). Förslaget att sänka det till 0,1 (R-409) står kvar, och tas upp när uppdragen är mätta.
+- Rabatt hos vänliga på uppgraderingar (R-411) väntar på att testperioden med samma priser hos neutrala och vänliga är över (D-044).
+
+## 9. Förra versionens förslag i regelboken
+
+| Regel | Vad som händer |
+|---|---|
+| R-887, R-888 | Dras tillbaka, ersätts av förslag 1 |
+| R-889 | Ersätts av förslag 4 |
+| R-890 | Ersatt av R-1311 (byggd) |
+| R-891 | Står kvar som förslag 5, per farlighetsnivå |
+| R-892 | Dras tillbaka, ersätts av förslag 6 |
+| R-893 | Står kvar, ingår i förslag 4 |
+| R-894 | Står kvar, men räknat mot kassan när man lämnar fristaden (100–200) i stället för mot ett vrak |
+| R-895 | Ersatt av det byggda R-1115 och R-1116 (50 och 25 i minuten) |
+| R-896 | Ersatt av R-1253 (300–800) |
+| R-897, R-898, R-900 | Se avsnitt 6 |
+| R-899, R-903 | Står kvar, väntar på handeln |
+| R-901 | Står kvar. Med två spelare blev starten nästan likadan, och inkomsten är **inte mätt** |
+| R-409–R-411, R-660–R-666 | Står kvar, se avsnitt 7 och 8 |
+
+## 10. Frågor till dig
+
+Förra versionens frågor 1–12 ersätts av de här. Öppen sedan tidigare: EN3 (startkassan), som avgörs efter mätningen i EV7.
+
+- **EV1. Ett nytt mål för ekonomin?** Starten som nu, något värt att köpa var 10–15:e minut, och minst hälften av pengarna använda efter 90 minuter. De dubbla priserna och halva lådorna från förra versionen dras tillbaka (förslag 1). _Rekommendation:_ ja. Simuleringen visar att starten redan är det svåra, och att problemet är pengarna som blir liggande.
+- **EV2. Dyrare högre nivåer och eget varv?** Nivå 2 och 3 för de viktigaste delarna till 2,5 och 5 gånger priset, och varvet på en egen bas för 2 000–3 000 (förslag 2 och 3). _Rekommendation:_ ja, priserna nu som ram, och vad nivåerna gör tillsammans med F-050.
+- **EV3. Tjänster som kostar mer där det är farligt?** 1, 1,5, 2 och 3 gånger priset på farlighet 0–3 (förslag 4). _Rekommendation:_ ja. Fristaden kostar som i dag, och tanken rörs inte.
+- **EV4. Belöningar som växer med faran?** 25 % mer per nivå, och en Fighter som börjar på 15 i de lugnaste systemen (förslag 5). Längre ut går det över ditt band från EN5. _Rekommendation:_ ja, prövat i simuleringen först.
+- **EV5. Ingen källa över hälften, och inga nya belopp förrän botarna tar uppdrag?** (förslag 6) _Rekommendation:_ ja. Piraternas 53 % är mätt med botar som nästan aldrig tar uppdrag.
+- **EV6. Målskanner, siktdator och fiendelarm utan plats, och Captainens skrovplats bort?** (förslag 7 och 8) _Rekommendation:_ ja till båda. De är döda köp i dag.
+- **EV7. Nästa mätning och EN3?** Mät det som står i avsnitt 5, ge en startkassa på 150 bara om kriteriet där inte håller, och låt ekonomibladet visa simuleringens sammanfattning. _Rekommendation:_ ja.
+- **EV8. Ska de fyra delarna som är kvar i D-172 byggas?** Inget misstag kostar något utanför låset, priset syns innan klockan startar, poden går inte att öppna medan den larmar, och ett misslyckat stationslås ger larm (avsnitt 7). _Rekommendation:_ ja, i den ordningen. De är små och gör låsen lättare att förstå.
+
+Förslag 9 (ett varv nära starten) har ingen egen fråga: det avgörs av mätningen i EV7.
