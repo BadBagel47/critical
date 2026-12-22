@@ -172,3 +172,17 @@ test('R-020: with an empty tank the ship still moves, at a fraction of its power
   run(s, { captain: { throttle: 1 } }, 3);
   assert.ok(Math.hypot(s.ship.x - x, s.ship.y - y) > 5);
 });
+
+test('R-1310: with the refinery switched off the ore is kept to be sold, also with the tank low', () => {
+  const s = quiet();
+  s.ship.ore = 5;
+  s.ship.fuel = 0;
+  run(s, { engineer: { refinery: true } }, DT);
+  assert.ok(s.ship.refineOff, 'off');
+  assert.ok(s.events.some((e) => e.type === 'refinery' && !e.on));
+  run(s, {}, 30);
+  assert.equal(s.ship.ore, 5, 'none of it refined');
+  run(s, { engineer: { refinery: true } }, DT);
+  run(s, {}, 30);
+  assert.ok(s.ship.ore < 5, 'on again, it is refined');
+});

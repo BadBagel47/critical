@@ -298,6 +298,8 @@ function engineerInput(game, out) {
   if (hackTarget(state) && (keys.hit('Space') || onHack)) cmd.ring = true;
   // Z builds up an overcharge for the system that is picked.
   if (keys.hit('KeyZ')) cmd.surge = SYSTEM_KEYS[view.engRow];
+  // R switches the refinery off and on, so that ore can be kept to be sold (EN4).
+  if (keys.hit('KeyR')) cmd.refinery = true;
   // The mouse wheel: up gives more power, down less, to the system the pointer is on on the panel, or in the strip
   // beside the view of space to the one that is picked (F-285).
   if (keys.mouse.wheel) {

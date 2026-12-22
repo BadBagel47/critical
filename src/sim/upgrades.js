@@ -14,6 +14,8 @@ export const CATALOG = {
     name: 'NOSE TURRET',
     slot: 'hull',
     price: 140,
+    // Put on at once where it is bought, at any station that trades, also in the sanctuary (EN1, R-733).
+    anywhere: true,
     desc: 'THE NOSE GUN TURNS TO WHERE YOU AIM',
   },
   twin: {

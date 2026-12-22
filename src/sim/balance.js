@@ -51,12 +51,13 @@ export const B = {
     offered: 4,
     refresh: 600,
     reach: 3,
-    base: { cargo: 250, bounty: 450, rescue: 400, smuggle: 500 },
-    perHop: 150,
-    perTier: 100,
+    // Lower than before the economy simulation (EN5, D-328): a job paid about 150 fighters, now it pays about 30.
+    base: { cargo: 200, bounty: 350, rescue: 300, smuggle: 400 },
+    perHop: 100,
+    perTier: 60,
     timedShare: 0.4,
     timedPay: 1.5,
-    pay: [300, 1500],
+    pay: [300, 800],
     timeBase: 240,
     timePerHop: 240,
     standing: { done: 8, failed: 4 },
@@ -127,6 +128,9 @@ export const B = {
   WAVE_INTERVAL: 40,
   WAVE_INTERVAL_MIN: 28,
   MAX_PIRATES: 5,
+  // In the calmest systems, those next to the sanctuary, the waves stay small (EN2, after D-328).
+  CALM_WAVE: 2,
+  CALM_MAX_PIRATES: 3,
   // The ship's computer on free posts (F-034, R-826): clearly worse than a person. It reacts this many seconds
   // late, aims off by up to this much, counts the ship as hit for this long after a hit, and fights within this
   // range, circling at this distance, turning the other way round every so many seconds, at this throttle. It slows

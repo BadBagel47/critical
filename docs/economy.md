@@ -81,8 +81,8 @@ En avvaktande station tar 1.5 gånger priset. En station som står i skuld efter
 
 | Källa | Krediter | Annat |
 |---|---|---|
-| Pirat: FIGHTER | 5 i prispengar | bärgningsgods 0.35 st à 10–25 |
-| Pirat: GUNBOAT | 25 i prispengar | bärgningsgods 2 st à 20–40 |
+| Pirat: FIGHTER | 18 i prispengar | bärgningsgods 0.35 st à 10–25 |
+| Pirat: GUNBOAT | 55 i prispengar | bärgningsgods 2 st à 20–40 |
 | Pirat: FREIGHTER | 0 i prispengar | bärgningsgods 3 st à 15–35 |
 | Pirat: CRUISER | 500 i prispengar | bärgningsgods 6 st à 20–80 |
 | Låda i ett vrak | 30–70 | |
@@ -92,9 +92,9 @@ En avvaktande station tar 1.5 gånger priset. En station som står i skuld efter
 | Pod | 60–140 | hälften av gångerna 25 bränsle |
 | Malm, per bit | 6 | eller 4 bränsle |
 | Hjälp vid nödanrop | 100 hos en vänlig | rabatt hos en neutral |
-| Sidouppdrag: frakt | 250 + 150 per hopp + 100 per farlighetsnivå, 300–1500 | 1.5 gånger så mycket med tidsgräns; inget och −4 anseende om tiden går ut |
-| Sidouppdrag: prisjakt | 450 + 150 per hopp + 100 per farlighetsnivå, 300–1500 | 1.5 gånger så mycket med tidsgräns; inget och −4 anseende om tiden går ut |
-| Sidouppdrag: räddning | 400 + 150 per hopp + 100 per farlighetsnivå, 300–1500 | 1.5 gånger så mycket med tidsgräns; inget och −4 anseende om tiden går ut |
+| Sidouppdrag: frakt | 200 + 100 per hopp + 60 per farlighetsnivå, 300–800 | 1.5 gånger så mycket med tidsgräns; inget och −4 anseende om tiden går ut |
+| Sidouppdrag: prisjakt | 350 + 100 per hopp + 60 per farlighetsnivå, 300–800 | 1.5 gånger så mycket med tidsgräns; inget och −4 anseende om tiden går ut |
+| Sidouppdrag: räddning | 300 + 100 per hopp + 60 per farlighetsnivå, 300–800 | 1.5 gånger så mycket med tidsgräns; inget och −4 anseende om tiden går ut |
 
 ## 3. Världen
 
@@ -114,8 +114,8 @@ Spelaren flyger till närmaste vrak eller pod, bryter upp låset, bär hem loote
 
 | | Ensam, fristaden | Ensam, grannsystem (nivå 0) | Ensam, bebott system på nivå 2 | Ensam, tomt system (nivå 2) | Tre spelare, grannsystem (nivå 0) |
 |---|---|---|---|---|---|
-| Krediter per timme | 2333 | 4702 | 5804 | 6044 | 8712 |
-| varav pirater | 0 | 2370 | 2951 | 2951 | 5485 |
+| Krediter per timme | 2333 | 7471 | 9096 | 9336 | 15121 |
+| varav pirater | 0 | 5139 | 6243 | 6243 | 11894 |
 | varav vrak | 0 | 0 | 738 | 1241 | 0 |
 | varav pods | 300 | 300 | 300 | 100 | 300 |
 | varav malm | 2033 | 1133 | 915 | 852 | 2027 |
@@ -130,32 +130,32 @@ Världen är den första av storleken SHORT (frö 1). Timmen spelas i ett och sa
 
 ### Hur länge det dröjer till varje köp, ensam den första timmen
 
-Den första timmen räknas som en kvart i fristaden och resten i ett bebott grannsystem: 4110 krediter. Varje roll har en egen kassa som får hela inkomsten (R-1104), och köper sitt i en enkel ordning. Bränslet, räknat som ett hopp var tionde minut (150 krediter i timmen), betalas av rollerna i tur och ordning, alltså en tredjedel var. Tiden är minuter från start.
+Den första timmen räknas som en kvart i fristaden och resten i ett bebott grannsystem: 6187 krediter. Varje roll har en egen kassa som får hela inkomsten (R-1104), och köper sitt i en enkel ordning. Bränslet, räknat som ett hopp var tionde minut (150 krediter i timmen), betalas av rollerna i tur och ordning, alltså en tredjedel var. Tiden är minuter från start.
 
 | Roll | Köp | Minuter |
 |---|---|---|
-| CAPTAIN | FUEL TANK | 2 |
-| CAPTAIN | ENEMY ALARM | 4 |
-| CAPTAIN | EXTRA SYSTEM SLOT | 7 |
-| CAPTAIN | JUMP COILS | 9 |
-| CAPTAIN | SYSTEM RADAR | 12 |
-| CAPTAIN | FUEL TANK  LV 2 | 15 |
-| CAPTAIN | EXTRA SYSTEM SLOT  LV 2 | 20 |
-| CAPTAIN | AFTERBURNER | 22 |
-| GUNNER | NOSE TURRET | 2 |
-| GUNNER | EXTRA HULL SLOT | 6 |
-| GUNNER | TWIN WING TURRETS | 8 |
-| GUNNER | TARGETING COMPUTER | 10 |
-| GUNNER | EXTRA HULL SLOT  LV 2 | 15 |
-| GUNNER | ROCKET PODS | 18 |
-| GUNNER | BACKPACK | 21 |
+| CAPTAIN | FUEL TANK | 1 |
+| CAPTAIN | ENEMY ALARM | 3 |
+| CAPTAIN | EXTRA SYSTEM SLOT | 4 |
+| CAPTAIN | JUMP COILS | 6 |
+| CAPTAIN | SYSTEM RADAR | 8 |
+| CAPTAIN | FUEL TANK  LV 2 | 10 |
+| CAPTAIN | EXTRA SYSTEM SLOT  LV 2 | 13 |
+| CAPTAIN | AFTERBURNER | 14 |
+| GUNNER | NOSE TURRET | 1 |
+| GUNNER | EXTRA HULL SLOT | 4 |
+| GUNNER | TWIN WING TURRETS | 5 |
+| GUNNER | TARGETING COMPUTER | 7 |
+| GUNNER | EXTRA HULL SLOT  LV 2 | 10 |
+| GUNNER | ROCKET PODS | 12 |
+| GUNNER | BACKPACK | 14 |
 | ENGINEER | SCANNER PULSE | 2 |
-| ENGINEER | ARMOR PLATING | 5 |
-| ENGINEER | EXTRA HULL SLOT | 8 |
-| ENGINEER | POINT DEFENSE | 12 |
-| ENGINEER | EXTRA SYSTEM SLOT | 15 |
-| ENGINEER | SHIELD EMITTERS | 17 |
-| ENGINEER | FLARES | 18 |
+| ENGINEER | ARMOR PLATING | 3 |
+| ENGINEER | EXTRA HULL SLOT | 6 |
+| ENGINEER | POINT DEFENSE | 8 |
+| ENGINEER | EXTRA SYSTEM SLOT | 10 |
+| ENGINEER | SHIELD EMITTERS | 11 |
+| ENGINEER | FLARES | 12 |
 
 ### Antaganden
 

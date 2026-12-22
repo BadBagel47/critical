@@ -163,3 +163,15 @@ test('R-1300: a part taken out and put in again gives nothing new: the hull and 
   assert.deepEqual(after, before);
   assert.deepEqual(s.ship.kept, {}, 'and what was kept is back in its part');
 });
+
+test('R-1308: the nose turret is put on where it is bought, also in the sanctuary, which has no shipyard', () => {
+  const s = createState(1);
+  const st = thingsOf(s, 'station').find((x) => x.sanctuary);
+  assert.ok(st && !st.shipyard, 'the sanctuary has no shipyard');
+  Object.assign(s.ship, { docked: st.id, vx: 0, vy: 0 });
+  s.purses.gunner += 500;
+  s.players[0].inside = st.id;
+  const id = s.players[0].id;
+  step(s, { shop: [{ action: 'buy', item: 'nose', player: id }] }, DT);
+  assert.equal(s.ship.mods.nose || 0, 1, 'installed at once');
+});

@@ -157,7 +157,7 @@ export const SHIPS = {
     burst: 3,
     burstGap: 0.13,
     cooldown: 1.9,
-    bounty: 5,
+    bounty: 18, // EN5, after D-328: was 5
     boom: { size: 26, dur: 0.7 },
     salvage: { chance: 0.35, value: [10, 25] },
   },
@@ -172,7 +172,7 @@ export const SHIPS = {
     dmg: 9,
     cooldown: 1.0,
     range: 380,
-    bounty: 25,
+    bounty: 55, // EN5, after D-328: was 25
     boom: { size: 40, dur: 0.7 },
     salvage: { count: 2, value: [20, 40] },
     // A destroyed gunboat is left drifting as a wreck that can be boarded.
