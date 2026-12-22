@@ -234,7 +234,7 @@ export function stepJobs(state) {
       it.loot.push({ type: 'survivor', job: job.id, value: 0, x: room.mid.x, y: room.mid.y });
       job.placed = true;
     }
-    if (state.events.some((e) => e.type === 'survivorHome' && e.job === job.id)) finish(state, job, true);
+    if (job.home) finish(state, job, true);
   }
 }
 

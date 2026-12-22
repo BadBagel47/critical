@@ -48,3 +48,17 @@ test('D-263: two insides of the same place on two boardings may differ, and each
   hostile.interior = createInterior(state, hostile);
   assert.notEqual(hostile.interior.planSeed, first);
 });
+
+test('B-340: after a save is read back, the way in is one of the airlocks, so its hatch is shut as it was', async () => {
+  const { hatchOpen } = await import('../src/sim/airlock.js');
+  for (const seed of [1, 7]) {
+    const { state } = boarded(seed);
+    const back = parseSave(JSON.stringify(packSave(state, 0))).save.state;
+    for (const place of back.things.filter((t) => t.interior && t.interior.airlocks && t.interior.airlocks.length)) {
+      const it = place.interior;
+      assert.ok(it.airlocks.includes(it.entry), `the way in of ${place.id} is one of its airlocks`);
+      const live = state.things.find((t) => t.id === place.id).interior;
+      assert.equal(hatchOpen(it), hatchOpen(live));
+    }
+  }
+});

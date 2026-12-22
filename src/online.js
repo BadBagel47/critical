@@ -24,6 +24,8 @@ const SEND_EVERY = 3; // steps to a message from the host: 20 messages a second 
 const PRINT_EVERY = 120; // steps between fingerprints
 const SNAPSHOT_EVERY = 10; // seconds between the states the room keeps for a takeover
 const VOTE_TIME = 10; // seconds to agree to a pause (R-1250)
+const QUEUE_KEEP = 8; // inputs a player may have waiting at the host before it takes several in one step (B-333)
+const QUEUE_CATCH = 10; // the most inputs of one player taken in one step
 
 let kit = null;
 async function loadKit() {
@@ -56,6 +58,21 @@ function printOf(state) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
   return h >>> 0;
+}
+
+// Several inputs of one player made into one, for a host that has fallen behind with them (B-333): what is held
+// is taken from the latest, and what is pressed once, which only a press puts in, is kept from any of them.
+function mergeInput(a, b) {
+  if (!a || typeof a !== 'object') return b;
+  if (!b || typeof b !== 'object') return b === undefined ? a : b;
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    const was = a[k];
+    if (Array.isArray(was) && Array.isArray(v)) out[k] = [...was, ...v];
+    else if (was && v && typeof was === 'object' && typeof v === 'object') out[k] = mergeInput(was, v);
+    else if (v !== undefined) out[k] = v;
+  }
+  return out;
 }
 
 // What joining, dropping out and coming back do, in the step they are put in.
@@ -114,11 +131,14 @@ export function createOnline(game, hooks) {
     const state = game.state;
     // Someone back by the same name gets their place again (R-1246); else the first free one (ON7, ON8).
     const same = state.players.find((p) => p.name === name && !Object.values(o.table).includes(p.id));
+    // Someone who joined since the last step is not in the game yet, but has their place (B-334).
+    const joining = o.ops.filter((op) => op.join !== undefined);
     if (same) {
       o.table[id] = same.id;
       if (isAway(same)) o.ops.push({ back: same.id });
-    } else if (state.players.length < 3) {
-      const pid = state.players.reduce((m, p) => Math.max(m, p.id), -1) + 1;
+    } else if (state.players.length + joining.length < 3) {
+      const ids = [...state.players.map((p) => p.id), ...Object.values(o.table), ...joining.map((op) => op.id)];
+      const pid = Math.max(-1, ...ids) + 1;
       o.table[id] = pid;
       o.ops.push({ join: name, id: pid });
     } else return false;
@@ -128,7 +148,17 @@ export function createOnline(game, hooks) {
   function hostStep(ownInput, dt) {
     const state = game.state;
     const inputs = { [game.view.playerId]: ownInput };
-    for (const [pid, queue] of o.queues) if (queue.length) inputs[pid] = queue.shift();
+    let caught = null;
+    for (const [pid, queue] of o.queues) {
+      if (!queue.length) continue;
+      // Behind with a player's inputs, after this page had no frames for a while: take several at once, or the
+      // player stays that far behind for the rest of the game (B-333).
+      const n = Math.min(QUEUE_CATCH, Math.max(1, queue.length - QUEUE_KEEP + 1));
+      let input = queue.shift();
+      for (let k = 1; k < n; k++) input = mergeInput(input, queue.shift());
+      inputs[pid] = input;
+      if (n > 1) (caught ||= {})[pid] = n;
+    }
     // A pause only through a vote (R-1250): asking for it is taken out of the inputs and counted here.
     for (const [pid, input] of Object.entries(inputs)) {
       if (input && input.pause) {
@@ -147,6 +177,7 @@ export function createOnline(game, hooks) {
     o.tick++;
     const entry = { i: inputs };
     if (ops.length) entry.s = ops;
+    if (caught) entry.m = caught;
     if (o.tick % PRINT_EVERY === 0) entry.p = printOf(state);
     o.pending.push(entry);
     // A newcomer gets the game as it is after the step that put them in.
@@ -182,7 +213,10 @@ export function createOnline(game, hooks) {
     stepPlayers(state, entry.i, dt);
     o.tick++;
     // The host takes one input from each player in each step, in the order sent.
-    if (entry.i && entry.i[game.view.playerId] !== undefined) o.mine.shift();
+    if (entry.i && entry.i[game.view.playerId] !== undefined) {
+      const n = (entry.m && entry.m[game.view.playerId]) || 1;
+      o.mine.splice(0, n);
+    }
     if (entry.p !== undefined && entry.p !== printOf(state)) {
       o.ready = false;
       o.inbox = [];
@@ -205,7 +239,7 @@ export function createOnline(game, hooks) {
     if (data.t === 'full') {
       o.table = data.table || o.table;
       const mine = o.table[o.room.me];
-      if (mine === undefined) {
+      if (mine === undefined || !data.state) {
         say('THE CREW IS FULL', 'bad', 6);
         leave();
         return;
@@ -250,6 +284,12 @@ export function createOnline(game, hooks) {
       if (pid !== undefined) o.ops.push({ drop: pid });
       o.queues.delete(pid);
       if (e.event === 'drop') say(`${e.name} LOST THE CONNECTION  ·  THE POST IS FREE`, 'warn');
+      // Gone for good: the room gives them the same id if they come back, as someone new who gets their place
+      // again by their name (R-1246), not a second one (B-334).
+      if (e.event === 'gone' && pid !== undefined) {
+        delete o.table[e.id];
+        o.room.setData({ table: o.table });
+      }
     }
   }
   // The game went to someone else while this page was hidden (F-290, network-kit's handover): this browser follows
@@ -287,12 +327,35 @@ export function createOnline(game, hooks) {
     sendWhole('all');
   }
 
+  // Made host before having the game (B-338): someone opened the link to a room whose host is away, or the host
+  // left while this page was still getting the game. The room keeps the game the host last sent (network-kit's
+  // snapshot): go on from there. With none, there is no game to go on with.
+  function takeOver(snapshot) {
+    const saved = snapshot && snapshot.state;
+    if (!saved) {
+      say('THE GAME IN THIS ROOM IS GONE', 'bad', 8);
+      leave();
+      return;
+    }
+    const table = (o.room.room && o.room.room.data && o.room.room.data.table) || {};
+    const state = unpackState(saved);
+    hooks.play(state, table[o.room.me] !== undefined ? table[o.room.me] : 0);
+    o.table = table;
+    o.tick = snapshot.tick || 0;
+    o.confirmed = game.state;
+    o.ready = true;
+    becomeHost();
+    // A place of its own, as any newcomer gets one (R-1246).
+    if (o.table[o.room.me] === undefined && claim(o.room.me, o.myName)) game.view.playerId = o.table[o.room.me];
+  }
+
   function wire(room) {
     o.room = room;
     room.on('message', onMessage);
     room.on('peer', onPeer);
-    room.on('host', () => {
-      if (o.role === 'guest' && o.ready && room.isHost) becomeHost();
+    room.on('host', (/** @type {any} */ e) => {
+      if (o.role === 'guest' && !o.ready) takeOver(e && e.snapshot);
+      else if (o.role === 'guest' && o.ready && room.isHost) becomeHost();
       else if (o.role === 'host' && !room.isHost) becomeGuest();
     });
     room.on('role', ({ isHost }) => {
@@ -324,13 +387,24 @@ export function createOnline(game, hooks) {
     o.table = { [room.me]: game.view.playerId };
     room.setData({ table: o.table });
     room.start();
+    // The room keeps a game from the start, so that whoever is made host before this page has sent one has it.
+    room.sendSnapshot({ tick: o.tick, state: packState({ ...game.state, events: [] }) });
     return o.code;
   }
   async function join(code, name) {
     const { NetworkRoom, shareLink } = await loadKit();
-    const room = await NetworkRoom.join(window.location.origin, { code, name });
+    // As NetworkRoom.join, but listening before the room answers: it can make this page the host in its first
+    // words, with the game it keeps (B-338).
+    const { isValidCode, normalizeCode } = await import(
+      new URL('../vendor/network-kit/shared/protocol.js', import.meta.url).href
+    );
+    // A code that can be no room's: the kit's own join says so, as before.
+    if (!isValidCode(normalizeCode(code))) await NetworkRoom.join(window.location.origin, { code, name });
+    const room = new NetworkRoom({ code, name, server: window.location.origin });
     o.role = 'guest';
+    o.myName = name;
     wire(room);
+    await room.connect();
     o.code = room.code;
     o.link = shareLink(window.location.href.split('#')[0], room.code);
     say('JOINING  ·  GETTING THE GAME FROM THE HOST', 'info', 4);
