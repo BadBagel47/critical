@@ -8,8 +8,8 @@ Skepp utom besättningens fregatt (`SHIPS` i `src/sim/kinds.js`). Liv och skada 
 
 | Skepp | Liv | Fart | Skada per skott | Belöning | Lämnar vrak |  |
 |---|---|---|---|---|---|---|
-| FIGHTER (fighter) | 24, mer längre ut | 135 | 5 × 3 | 5 | – |  |
-| GUNBOAT (gunboat) | 90, mer längre ut | 85 | 9 | 25 | ja |  |
+| FIGHTER (fighter) | 24, mer längre ut | 135 | 5 × 3 | 18 | – |  |
+| GUNBOAT (gunboat) | 90, mer längre ut | 85 | 9 | 55 | ja |  |
 | FREIGHTER (freighter) | 140 | 55 | – | – | ja |  |
 | CRUISER (cruiser) | 1400 | 38 | 8 | 500 | – | bossen |
 

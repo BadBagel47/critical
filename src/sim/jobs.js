@@ -180,9 +180,14 @@ export function jobSpot(state, job) {
   return { x: Math.cos(a) * d, y: Math.sin(a) * d };
 }
 
+// The ship a job put out, as a ship or knocked out and drifting as a place to board (B-368).
+const stillOut = (state, id) =>
+  findThing(state, id) ||
+  state.vessels.some((v) => v.id === id) ||
+  state.things.some((t) => t.crew && t.crew.ship.id === id);
+
 function putOut(state, job) {
-  if (job.spawned !== null && (findThing(state, job.spawned) || state.vessels.some((v) => v.id === job.spawned)))
-    return;
+  if (job.spawned !== null && stillOut(state, job.spawned)) return;
   const p = jobSpot(state, job);
   if (job.kind === 'bounty') {
     const v = makeVessel(state, 'gunboat', p.x, p.y, PIRATE);
@@ -198,6 +203,12 @@ function putOut(state, job) {
     job.spawned = w.id;
     job.found = true;
   }
+}
+
+// A ship put out by a job is shot down, or its crew beaten aboard (B-368).
+export function targetDown(state, ship) {
+  const job = ship.job !== undefined && state.jobs && state.jobs.taken.find((j) => j.id === ship.job);
+  if (job) job.downed = true;
 }
 
 export function stepJobs(state) {
@@ -216,8 +227,9 @@ export function stepJobs(state) {
       continue;
     }
     if (job.kind === 'bounty') {
-      const was = job.spawned;
-      if (was !== null && state.events.some((e) => e.type === 'kill' && e.id === was)) {
+      // Shot down, or knocked out and its crew beaten: marked where it happens, not read from the events, which the
+      // main loop clears once a frame (B-332, B-368).
+      if (job.downed) {
         finish(state, job, true);
         continue;
       }

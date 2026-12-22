@@ -226,6 +226,11 @@ export function stepEngineer(state, cmd, dt) {
     if (cmd.tool) useTool(state, cmd.tool);
     // The Engineer starts to charge the boost for the Captain, whichever system is picked.
     if (cmd.surge) startSurge(state, 'engines');
+    // R: the refinery off, so that ore is kept to be sold, or on again (EN4).
+    if (cmd.refinery) {
+      state.ship.refineOff = !state.ship.refineOff;
+      state.events.push({ type: 'refinery', on: !state.ship.refineOff });
+    }
     if (cmd.repair && state.ship.nodes[cmd.repair.node]) {
       const i = cmd.repair.node;
       if (!cmd.repair.queue) crew.queue = [i];

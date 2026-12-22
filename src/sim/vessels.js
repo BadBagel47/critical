@@ -25,11 +25,14 @@ import {
 import { addThing, thingsOf, findThing } from './things.js';
 import { currentSector, createWreck } from './sectors.js';
 import { knockedOut, knockOut, mendVessel } from './hulks.js';
+import { targetDown } from './jobs.js';
 import { forward, headingTo, angleDiff, toWorld, dist, rand, randRange, TAU, clamp } from './util.js';
 
 export const classOf = (v) => SHIPS[v.kind];
 export const pirates = (state) => state.vessels.filter((v) => v.side === PIRATE);
 const pirateCount = (state) => state.vessels.reduce((n, v) => n + (v.side === PIRATE ? 1 : 0), 0);
+// How many pirates the waves bring at most: fewer in the calmest systems (EN2).
+const maxPirates = (state) => (currentSector(state).tier === 0 ? B.CALM_MAX_PIRATES : B.MAX_PIRATES);
 // Only those who are there count (R-1244): a player who has lost the connection does not make the pirates come faster.
 // The ship's computer counts as a little of a player for each post it is on (R-1259), between the table's steps.
 const pace = (state) => {
@@ -137,6 +140,7 @@ export function hurtVessel(state, v, dmg, by = CREW, ion = false) {
 export function rewardKill(state, v, by = CREW, paid = false) {
   const c = SHIPS[v.kind];
   const crew = by === CREW;
+  if (crew) targetDown(state, v);
   state.fx.push({ type: 'boom', x: v.x, y: v.y, t: 0, dur: c.boom.dur, size: c.boom.size });
   if (crew && v.side === PIRATE) {
     // Only the crew's own kills count, and pay.
@@ -185,11 +189,12 @@ function spawnWave(state) {
   const ship = state.ship;
   const tier = currentSector(state).tier;
   state.spawn.wave++;
-  const n = Math.min(1 + Math.floor(state.spawn.wave / 3) + (tier >= 2 ? 1 : 0), 4);
+  const n = Math.min(1 + Math.floor(state.spawn.wave / 3) + (tier >= 2 ? 1 : 0), tier === 0 ? B.CALM_WAVE : 4);
+  const most = maxPirates(state);
   const a = rand(state) * TAU;
   // From the second sector on, some waves bring a gunboat.
   const gunboat = tier >= 1 && state.spawn.wave >= 2 && rand(state) < 0.2 + 0.12 * tier;
-  for (let i = 0; i < n && pirateCount(state) < B.MAX_PIRATES; i++) {
+  for (let i = 0; i < n && pirateCount(state) < most; i++) {
     const d = randRange(state, 520, 620);
     const aa = a + i * 0.25;
     const kind = gunboat && i === 0 ? 'gunboat' : 'fighter';
@@ -203,7 +208,7 @@ function stepWaves(state, dt) {
   if (state.test || inSanctuary(state)) return;
   state.spawn.timer -= dt;
   if (state.spawn.timer > 0) return;
-  if (pirateCount(state) < B.MAX_PIRATES) spawnWave(state);
+  if (pirateCount(state) < maxPirates(state)) spawnWave(state);
   state.spawn.timer = Math.max(B.WAVE_INTERVAL_MIN, B.WAVE_INTERVAL - state.spawn.wave * 1.2) * pace(state);
 }
 

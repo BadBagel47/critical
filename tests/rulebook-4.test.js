@@ -492,9 +492,10 @@ function kills(kind, side = PIRATE, n = 300) {
 }
 const within = (values, lo, hi) => values.flat().every((v) => v >= lo && v <= hi);
 
-test('R-861 a Fighter gives 5 credits and a 35 percent chance of a piece of salvage worth 10 to 25', () => {
+test('R-1311 a Fighter gives 18 credits and a 35 percent chance of a piece of salvage worth 10 to 25', () => {
   const k = kills('fighter', PIRATE, 600);
-  assert.equal(k.credits, 5);
+  assert.equal(k.credits, 18);
+  assert.equal(kills('gunboat', PIRATE, 1).credits, 55, 'and a Gunboat 55');
   assert.ok(k.drops.every((d) => d.length <= 1));
   const share = k.drops.filter((d) => d.length === 1).length / k.drops.length;
   assert.ok(Math.abs(share - 0.35) < 0.06, `${share}`);

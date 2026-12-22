@@ -163,6 +163,7 @@ const TOAST = {
   siegeBeaten: (e) => [`${e.name} BEAT THE ATTACK OFF`, GOOD],
   ore: () => ['ORE TO THE HOLD', LOOT],
   refined: (e) => [`ORE REFINED  ·  +${e.fuel} FUEL`, TECH],
+  refinery: (e) => [e.on ? 'REFINERY ON  ·  ORE BECOMES FUEL' : 'REFINERY OFF  ·  ORE IS KEPT TO BE SOLD', TECH],
   oreSold: (e) => [`ORE SOLD  ·  +${e.credits} CREDITS`, LOOT],
   surgeBroken: () => ['HIT  ·  THE BOOST LOST ITS CHARGE', BAD],
   jumpBroken: () => ['HIT  ·  THE JUMP STARTS OVER', BAD],

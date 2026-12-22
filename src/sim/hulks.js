@@ -19,6 +19,7 @@ import { earn } from './purses.js';
 import { damageShip } from './damage.js';
 import { beaconsFor, setMood } from './interior.js';
 import { forward, headingTo } from './util.js';
+import { targetDown } from './jobs.js';
 
 // The ships that can be knocked out and boarded: those that have an inside (SL2).
 export const boardable = (kind) => !!SHIPS[kind] && !!SHIPS[kind].leavesWreck;
@@ -81,6 +82,7 @@ export function stepHulks(state, dt) {
     const it = place.interior;
     if (it && !crew.beaten && it.guards.length && !it.guards.some(awake)) {
       crew.beaten = true;
+      targetDown(state, crew.ship);
       const c = SHIPS[crew.ship.kind];
       if (crew.side === PIRATE) {
         state.kills++;

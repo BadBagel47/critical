@@ -8,6 +8,8 @@ import { arrive } from '../src/sim/sectors.js';
 import { thingsOf } from '../src/sim/things.js';
 import { createInterior } from '../src/sim/boarding.js';
 import { deposit } from '../src/sim/loot.js';
+import { hurtVessel } from '../src/sim/vessels.js';
+import { hurtHulk } from '../src/sim/hulks.js';
 import { isTrading } from '../src/sim/stations.js';
 import { offersAt, takeJob, stepJobs, jobText } from '../src/sim/jobs.js';
 import { standingOf } from '../src/sim/sides.js';
@@ -76,7 +78,26 @@ test('R-1251: a bounty is done when the named pirate is shot down', () => {
   const pirate = s.vessels.find((v) => v.job === job.id);
   assert.ok(pirate, 'the pirate is out in the system');
   assert.equal(pirate.storyName, job.target);
-  s.events = [{ type: 'kill', id: pirate.id }];
+  hurtVessel(s, pirate, 1e6);
+  s.events = []; // cleared at the end of the frame, before the jobs are looked at again (B-332)
+  stepJobs(s);
+  assert.equal(s.jobs.done, 1);
+});
+
+test('B-368: a bounty whose pirate is knocked out is not put out again, and is done when it is blown up', () => {
+  const { s, st } = atBar(3);
+  const job = offerOf(s, st, 'bounty');
+  takeJob(s, st, job.id);
+  go(s, job.to.sector);
+  stepJobs(s);
+  const pirate = s.vessels.find((v) => v.job === job.id);
+  hurtVessel(s, pirate, pirate.hpMax * 0.8);
+  const hulk = s.things.find((t) => t.crew && t.crew.ship.id === pirate.id);
+  assert.ok(hulk, 'knocked out');
+  stepJobs(s);
+  assert.ok(!s.vessels.some((v) => v.job === job.id), 'no new pirate of the same name');
+  hurtHulk(s, hulk, 1e6);
+  s.events = [];
   stepJobs(s);
   assert.equal(s.jobs.done, 1);
 });

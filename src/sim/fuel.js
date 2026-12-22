@@ -18,7 +18,8 @@ export function stepFuel(state, dt) {
   if (has(ship, 'solar')) ship.fuel = Math.min(max, ship.fuel + B.SOLAR_RATE * dt);
   // The refinery only runs when the tank would not take the ship through a jump. The rest of the ore is kept
   // to be sold.
-  if (ship.ore <= 0 || ship.fuel >= jumpFuel(ship) || ship.fuel >= max) {
+  // The Engineer can switch it off with R, so that the ore is kept to be sold (EN4, after D-328).
+  if (ship.refineOff || ship.ore <= 0 || ship.fuel >= jumpFuel(ship) || ship.fuel >= max) {
     ship.refined = 0;
     return;
   }

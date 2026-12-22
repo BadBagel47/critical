@@ -177,3 +177,54 @@ test('R-562 R-540 R-544: the gear is for one docking: out and in again gives bac
   assert.equal(s.players[0].gearLeft.place, w.id);
   assert.ok(full > 0, 'there were grenades to begin with');
 });
+
+test('B-369 R-162: shots at a station gun from outside hit the gun, which goes silent while the station stands', async () => {
+  const { step } = await import('../src/sim/step.js');
+  const { gatherForTesting } = await import('../src/sim/sectors.js');
+  const s = createState(1);
+  gatherForTesting(s);
+  s.spawn.timer = s.raidTimer = s.traffic.timer = s.siegeTimer = 1e9;
+  const st = thingsOf(s, 'station').find((x) => x.side === 'pirate') || thingsOf(s, 'station')[0];
+  st.shield = 0;
+  const { toWorld } = await import('../src/sim/util.js');
+  const gun = st.guns.find((g) => g.hp > 0);
+  const p = toWorld(st, gun);
+  const away = Math.hypot(p.x - st.x, p.y - st.y);
+  const ux = (p.x - st.x) / away;
+  const uy = (p.y - st.y) / away;
+  const hp = gun.hp;
+  for (let i = 0; i < 40; i++) {
+    const from = { x: p.x + ux * 300, y: p.y + uy * 300 };
+    s.bolts.push({ x: from.x, y: from.y, vx: -ux * 900, vy: -uy * 900, ttl: 1, side: 'crew', dmg: 10 });
+    for (let k = 0; k < 30; k++) step(s, {}, 1 / 60);
+  }
+  assert.ok(gun.hp < hp, `the gun takes the shots (${gun.hp} of ${hp})`);
+  assert.ok(st.hp > 0, 'the station still stands');
+});
+
+test('R-1309: in the calmest systems a wave of pirates is at most two, and at most three are out at once', async () => {
+  const { step } = await import('../src/sim/step.js');
+  const { arrive, currentSector } = await import('../src/sim/sectors.js');
+  const { oldShip } = await import('./helpers.js');
+  let most = 0;
+  let wave = 0;
+  for (const seed of [1, 2, 3]) {
+    const s = createState(seed);
+    oldShip(s);
+    const calm = s.sectors.find((x) => x.tier === 0 && !x.sanctuary && s.sectors[s.sector].links.includes(x.id));
+    if (!calm) continue;
+    arrive(s, calm.id);
+    assert.equal(currentSector(s).tier, 0);
+    s.raidTimer = s.traffic.timer = s.siegeTimer = 1e9;
+    s.ship.hull = s.ship.hullMax = 1e9;
+    for (let t = 0; t < 600; t += 1 / 20) {
+      step(s, {}, 1 / 20);
+      for (const e of s.events) if (e.type === 'wave') wave = Math.max(wave, e.count);
+      s.events = [];
+      most = Math.max(most, s.vessels.filter((v) => v.side === 'pirate').length);
+    }
+  }
+  assert.ok(wave > 0, 'waves came');
+  assert.ok(wave <= 2, `waves of at most two (${wave})`);
+  assert.ok(most <= 3, `at most three at once (${most})`);
+});

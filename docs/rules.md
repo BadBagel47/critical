@@ -1024,7 +1024,7 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1129 | Skölden slås på och av för hand, och den drar lite bränsle medan den är på. Gunner sköter den, den är av när spelet startar, och den slås inte på av sig själv vid en träff. | byggd | Användaren 2026-11-16 | tests/stores.test.js |
 | R-1130 | Informationen om en vald sak i butiken visas i en fast panel vid sidan av listan. | byggd | Användaren 2026-11-16 (D-238) | tests/shop.test.js |
 | R-1131 | Saker kan både köpas och säljas i butiken, redan nu. | byggd | Användaren 2026-11-16 (D-238) | tests/stores.test.js |
-| R-1132 | Delar som hör till skeppet installeras på ett varv. På varvet går det varken att köpa eller sälja. | byggd | Användaren 2026-11-16 (D-238) | tests/sim.test.js |
+| R-1132 | Delar som hör till skeppet installeras på ett varv, utom noskanonen som sätts på där den köps (R-1308). På varvet går det varken att köpa eller sälja. | byggd | Användaren 2026-11-16 (D-238); ändrad 2026-12-22 efter beslut EN1 | tests/sim.test.js |
 | R-1133 | Sprängladdningen hör till Gunner. | byggd | Användaren 2026-11-16 (D-238, B2) | tests/stores.test.js |
 | R-1134 | Kanontornen och Engineers verktyg (scannerpuls, sonder och radarbojar) läggs in i butiken nu. | byggd | Användaren 2026-11-16 (D-238, B3) | tests/stores.test.js |
 | R-1135 | Köpta delar till skeppet hamnar i ett förråd som ser ut som butiken: alla ser vad som finns och vilken roll som styr över vad. | byggd | Användaren 2026-11-16 (D-238, V1) | tests/sim.test.js |
@@ -1081,7 +1081,7 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-858 | ARMORY kostar i dag: Rifle Upgrade 120 och 180, Cargo Pack 140, Suit Armor 160, Flares 60, Deployable Turret 180, Hacking Kit 150, Teleporter Coils 150, Tranq Gun 120 och sprängladdning 50. | ersatt av: R-1268 | proposal-economy.md 1.2, proposal-items.md 1, BACKLOG F-107 och F-191; D-326 2026-12-22: spelet följer den nyare regeln | – |
 | R-859 | Uppgraderingar kostar lika mycket hos vänliga och neutrala stationer så länge spelet testas. | byggd | proposal-economy.md 1.2 (bestämt i D-044) | tests/rulebook-4.test.js |
 | R-860 | En avvaktande station tar 1,5 gånger priset på allt. | byggd | proposal-economy.md 1.2 och 1.5 regel 5 | tests/rulebook-4.test.js |
-| R-861 | En Fighter ger 5 krediter och 35 procents chans på ett bärgningsgods värt 10 till 25. | byggd | proposal-economy.md 1.1 och 2.1 | tests/rulebook-4.test.js |
+| R-861 | En Fighter ger 5 krediter och 35 procents chans på ett bärgningsgods värt 10 till 25. | ersatt av: R-1311 | proposal-economy.md 1.1 och 2.1; EN5 2026-12-22 | – |
 | R-862 | En Gunboat ger 25 krediter, alltid två gods à 20 till 40, och ett vrak om sektorn har färre än fem. | ersatt av: R-1102 | proposal-economy.md 1.1 och 2.1; D-326 2026-12-22: spelet följer den nyare regeln | – |
 | R-863 | En faktions Fighter eller Gunboat lämnar samma gods som piraternas men inga prispengar. | byggd | proposal-economy.md 2.1 | tests/rulebook-4.test.js |
 | R-864 | Ett fraktskepp lämnar alltid tre gods à 15 till 35 och ett vrak. | ersatt av: R-1102 | proposal-economy.md 2.1; D-326 2026-12-22: spelet följer den nyare regeln | – |
@@ -1213,7 +1213,7 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1250 | Online pausar och fortsätter spelet först när alla anslutna spelare har godkänt inom tio sekunder; menyn pausar aldrig av sig själv online, och den som spelar ensam pausar direkt. | byggd | Användaren 2026-11-19 (ON5); F-037 byggd 2026-11-20 | tests/online.test.js |
 | R-1251 | Sidouppdragen är frakt (en låda lämnas på en annan bas), prisjakt (en namngiven pirat skjuts ner) och räddning (bordarna bär ut en överlevande ur ett vrak), och målets system markeras på stjärnkartan. | byggd | Användaren 2026-11-20 (Kör B rek), SU1; D-073 | tests/jobs.test.js |
 | R-1252 | Sidouppdragen tas vid ett bord i baren inne på en bas som handlar med besättningen, som en lista. | byggd | Användaren 2026-11-20 (Kör B rek), SU2; D-073 | tests/jobs.test.js |
-| R-1253 | Ett sidouppdrag betalar 300 till 1500 krediter efter avstånd och fara, med tidsgräns hälften till; ett som inte hinns med betalar inget och kostar lite anseende hos den som gav det. | byggd | Användaren 2026-11-20 (Kör B rek), SU3; D-073 | tests/jobs.test.js |
+| R-1253 | Ett sidouppdrag betalar 300 till 800 krediter efter avstånd och fara, med tidsgräns hälften till; ett som inte hinns med betalar inget och kostar lite anseende hos den som gav det. | byggd | Användaren 2026-11-20 (Kör B rek), SU3; D-073; ändrad 2026-12-22 efter beslut EN5 (D-328) | tests/jobs.test.js |
 | R-1254 | Besättningen har högst fem sidouppdrag åt gången. | byggd | Användaren 2026-11-14; D-073 | tests/jobs.test.js |
 | R-1255 | Ett gjort sidouppdrag höjer anseendet hos den som gav det, och en faktion vars baser är stängda för besättningen ger ibland uppdrag på fria baser. | byggd | Användaren 2026-11-20 (Kör B rek), SU4; F-118 | tests/jobs.test.js |
 | R-943 | Skepp i nöd ber om bränsle eller reparation och betalar eller minns det. | förslag | BACKLOG F-083 | – |
@@ -1271,6 +1271,10 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1305 | Den som tar upp en sparning, ensam eller som värd, är spelaren med sitt namn i den, annars den första. | byggd | Användaren 2026-12-22 (KG7); B-348 | tests/alone.test.js |
 | R-1306 | I ett rum går det inte att ladda eller importera ett spel, och efter en förlust laddas inget: värden lämnar rummet först. | byggd | Användaren 2026-12-22 (KG6); B-347 | tests/alone.test.js |
 | R-1307 | Wardens skanningsruta ligger under kommunikationspanelen och Gunners mållista under sensorraderna, och kantpilarna hålls borta från båda. | byggd | Användaren 2026-12-22 (KG8); B-353 | tests/comms.test.js |
+| R-1308 | Noskanonen, som uppgraderar den fasta kanonen, sätts på direkt där den köps, vid vilken handelsstation som helst och också i fristaden. | byggd | Användaren 2026-12-22 (EN1, efter D-328); följer R-733 | tests/stores.test.js |
+| R-1309 | I de lugnaste systemen kommer piraterna högst två åt gången, och högst tre är ute samtidigt. Längre ut blir vågorna större som förut. | byggd | Användaren 2026-12-22 (EN2, efter D-328) | tests/review.test.js |
+| R-1310 | Engineer slår av och på raffinaderiet med R. Avslaget blir malmen kvar i lastrummet för att säljas, också när tanken är låg. | byggd | Användaren 2026-12-22 (EN4, efter D-328) | tests/fuel.test.js |
+| R-1311 | En Fighter ger 18 krediter och en Gunboat 55, och en Fighter har 35 procents chans på ett bärgningsgods värt 10 till 25. | byggd | Användaren 2026-12-22 (EN5, efter D-328); ersätter R-861 | tests/rulebook-4.test.js |
 | R-947 | Inget moment i spelet pausar spelet. | byggd | HANDOFF beslut | saknas |
 | R-948 | En pausknapp fryser världen för alla spelare. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
 | R-949 | Hardcore mode ger ett liv. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |

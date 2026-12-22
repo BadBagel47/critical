@@ -215,3 +215,26 @@ node tools/econsim.mjs --tables tre.json
 ```
 
 `--games` är antalet spel per kartstorlek och stil, `--trace` skriver ut vad en besättning gör steg för steg. Körningen ovan tog drygt 30 minuter på fyra kärnor. `tests/econsim.test.js` kör två mycket korta spel och kontrollerar att verktyget ger rimliga siffror och samma resultat varje gång.
+
+## Efter besked EN1–EN5 (2026-12-22)
+
+Det som byggdes: noskanonen sätts på där den köps, också i fristaden (EN1, R-1308). I de lugnaste systemen kommer högst två pirater per våg och högst tre samtidigt (EN2, R-1309). Engineer slår av och på raffinaderiet med R (EN4, R-1310). En Fighter ger 18 krediter och en Gunboat 55, och sidouppdragen betalar 300–800 (EN5, R-1311, R-1253). EN3 (startkassa) väntar, som du bestämde.
+
+En ny körning: 72 spel, 8 frön per kartstorlek och stil, tre spelare, högst 90 minuter.
+
+| | Före (216 spel) | Efter (72 spel) |
+|---|---|---|
+| Förlorade skeppet | 93 % | 58 % |
+| Höll i 90 minuter | 7 % | 42 % |
+| Nådde farlighet 2 | – | 0–13 % |
+| Pirater, andel av inkomsten | 13–14 % | 53 % |
+| Uppdrag, andel av inkomsten | 20–35 % | 6–11 % |
+| Tjänat per kassa och minut | 150–170 efter starten | 75 efter 10 minuter, 120–150 efter 20 |
+| Spenderat av det tjänade | 21 % | 15–23 % |
+
+Vad det säger:
+- Starten är mycket snällare. Över hälften förlorar fortfarande skeppet, men i snitt efter 40–67 minuter i stället för 19.
+- Piraterna är nu den största inkomsten. Det kan vara för mycket åt andra hållet, eftersom besättningarna i simuleringen sällan tar uppdrag.
+- Pengarna hopar sig fortfarande, eftersom det inte finns något att köpa efter de första 30–45 minuterna.
+- Besättningarna kommer sällan längre än de första systemen. Det beror delvis på hur datorn spelar (den smyger inte och tar sällan uppdrag).
+- Malmen blir ingen inkomst i simuleringen, eftersom datorn inte slår av raffinaderiet.

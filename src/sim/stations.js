@@ -20,6 +20,7 @@ import {
   payerOf,
   CATALOG,
   forBuyer,
+  installBlocked,
 } from './upgrades.js';
 import { payBounty } from './bounty.js';
 import { fuelUnit } from './fuel.js';
@@ -361,7 +362,10 @@ function shop(state, st, order) {
     if (order.action === 'buy') {
       const why = notSoldHere(state, st, order.item);
       if (why) return refuse(state, why);
-      buyUpgrade(state, order.item, priceFactor(state, st), own);
+      const bought = buyUpgrade(state, order.item, priceFactor(state, st), own);
+      // The upgrade of the fixed gun needs no shipyard: it is put on where it is bought (EN1, R-733).
+      if (bought !== false && CATALOG[order.item].anywhere && !installBlocked(state.ship, order.item))
+        installPart(state, order.item);
       return;
     }
     if (order.action === 'sell') return sellPart(state, order.item, role, st.side === CREW);
@@ -397,6 +401,7 @@ export function struckBy(state, st, side) {
 
 // Something hits a station. The shield takes it first, then the gun it lands on, then the hull.
 // `at` is where it hit, and `by` the side that fired.
+const GUN_HIT = 60; // how far from a gun a shot that stops at the station's edge still hits it
 export function damageStation(state, st, dmg, at, by) {
   st.lastHit = state.time;
   if (by === CREW && st.side !== PIRATE && st.side !== CREW) {
@@ -410,11 +415,23 @@ export function damageStation(state, st, dmg, at, by) {
   if (absorbed > 0) state.fx.push({ type: 'shield', x: at.x, y: at.y, t: 0, dur: 0.2 });
   const rest = dmg - absorbed;
   if (rest <= 0) return;
-  for (const gun of st.guns) {
-    const p = toWorld(st, gun);
-    if (gun.hp <= 0 || dist(p.x, p.y, at.x, at.y) >= 16) continue;
+  // A shot stops at the edge of the station, a little outside its guns: the gun nearest where it hit takes it, if
+  // one is that close (B-369, R-162).
+  let gun = null;
+  let near = GUN_HIT;
+  for (const g of st.guns) {
+    if (g.hp <= 0) continue;
+    const p = toWorld(st, g);
+    const d = dist(p.x, p.y, at.x, at.y);
+    if (d < near) {
+      near = d;
+      gun = g;
+    }
+  }
+  if (gun) {
     gun.hp -= rest;
     if (gun.hp <= 0) {
+      const p = toWorld(st, gun);
       state.fx.push({ type: 'boom', x: p.x, y: p.y, t: 0, dur: 0.5, size: 16 });
       state.events.push({ type: 'gunDown' });
     }
