@@ -87,7 +87,13 @@
     "id": "3qnqmSDGGrVf9ANHyxpQ"
    }
   ],
-  "text": "I'd do it myself, but I'd like to live. Still alive? Good. That puts you ahead of the last crew I hired. Look at you, making friends. Careful. People will start to trust you. Bold. Stupid, maybe, but bold. If you die in there, I'm not paying."
+  "text": "I'd do it myself, but I'd like to live. Still alive? Good. That puts you ahead of the last crew I hired. Look at you, making friends. Careful. People will start to trust you. Bold. Stupid, maybe, but bold. If you die in there, I'm not paying.",
+  "saved": {
+   "pick": 3,
+   "voice_id": "3qnqmSDGGrVf9ANHyxpQ",
+   "name": "Critical - Contact, dry",
+   "at": "2026-12-22"
+  }
  },
  {
   "key": "villain-cold",
