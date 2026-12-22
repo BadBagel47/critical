@@ -23,7 +23,7 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - Besked KG1 (2026-12-22): ja, enligt rekommendationen. De andra räknas som borta när en sparning från nätverksspel laddas ensam, så att deras poster blir fria, och de får tillbaka sina platser när de ansluter.
 - Fråga KG2: Hur mycket lagar besättningen ett utslaget skepp (R-1288)? Rekommendation: till halva skrovet, så att det inte slås ut av första skottet.
 - Fråga KG3: Vad ska hända när en del tas bort och sätts tillbaka? Rekommendation: borttagningen tar tillbaka det delen gav (skrov och sköld), och raketerna som fanns kvar följer med delen i stället för att fyllas på.
-- Fråga KG4: När en station sluter fred medan någon är inne? Rekommendation: de som är inne kommer hem till skeppet med det de bär, som när man teleporteras ut.
+- Besked KG4 (2026-12-22): enligt rekommendationen. När en station sluter fred medan någon är inne kommer de som är inne hem till skeppet med det de bär, som när man teleporteras ut.
 - Besked KG5 (2026-12-22): enligt rekommendationen. Ett räddningsuppdrag vars vrak sprängs misslyckas med ett meddelande, och platsen blir ledig.
 - Fråga KG6: Laddning medan rummet är öppet? Rekommendation: gäster kan inte ladda eller importera, och värden laddar först efter att ha lämnat rummet.
 - Fråga KG7: Vem blir värden från en sparning? Rekommendation: den sparade spelaren med samma namn, annars spelare 0.
