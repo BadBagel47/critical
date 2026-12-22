@@ -9,8 +9,6 @@ import { computerAllowed, computerOn } from '../sim/computer.js';
 import { findDock, findThing, nameOf } from '../sim/things.js';
 import { isTrading, allStations } from '../sim/stations.js';
 import { RISK_NAMES } from '../sim/siege.js';
-import { enemies, CREW } from '../sim/sides.js';
-import { currentSector } from '../sim/sectors.js';
 import { has, hullMax, shieldMax, dockShieldMax, fuelMax, jumpCharge, fuelMarks, dartsMax } from '../sim/upgrades.js';
 import { dist } from '../sim/util.js';
 import { rect, label, bar } from './draw.js';
@@ -204,8 +202,8 @@ function dangerLines(state) {
   const lines = [shipAlert(state)];
   const siege = state.siege;
   if (siege && siege.level >= RISK_NAMES.length - 1) lines.push(siegeLine(state));
-  if (has(state.ship, 'alarm') && state.alarm.count > 0 && state.alarm.eta <= 0)
-    lines.push({ text: alarmText(state), ...ALARM });
+  // The enemy alarm is no longer a box at the top once the enemies are here (TX34, D-321, which changed MD1): they
+  // can be seen. While they are on the way it is in the sensor strip.
   return lines.filter(Boolean);
 }
 
@@ -244,10 +242,8 @@ function siegeLine(state) {
 export function sensorLines(state) {
   const ship = state.ship;
   const lines = [];
-  const seen = state.vessels.filter(
-    (v) => v.hp > 0 && enemies(state, v.side, CREW) && Math.abs(v.x - ship.x) < 360 && Math.abs(v.y - ship.y) < 210,
-  ).length;
-  if (seen) lines.push({ text: `${seen} HOSTILE${seen > 1 ? 'S' : ''} IN SIGHT`, color: COL.ember[2] });
+  // How many enemies are in sight is not told: they can be seen, and the arrows show those beyond (TX3, D-321,
+  // which changed MD2).
   if (has(ship, 'alarm') && state.alarm.count > 0 && state.alarm.eta > 0)
     lines.push({ text: alarmText(state), color: COL.ochre[2] });
   const raided = state.raid && findThing(state, state.raid.station);
@@ -263,6 +259,14 @@ export function sensorLines(state) {
     lines.push({ ...siegeLine(state), border: null });
   if (state.bounty) lines.push({ text: `BOUNTY ON YOU  ·  ${state.bounty.amount} CR`, color: COL.ochre[2] });
   return lines;
+}
+// Where the status at the top right lies over the play area (D-321): the mini map and the sensor strip.
+export function statusKeepOut(state, font) {
+  const lines = sensorLines(state).slice(0, 4);
+  const wide = Math.max(0, ...lines.map((l) => font.width(l.text)));
+  const out = [{ x: VIEW_W - 74, y: 40, w: 74, h: 70 }];
+  if (lines.length) out.push({ x: VIEW_W - 12 - wide, y: 118, w: wide + 12, h: lines.length * 12 + 6 });
+  return out;
 }
 function drawSensors(ctx, font, state) {
   sensorLines(state)
@@ -286,10 +290,8 @@ function drawCaptainPanel(ctx, font, state) {
   rect(ctx, zero, 330, 1, 8, COL.text);
   font.draw(ctx, 'SPEED', 154, 343, COL.dim);
   font.draw(ctx, String(Math.round(speedOf(ship))), 208, 343, COL.text);
-  const keys = has(ship, 'boost')
-    ? 'W S THROTTLE  ·  A D TURN  ·  X STOP  ·  SHIFT AFTERBURNER'
-    : 'W S THROTTLE  ·  A D TURN  ·  X STOP';
-  font.draw(ctx, keys, VIEW_W - 8, 346, ship.boosting ? COL.ion[2] : COL.faint, { align: 'r' });
+  // The keys are in the help on H (TX9, D-321). While the afterburner burns, that is said here.
+  if (ship.boosting) font.draw(ctx, 'AFTERBURNER', VIEW_W - 8, 346, COL.ion[2], { align: 'r' });
   // With no one on the Gunner's post the Captain has the guns too (R-1256, F-291).
   if (!holderOf(state, 'gunner') && weaponsOf(ship).length) {
     const w = WEAPONS[ship.weapon];
@@ -359,8 +361,8 @@ export function drawHud(ctx, state, view, assets, dock) {
   const purse = shownPurse(state, me);
   const credits = (state.test ? 'TEST MODE   ' : '') + `${ROLE_NAME[purse.role]}  ${purse.credits} CR`;
   label(ctx, font, VIEW_W - 8, 8, credits, { anchor: 'r', fg: COL.ochre[2] });
-  const where = `${currentSector(state).name}   KILLS  ${state.kills}   ${fmtTime(state.time)}`;
-  label(ctx, font, VIEW_W - 8, 24, where, { anchor: 'r', fg: COL.dim });
+  // The system, the kills and the clock are not shown while playing (TX1, D-321): the system is on the map and in
+  // the message on arrival, and the kills and the time when the game ends.
   statusLines(state, me, dock)
     .slice(0, 2)
     .forEach((l, i) =>
@@ -387,7 +389,6 @@ export function drawHud(ctx, state, view, assets, dock) {
   }
   drawMiniMap(ctx, state, VIEW_W - 70, 44);
   drawSensors(ctx, font, state);
-  font.draw(ctx, 'M  MAP    J  STARS', VIEW_W - 8, 110, COL.faint, { align: 'r' });
 }
 
 export function drawOverlay(ctx, font, title, lines, color = COL.text) {
@@ -404,7 +405,7 @@ export function drawOverlay(ctx, font, title, lines, color = COL.text) {
 // One line each, short enough for the box (R-1239).
 const HELP = [
   ['ALL POSTS', '1 2 3 OR TAB  SWITCH POST     P  PAUSE     H  HELP     M  MAP     J  STAR MAP'],
-  ['', 'I  STORES     L  LOG     E  GO ABOARD WHERE DOCKED     O  MENU     N  SOUND'],
+  ['', 'I  STORES     L  LOG     U  COMMS     E  GO ABOARD     O  MENU     N  SOUND'],
   ['', "K  THE SHIP'S COMPUTER ON OR OFF ON THIS POST, WHERE IT WAS ALLOWED AT THE START"],
   ['', 'Z  CHARGE THE BOOST, THE CAPTAIN LETS IT GO     T OR RIGHT CLICK  MARK A SHIP FOR THE OTHERS'],
   ['CAPTAIN', 'W S  THROTTLE     A D  TURN     X  FULL STOP     Q  DOCK AND UNDOCK'],
@@ -415,7 +416,7 @@ const HELP = [
   ['', 'X  SHIELD ON AND OFF     R  DARTS OUT AND HOME'],
   ['ENGINEER', 'CLICK A PIP  SET POWER     CLICK A NODE  REPAIR CREW     SHIFT CLICK  QUEUE'],
   ['', 'V  FOLD THE PANEL     Q  SCANNER PULSE     B  BUOY     CLICK THE MAP  PROBE'],
-  ['', 'WHEEL  MORE OR LESS POWER TO THE SYSTEM UNDER THE POINTER, OR THE ONE PICKED'],
+  ['', 'LEFT RIGHT  PICK A SYSTEM     UP DOWN OR WHEEL  MORE OR LESS POWER TO IT'],
   ['BOARDING', 'W A S D  MOVE     MOUSE  AIM     CLICK  FIRE     G  GRENADE     E  USE'],
   ['', 'C  CHARGE     T  TURRET     F  LAMP     Q  FLARE     R OR WHEEL  TRANQ GUN AND BACK'],
   ['', 'E  PICK UP ONE THING     X  PUT DOWN ALL     SHIFT  RUN, WITH NOTHING CARRIED'],
