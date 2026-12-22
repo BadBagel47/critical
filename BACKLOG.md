@@ -20,11 +20,11 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - B-346 – Räddningsuppdrag vars vrak sprängs går att avsluta
 - B-354 – Hopp mitt i Wardens skanning räknas som flykt
 - B-353 – Skanningsrutan och mållistan hamnar inte under andra paneler
-- Fråga KG1: Ska de andra räknas som borta när en sparning från nätverksspel laddas ensam, så att deras poster blir fria? De får tillbaka sina platser när de ansluter. Rekommendation: ja.
+- Besked KG1 (2026-12-22): ja, enligt rekommendationen. De andra räknas som borta när en sparning från nätverksspel laddas ensam, så att deras poster blir fria, och de får tillbaka sina platser när de ansluter.
 - Fråga KG2: Hur mycket lagar besättningen ett utslaget skepp (R-1288)? Rekommendation: till halva skrovet, så att det inte slås ut av första skottet.
 - Fråga KG3: Vad ska hända när en del tas bort och sätts tillbaka? Rekommendation: borttagningen tar tillbaka det delen gav (skrov och sköld), och raketerna som fanns kvar följer med delen i stället för att fyllas på.
 - Fråga KG4: När en station sluter fred medan någon är inne? Rekommendation: de som är inne kommer hem till skeppet med det de bär, som när man teleporteras ut.
-- Fråga KG5: Ett räddningsuppdrag vars vrak sprängs? Rekommendation: uppdraget misslyckas med ett meddelande, och platsen blir ledig.
+- Besked KG5 (2026-12-22): enligt rekommendationen. Ett räddningsuppdrag vars vrak sprängs misslyckas med ett meddelande, och platsen blir ledig.
 - Fråga KG6: Laddning medan rummet är öppet? Rekommendation: gäster kan inte ladda eller importera, och värden laddar först efter att ha lämnat rummet.
 - Fråga KG7: Vem blir värden från en sparning? Rekommendation: den sparade spelaren med samma namn, annars spelare 0.
 - Fråga KG8: Var ska rutorna ligga? Rekommendation: Wardens skanningsruta under kommunikationspanelen och Gunners mållista under sensorraderna, båda fria från kantpilarna.
