@@ -17,9 +17,9 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - B-366 – Storyns skepp får egna namn i stället för två som finns i Endless Sky
 - D-365 – Storyns reservtexter säger det spelet faktiskt gör
 - D-367 – Kryssaren och signalen skrivs ut lika fylligt som konvojen
-- Fråga ST1: Får raderna vid andra valet och verbformerna rättas fast de finns i det gamla röstprovet? Rekommendation: ja, rösterna spelas ändå in på nytt med de nya rösterna (D-325).
-- Fråga ST2: Får baser och system få olika namn, fast det ändrar alla kartor? Rekommendation: ja, gamla sparningar påverkas inte eftersom kartan sparas.
-- Fråga ST3: Ska R-1214 byggas så som texterna lovar (personen möter er i fristaden, målet dyker upp i ett system bredvid), eller ska texterna säga det spelet gör i dag? Rekommendation: texterna säger det spelet gör, och R-1214 skrivs om efter det.
+- Besked ST1 (2026-12-22): enligt rekommendationen. Får raderna vid andra valet och verbformerna rättas fast de finns i det gamla röstprovet? Svar: ja, rösterna spelas ändå in på nytt med de nya rösterna (D-325).
+- Besked ST2 (2026-12-22): enligt rekommendationen. Får baser och system få olika namn, fast det ändrar alla kartor? Svar: ja, gamla sparningar påverkas inte eftersom kartan sparas.
+- Besked ST3 (2026-12-22): enligt rekommendationen. Ska R-1214 byggas så som texterna lovar (personen möter er i fristaden, målet dyker upp i ett system bredvid), eller ska texterna säga det spelet gör i dag? Svar: texterna säger det spelet gör, och R-1214 skrivs om efter det.
 
 **B** – strong model, high level – Ekonomin i siffror
 - D-328 – Tusentals simulerade omgångar visar hur pengar, uppgraderingar och svårighet utvecklas, som underlag för den nya ekonomin
@@ -135,9 +135,9 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
-| B-362 | Story: vid det andra valet säger kontakten "Twice now. I owe you a drink.", "Again? …" eller "That is twice now …", vilket inte stämmer i 6 fall av 10, och "THE WARDENS has a long memory" / "THE DRIFTERS does not forget" har fel verbform för de två faktionerna (src/sim/storytext.js). Raderna finns inspelade i röstprovet, därför orörda. Fråga ST1. Funnen i storygenomgången D-329 2026-12-22 | Ej påbörjad |
+| B-362 | Story: vid det andra valet säger kontakten "Twice now. I owe you a drink.", "Again? …" eller "That is twice now …", vilket inte stämmer i 6 fall av 10, och "THE WARDENS has a long memory" / "THE DRIFTERS does not forget" har fel verbform för de två faktionerna (src/sim/storytext.js). Raderna finns inspelade i röstprovet, därför orörda. Besked ST1. Funnen i storygenomgången D-329 2026-12-22 | Ej påbörjad |
 | B-363 | Storyns logg (L) blir för lång i ungefär 8 % av lägena: sista klara steget klipps mitt i en rad och rubriken SIDE MISSIONS ritas under rutan (src/render/story.js). Rättning: visa bara så många klara steg som får plats, och håll SIDE MISSIONS inne i rutan. Funnen i storygenomgången D-329 2026-12-22, bekräftad med spelets egen ritning | Ej påbörjad |
-| B-364 | Baser heter som system: ordet PIER finns både bland systemens och basernas ord, och fristadens bas "X HAVEN" kan heta som ett system. Gäller 31 % av kartorna och 18 % av storyna, och gav de två fel som kontrollen hittade (src/sim/world.js). Rättningen ändrar alla kartor. Fråga ST2. Funnen i storygenomgången D-329 2026-12-22 | Ej påbörjad |
+| B-364 | Baser heter som system: ordet PIER finns både bland systemens och basernas ord, och fristadens bas "X HAVEN" kan heta som ett system. Gäller 31 % av kartorna och 18 % av storyna, och gav de två fel som kontrollen hittade (src/sim/world.js). Rättningen ändrar alla kartor. Besked ST2. Funnen i storygenomgången D-329 2026-12-22 | Ej påbörjad |
 | B-366 | Storyns skeppsnamn SPARROW och KESTREL är också skeppsmodeller i Endless Sky, mot R-1082. KESTREL finns också i fristadsvarvets namn KESTREL YARD (src/sim/story.js, src/sim/sectors.js). Rättning: byt dem mot egna namn. Funnen i storygenomgången D-329 2026-12-22 | Ej påbörjad |
 | D-328 | Ekonomin med simulerade spelomgångar (hör till EK1 och D-104): datorstyrda besättningar spelar tusentals omgångar på olika kartor, och pengar, uppgraderingar, skador och svårighet mäts över tid, som underlag när förslaget om ekonomin skrivs om. Förslag av agenten 2026-12-22 | Pågår 2026-12-22 (claude/trusting-franklin-4z4ny4) |
 | D-330 | Skärmgenomgång i alla lägen: bilder av varje läge i många situationer och skärmstorlekar, med automatisk kontroll av text som ligger på text, text utanför skärmen och läsbarhet, och prestandan mätt på efterliknade telefoner. Bygger vidare på D-321. Förslag av agenten 2026-12-22 | Ej påbörjad |
@@ -193,7 +193,7 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
-| D-365 | Storyns reservtexter lovar mer än spelet gör: "möter er i fristaden" är inte byggt (R-1214 är bara förslag), fast ett steg vid en stängd bas ändå blir klart när man dockar, och "målet dyker upp i ett system bredvid" stämmer inte, eftersom spelet lägger ut det på samma ställe igen. Fråga ST3. Funnen i storygenomgången D-329 2026-12-22 | Ej påbörjad |
+| D-365 | Storyns reservtexter lovar mer än spelet gör: "möter er i fristaden" är inte byggt (R-1214 är bara förslag), fast ett steg vid en stängd bas ändå blir klart när man dockar, och "målet dyker upp i ett system bredvid" stämmer inte, eftersom spelet lägger ut det på samma ställe igen. Besked ST3. Funnen i storygenomgången D-329 2026-12-22 | Ej påbörjad |
 | D-367 | Storyns premisser kryssaren och signalen är fortfarande utkast, med tre skyldiga och två sätt var mot konvojens fyra och tre. Skriv ut dem som konvojen, så att alla tre premisserna ger lika mycket variation. Funnen i storygenomgången D-329 2026-12-22 | Ej påbörjad |
 | F-241 | Rörliga varupriser, så att man inte blir rik på att köra samma handelsrutt fram och tillbaka. Användaren 2026-11-16 (R-1144). Hör ihop med F-068 | Ej påbörjad |
 | F-224 | Sparade spel som följer med uppdateringar: varje ändring av spelets form får en liten omvandling, och ett gammalt sparat spel går igenom omvandlingarna i tur och ordning fram till den senaste formen, i stället för att nekas. Spel sparade före den första omvandlingen nekas som i dag. Användaren 2026-11-16: blir aktuellt först när uppdrag och story finns att testa | Ej påbörjad |
