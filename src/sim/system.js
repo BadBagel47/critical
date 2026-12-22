@@ -23,7 +23,8 @@ function stepStar(state, dt) {
   ship.heat = heat;
   if (heat <= 0) return;
   const dmg = B.STAR_DPS * heat * heat * dt;
-  const absorbed = Math.min(ship.shield, dmg);
+  // A shield that is switched off takes nothing (R-1129, B-356).
+  const absorbed = ship.shieldOn ? Math.min(ship.shield, dmg) : 0;
   ship.shield -= absorbed;
   if (dmg > absorbed) damageShip(state, (dmg - absorbed) * B.STAR_HULL, null);
 }

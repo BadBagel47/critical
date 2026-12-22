@@ -79,6 +79,8 @@ export function layRocks(s, radius, dense = 1) {
 
 // A shot or a blast hits a rock. One that breaks leaves smaller pieces, down to nothing.
 export function hurtRock(state, rock, dmg) {
+  // A rock already broken this step takes no more shots: it breaks, and pays its ore, once (B-341).
+  if (rock.hp <= 0) return;
   rock.hp -= dmg;
   if (rock.hp > 0) return;
   removeThing(state, rock);

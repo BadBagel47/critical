@@ -6,6 +6,7 @@ import { addThing, thingsOf, mapInfo } from './things.js';
 import { dist, forward, headingTo } from './util.js';
 import { learn } from './intel.js';
 import { has } from './upgrades.js';
+import { CREW, enemies } from './sides.js';
 
 // `scanned` is set once the system has been scanned, and the map then shows its asteroid fields too.
 export function createMap() {
@@ -145,7 +146,11 @@ function stepProbes(state, dt) {
 function stepBuoys(state, dt) {
   const buoys = thingsOf(state, 'buoy');
   for (const b of buoys) {
-    for (const v of state.vessels) if (dist(b.x, b.y, v.x, v.y) < B.BUOY_DANGER) b.hp -= B.BUOY_DRAIN * dt;
+    for (const v of state.vessels) {
+      // Only those hostile to the crew: a passing freighter or patrol leaves it be (B-342).
+      if (!enemies(state, v.side, CREW)) continue;
+      if (dist(b.x, b.y, v.x, v.y) < B.BUOY_DANGER) b.hp -= B.BUOY_DRAIN * dt;
+    }
   }
   const lost = buoys.filter((b) => b.hp <= 0);
   for (const b of lost) {

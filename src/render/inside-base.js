@@ -1062,8 +1062,9 @@ function mark(it, deck) {
   return c;
 }
 
-// The pictures of the floors of each base, made when a floor is first seen.
-const made = keeper();
+// The pictures of the floors of each base, made when a floor is first seen: those of the last few bases only, as each
+// floor is a big picture (B-358).
+const made = keeper(3);
 
 // Lay down the picture of a floor of a base.
 export function drawBaseDeck(ctx, it, deck) {

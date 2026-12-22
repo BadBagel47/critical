@@ -269,3 +269,15 @@ test('B-338: a page made host before it has the game goes on from the game the r
   assert.equal(o.table.b, 1, 'with a place of its own');
   assert.ok(game.state.players.some((p) => p.name === 'BO'));
 });
+
+test('B-352: a guest on another build of the game is told to reload, and does not play out of step', () => {
+  const game = { state: createState(1), view: { playerId: 0 } };
+  let ended = false;
+  const o = createOnline(game, { stepped() {}, ended: () => (ended = true), play() {} });
+  const room = fakeRoom('b');
+  o.attach(room, 'guest');
+  o.build = 'aaa';
+  room.emit('message', { from: 'a', data: { t: 'full', tick: 1, state: null, table: { a: 0, b: 1 }, build: 'bbb' } });
+  assert.ok(ended);
+  assert.ok(o.lines.some((l) => /RELOAD THE PAGE/.test(l.text)));
+});

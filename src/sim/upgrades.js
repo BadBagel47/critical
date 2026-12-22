@@ -454,6 +454,12 @@ export function removePart(state, id) {
   const ship = state.ship;
   if (kindOf(id) !== 'part' || !has(ship, id)) return false;
   ship.owned[id] = owned(ship, id);
+  // Darts out when their bay is taken out come back into it, rather than stay in space with nowhere to go (B-356).
+  if (id === 'bay') {
+    ship.dartStock += state.darts.length;
+    state.darts = [];
+    ship.dartsOut = false;
+  }
   // Put in again, it gives nothing new, only what it held (KG3).
   (ship.kept ||= {})[id] = {
     n: id === 'rockets' ? ship.rockets : id === 'bay' ? ship.dartStock : 0,

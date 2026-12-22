@@ -155,12 +155,16 @@ function save(slot) {
   refreshSaves();
   if (slot !== AUTO) game.view.menu.note = ok ? 'SAVED' : 'THE BROWSER HAS NO ROOM FOR THE SAVE';
   else if (ok) toast(game.view, game.state, 'GAME SAVED', COL.dim, 2);
+  // Hardcore has no other save: a save that fails is told (B-357).
+  else toast(game.view, game.state, 'COULD NOT SAVE  ·  THE BROWSER HAS NO ROOM', COL.ochre[2], 4);
   return ok;
 }
 
 // A save file is the same text as a save in the browser, so that it can be moved to another computer.
 function exportGame() {
-  const text = JSON.stringify(packSave(game.state, Date.now()));
+  // Online, a guest draws a guess of the game; what is written is the real one, as in save (B-357).
+  const real = (game.online && game.online.confirmed) || game.state;
+  const text = JSON.stringify(packSave(real, Date.now()));
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   link.download = `critical-st8-${new Date().toISOString().slice(0, 10)}.json`;
@@ -362,7 +366,8 @@ let acc = 0;
 function runOnline(dt) {
   const { view } = game;
   acc += dt;
-  if (acc < STEP && (keys.pressed.size || keys.mouse.clicked || keys.mouse.rightClicked)) acc = STEP;
+  if (acc < STEP && (keys.pressed.size || keys.mouse.clicked || keys.mouse.rightClicked || keys.mouse.wheel))
+    acc = STEP;
   const inputs = [];
   while (acc >= STEP) {
     inputs.push(inputs.length ? heldInput() : playerInput(game));
@@ -405,7 +410,8 @@ function runGame(dt) {
   const { state, view } = game;
   acc += dt;
   // A key press or click must never be lost, so a frame that carries one always runs a step.
-  if (acc < STEP && (keys.pressed.size || keys.mouse.clicked || keys.mouse.rightClicked)) acc = STEP;
+  if (acc < STEP && (keys.pressed.size || keys.mouse.clicked || keys.mouse.rightClicked || keys.mouse.wheel))
+    acc = STEP;
   let first = true;
   while (acc >= STEP) {
     smoother.remember(moversNow());

@@ -5,6 +5,7 @@ import { createState } from '../src/sim/state.js';
 import { createView, playerInput } from '../src/screens.js';
 import { withWreck } from './helpers.js';
 import { thingsOf } from '../src/sim/things.js';
+import { createInterior } from '../src/sim/boarding.js';
 
 function keysFor(codes = []) {
   const on = new Set(codes);
@@ -29,5 +30,26 @@ test('B-337: E closes the stores, also docked, so CLOSE on a touch screen and B 
     const out = playerInput(game);
     assert.equal(view.panel, null, 'the stores are closed');
     assert.ok(!out.board, 'and nobody goes aboard with the same press');
+  }
+});
+
+test('B-350: closing the boarding radar with E or Escape neither boards nor pauses', async () => {
+  const { viewKeys } = await import('../src/screens.js');
+  const { radarPlace } = await import('../src/render/radar.js');
+  for (const code of ['KeyE', 'Escape']) {
+    const s = withWreck(createState(1));
+    const wreck = thingsOf(s, 'wreck')[0];
+    s.ship.docked = wreck.id;
+    wreck.interior = createInterior(s, wreck);
+    const view = createView({ mouse: { x: 0, y: 0 } });
+    Object.assign(view, { started: true, storySeen: 0, panel: 'radar' });
+    const keys = keysFor([code]);
+    keys.hit = (...c) => c.some((x) => keys.pressed.has(x));
+    const game = { state: s, view, keys, assets: { font: fakeFont }, actions: {} };
+    assert.ok(radarPlace(s), 'docked at a wreck, there is a radar to close');
+    viewKeys(game, 'radar');
+    assert.equal(view.panel, null, `${code} closes the radar`);
+    const out = playerInput(game);
+    assert.ok(!out.board && !out.pause, `and ${code} does nothing more`);
   }
 });
