@@ -2053,7 +2053,7 @@ test('R-698: a guard that is taken down is gone for the rest of the boarding, bu
   assert.equal(it.mood, 'alarm', 'found by another guard, it gives the crew away');
 });
 
-test('R-699: the tranq gun has six darts each boarding', () => {
+test('R-699: the tranq gun has six darts each docking', () => {
   const s = withTranq(quiet());
   const st = turnHostile(s, stations(s)[0]);
   s.ship.y = st.y + 2000;
@@ -2070,14 +2070,14 @@ test('R-699: the tranq gun has six darts each boarding', () => {
     shoot(s, av, { x: av.x + 40, y: av.y });
   }
   assert.equal(av.darts, 0, 'six and no more');
-  // Out through the airlock and in again: a new boarding, six new darts.
+  // Out through the airlock and in again on the same docking: what was left, and no new darts (RB9).
   Object.assign(av, { x: it.entry.x, y: it.entry.y });
   run(s, { away: { 0: { usePressed: true } } }, 2);
   assert.equal(s.players[0].inside, null);
   s.players[0].tele = 0;
   s.players[0].post = 'captain';
   for (let i = 0; i < 60 && s.players[0].inside === null; i++) step(s, { system: { board: [0] } }, DT);
-  assert.equal(st.interior.avatars[0].darts, 6);
+  assert.equal(st.interior.avatars[0].darts, 0);
 });
 
 test('R-700: a key changes between the tranq gun and the rifle', () => {

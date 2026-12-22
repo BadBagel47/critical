@@ -258,14 +258,15 @@ test('R-321: at a station of no faction the standing is that station’s own', (
   for (const f of Object.keys(FACTIONS)) assert.equal(s.standing[f], factions[f], 'the factions do not mind');
 });
 
-test('R-322 R-329: pirates stand on their own, outside the factions, and fight everyone', () => {
+test('R-322 R-329: pirates stand on their own, outside the factions, and fight everyone but bounty hunters', () => {
   const s = quiet();
   assert.equal(isFaction(PIRATE), false);
   assert.ok(!(PIRATE in s.standing), 'there is no standing with the pirates');
   changeStanding(s, PIRATE, 50);
   assert.ok(!(PIRATE in s.standing), 'and none to be had');
-  for (const other of [CREW, 'charter', 'wardens', 'drifters', freePost(s).side, HUNTER])
+  for (const other of [CREW, 'charter', 'wardens', 'drifters', freePost(s).side])
     assert.ok(enemies(s, PIRATE, other), `pirates fight ${other}`);
+  assert.ok(!enemies(s, PIRATE, HUNTER), 'and leave the bounty hunters be (R-711)');
   assert.equal(moodOf(s, PIRATE), 'hostile');
 });
 

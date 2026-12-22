@@ -199,6 +199,7 @@ Testbyggen sedan 2026-11-20 (användaren, DV1–DV3, projektregel i AGENTS.md):
 
 - Besked 2026-12-22 (KG1, KG5): laddas en sparning från ett nätverksspel ensam räknas de andra som borta, så att deras poster blir fria, och de får tillbaka sina platser när de ansluter (B-339). Ett räddningsuppdrag vars vrak sprängs misslyckas med ett meddelande, och platsen blir ledig (B-346).
 - Besked 2026-12-22 (KG4): sluter en station fred medan någon är inne kommer de som är inne hem till skeppet med det de bär, som när man teleporteras ut (B-345).
+- Besked 2026-12-22 (RB1–RB9, "Kör regelboken rek"): gamla regeltexter skrivs om efter det byggda spelet med datum och hänvisning; en fientlig bas har larm på sina stegdörrar och på tre rumsdörrar med byte; prisjägare slåss bara mot besättningen och piraterna lämnar dem i fred; prissumma från en fri station bara vid övertagande; R-622 ersatt av R-186; tre knappar för Captain dockad vid ett vrak med någon ombord; nödanropens tider och disk-rummens placering som i spelet; bordarnas granater, flares, pilar och vaktrobot gäller per dockning.
 - Besked 2026-12-22 (KG2): ett utslaget skepp som besättningen lagar kommer tillbaka med halva skrovet och lagas sedan vidare över tid upp till fullt (B-343, R-1288). Besked KG10 samma dag: resten lagas i samma takt, helt efter ungefär 90 sekunder till, och lagningen står still medan skeppet tar skada.
 
 - Röster (2026-12-22, RD1, D-325): alla röster är rena, utan radioljud; spelet lägger själv på radioljudet när någon talar över radion.
@@ -349,7 +350,7 @@ Faktioner, stationsförsvar och trafik, agentens val som användaren inte har se
 - Dockningsskölden är 40, och 90 med uppgraderingen Docking Field (150 krediter, en system slot). Den laddas på fyra sekunder och försvinner när skeppet lägger ut.
 - Trafik: ett nytt skepp eller en patrull var tjugonde till fyrtiofemte sekund, högst fem samtidigt, två av tre är fraktskepp. Fraktskepp besöker en eller två stationer i 12 till 25 sekunder var. Patruller är två skepp som går en runda förbi stationerna. Ingen trafik kommer till en sektor där piraterna har alla stationer.
 - Pirater jagar närmaste fiende inom sikt och annars fregatten. Darts skjuter bara på fiender.
-- Sparningar gjorda före den senaste ändringen av spelets tillstånd går inte att läsa in (`SAVE_VERSION` är 5).
+- Sparningar gjorda före den senaste ändringen av spelets tillstånd går inte att läsa in (`SAVE_VERSION` i src/saves.js).
 - Strider som andra har del i (F-129, byggt 2026-11-14, agentens siffror):
   - Den första träffen på någon som inte är fiende ger en varning. En träff till inom en halv minut startar en strid: sidans skepp och stationens kanoner här behandlar besättningen som fiende, och stationen släpper inte in någon. Skott som redan var på väg när varningen kom räknas inte.
   - Striden lägger sig 25 sekunder efter besättningens sista skott. Den gäller bara i sektorn och är skild från anseendet, som fortsätter sjunka för varje träff.

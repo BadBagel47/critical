@@ -56,6 +56,8 @@ export function rivalHere(state, side) {
 // system the two factions that fight over it are enemies.
 export function enemies(state, a, b) {
   if (a === b) return false;
+  // Bounty hunters are after the crew and nobody else, and the pirates leave them be (R-711, RB3).
+  if ((a === HUNTER && b === PIRATE) || (a === PIRATE && b === HUNTER)) return false;
   if (a === PIRATE || b === PIRATE) return true;
   if (a === CREW) return moodOf(state, b) === 'hostile' || isAngry(state, b);
   if (b === CREW) return moodOf(state, a) === 'hostile' || isAngry(state, a);
