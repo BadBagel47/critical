@@ -24,7 +24,7 @@ import {
 } from './sides.js';
 import { addThing, thingsOf, findThing } from './things.js';
 import { currentSector, createWreck } from './sectors.js';
-import { knockedOut, knockOut } from './hulks.js';
+import { knockedOut, knockOut, mendVessel } from './hulks.js';
 import { forward, headingTo, angleDiff, toWorld, dist, rand, randRange, TAU, clamp } from './util.js';
 
 export const classOf = (v) => SHIPS[v.kind];
@@ -113,6 +113,7 @@ export function hurtVessel(state, v, dmg, by = CREW, ion = false) {
   const left = ion ? Math.max(0, dmg - absorbed / B.ION_SHIELD) : dmg - absorbed;
   v.hp -= ion ? left * B.ION_HULL : left;
   if (ion) v.ion = (v.ion || 0) + left;
+  if (v.mending) v.mendPause = B.MEND_PAUSE;
   const c = SHIPS[v.kind];
   const crew = by === CREW;
   // Shooting at someone who is not an enemy costs their good will. They fight back, or run if they cannot.
@@ -427,6 +428,7 @@ export function stepVessels(state, dt) {
   for (const v of state.vessels) {
     const c = SHIPS[v.kind];
     v.cool -= dt;
+    mendVessel(v, dt);
     const trouble = troubleFor(state, v, c);
     if (trouble) fleeFrom(state, v, trouble);
     // A ship that can fight goes for its target. Without one, or without guns, it gets on with its errand.

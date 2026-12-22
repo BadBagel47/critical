@@ -158,7 +158,7 @@ export function jobOrders(state, st, orders) {
   for (const o of orders || []) if (o.take !== undefined) takeJob(state, st, o.take);
 }
 
-function finish(state, job, ok) {
+function finish(state, job, ok, why = 'time') {
   const jobs = state.jobs;
   jobs.taken = jobs.taken.filter((j) => j !== job);
   if (ok) {
@@ -168,7 +168,7 @@ function finish(state, job, ok) {
     state.events.push({ type: 'jobDone', id: job.id, kind: job.kind, pay: job.pay });
   } else {
     changeStanding(state, job.side, -B.JOBS.standing.failed);
-    state.events.push({ type: 'jobFailed', id: job.id, kind: job.kind });
+    state.events.push({ type: 'jobFailed', id: job.id, kind: job.kind, why });
   }
 }
 
@@ -228,6 +228,11 @@ export function stepJobs(state) {
     // first boarded, and the job is done when the survivor is carried home.
     putOut(state, job);
     const wreck = findThing(state, job.spawned);
+    // The wreck is gone, blown up with the survivor in it: the job has failed, and its place is free (KG5, B-346).
+    if (!wreck && !job.home) {
+      finish(state, job, false, 'wreck');
+      continue;
+    }
     const it = wreck && wreck.interior;
     if (it && !job.placed) {
       const room = it.rooms[it.deep >= 0 ? it.deep : it.vault] || it.rooms[0];

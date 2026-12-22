@@ -48,7 +48,7 @@ const NOT_READY = {
 const TOAST = {
   jobTaken: () => ['JOB TAKEN  ·  SEE THE LOG  ·  L', LOOT],
   jobDone: (e) => [`JOB DONE  ·  +${e.pay} CREDITS`, GOOD],
-  jobFailed: () => ['JOB FAILED  ·  OUT OF TIME', BAD],
+  jobFailed: (e) => [e.why === 'wreck' ? 'JOB FAILED  ·  THE WRECK IS GONE' : 'JOB FAILED  ·  OUT OF TIME', BAD],
   // BOARDING already stands at the top left (TX23, D-321).
   boarded: () => null,
   teleported: () => ['TELEPORTED HOME  ·  TELEPORTER CHARGING', BAD],

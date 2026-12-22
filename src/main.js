@@ -30,7 +30,7 @@ import { tryBoard } from './sim/boarding.js';
 import { step, stepPlayers } from './sim/step.js';
 import { summon } from './sim/testing.js';
 import { findThing, thingsOf } from './sim/things.js';
-import { holderOf, playerById } from './sim/players.js';
+import { holderOf, playerById, takeUpAlone } from './sim/players.js';
 import { resetEffects, updateEffects, updateInside } from './render/effects.js';
 import { pressActions } from './render/actions.js';
 import { label } from './render/draw.js';
@@ -125,13 +125,26 @@ function play(state) {
   keys.endFrame();
 }
 
+// A saved game put on the screen by one player: they are the player of that name in it, or the first, and the others
+// are away until they come back online, so that their posts are free (KG1, KG7, B-339, B-348).
+function playSaved(state, name = storedName()) {
+  play(state);
+  game.view.playerId = takeUpAlone(state, name).id;
+}
+// Online, the game is the room's: a guest cannot change it, and the host leaves the room first (KG6, B-347).
+const inRoom = () => !!(game.online && game.online.active());
+
 function load(slot) {
+  if (inRoom()) {
+    game.view.menu.note = 'LEAVE THE ROOM FIRST';
+    return;
+  }
   const save = readSlot(game.storage, slot);
   if (!save) {
     game.view.menu.note = 'THAT SAVE COULD NOT BE READ';
     return;
   }
-  play(save.state);
+  playSaved(save.state);
   toast(game.view, game.state, 'GAME LOADED', COL.acid[2]);
 }
 
@@ -165,8 +178,9 @@ picker.addEventListener('change', async () => {
   if (!file) return;
   const { save: found, error } = parseSave(await file.text());
   if (error) game.view.menu.note = error;
+  else if (inRoom()) game.view.menu.note = 'LEAVE THE ROOM FIRST';
   else {
-    play(found.state);
+    playSaved(found.state);
     toast(game.view, game.state, 'GAME LOADED FROM THE FILE', COL.acid[2]);
   }
 });
@@ -217,7 +231,7 @@ async function hostOnline(fromSave) {
     const latest = latestSlot(game.saves);
     const save = latest && readSlot(game.storage, latest);
     if (!save) return tell('NO SAVED GAME', 'START A NEW GAME ONLINE INSTEAD.');
-    play(save.state);
+    playSaved(save.state, name);
   } else play(createState(newSeed(), { size: game.view.menu.size, computer: { ...game.view.menu.computer } }));
   const me = playerById(game.state, game.view.playerId);
   if (me) me.name = name;
@@ -311,6 +325,7 @@ function planAfterLoss() {
     refreshSaves();
     return { line: 'HARDCORE  ·  THIS RUN IS OVER  ·  PRESS R OR CLICK FOR THE TITLE SCREEN', go: game.actions.quit };
   }
+  if (inRoom()) return { line: 'THE SHIP IS LOST  ·  O FOR THE MENU TO LEAVE THE ROOM', go: () => {} };
   const latest = latestSlot(game.saves);
   if (latest) return { line: 'PRESS R OR CLICK TO LOAD THE LAST SAVE', go: () => load(latest) };
   const computer = state.computer ? { ...state.computer.allowed } : undefined;

@@ -71,6 +71,16 @@ export function dropPlayer(state, id) {
   return true;
 }
 
+// A saved game taken up by one player: they are the player of that name in it, or the first, and the others are
+// away until they come back online, so that their posts are free (KG1, KG7, B-339, B-348). Their player is returned.
+export function takeUpAlone(state, name) {
+  const me = (name && state.players.find((p) => p.name === name)) || state.players[0];
+  if (isAway(me)) backPlayer(state, me.id);
+  for (const p of state.players) if (p !== me) dropPlayer(state, p.id);
+  state.events = [];
+  return me;
+}
+
 // Back again: the same post as before if it is still free, or another free one. Inside, the boarder goes on.
 export function backPlayer(state, id) {
   const player = playerById(state, id);

@@ -254,6 +254,12 @@ export function vaultKeeper(it) {
 }
 
 // The ship is leaving: everyone still inside is teleported home, at the usual cost.
+// Out of a place that is about to be made anew, home with everything carried, as through the airlock (KG4).
+export function homeWithAll(state, it, av) {
+  deposit(state, av);
+  leave(state, it, av, false);
+}
+
 export function teleportAllHome(state, targetId) {
   const target = findDock(state, targetId);
   if (!target || !target.interior) return 0;

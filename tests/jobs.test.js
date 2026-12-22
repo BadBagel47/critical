@@ -162,3 +162,17 @@ test('R-1255: a faction that has shut its bases to the crew gives jobs on free b
   }
   assert.fail('no free base that trades in the first systems');
 });
+
+test('R-1302: a rescue whose wreck is gone has failed, with its own message, and frees its place', () => {
+  const { s, st } = atBar(4);
+  const job = offerOf(s, st, 'rescue');
+  takeJob(s, st, job.id);
+  go(s, job.to.sector);
+  stepJobs(s);
+  const wreck = thingsOf(s, 'wreck').find((w) => w.job === job.id);
+  s.things = s.things.filter((t) => t !== wreck); // blown up, its reactor (R-533)
+  s.events = [];
+  stepJobs(s);
+  assert.ok(!s.jobs.taken.some((j) => j.id === job.id), 'no longer held');
+  assert.ok(s.events.some((e) => e.type === 'jobFailed' && e.why === 'wreck'));
+});

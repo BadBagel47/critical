@@ -15,7 +15,7 @@ import { rect, label, bar } from './draw.js';
 import { drawMiniMap } from './map.js';
 import { drawEngineerStrip } from './engineer.js';
 import { RISK } from './looks.js';
-import { drawTargets, drawCourse, drawMarks, surgeLine } from './instruments.js';
+import { drawTargets, drawCourse, drawMarks, surgeLine, targetsRect } from './instruments.js';
 import { shownPurse, ROLE_NAME } from '../sim/purses.js';
 
 const fmtTime = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
@@ -261,11 +261,18 @@ export function sensorLines(state) {
   return lines;
 }
 // Where the status at the top right lies over the play area (D-321): the mini map and the sensor strip.
-export function statusKeepOut(state, font) {
+// The Gunner's targets go under the sensor lines, never over them (KG8, B-353).
+const targetsTop = (state) => {
+  const n = sensorLines(state).slice(0, 4).length;
+  return n ? 118 + n * 12 + 10 : 122;
+};
+export function statusKeepOut(state, font, post = null) {
   const lines = sensorLines(state).slice(0, 4);
   const wide = Math.max(0, ...lines.map((l) => font.width(l.text)));
   const out = [{ x: VIEW_W - 74, y: 40, w: 74, h: 70 }];
   if (lines.length) out.push({ x: VIEW_W - 12 - wide, y: 118, w: wide + 12, h: lines.length * 12 + 6 });
+  const targets = post === 'gunner' && targetsRect(state, targetsTop(state));
+  if (targets) out.push(targets);
   return out;
 }
 function drawSensors(ctx, font, state) {
@@ -374,7 +381,7 @@ export function drawHud(ctx, state, view, assets, dock) {
     drawCaptainPanel(ctx, font, state);
     drawCourse(ctx, font, state, view, view.cam);
   } else if (me.post === 'gunner') {
-    drawTargets(ctx, font, state, view.cam);
+    drawTargets(ctx, font, state, view.cam, targetsTop(state));
     drawGunnerPanel(ctx, font, state, view);
   } else if (me.post === 'engineer') {
     drawEngineerStrip(ctx, font, state, view);

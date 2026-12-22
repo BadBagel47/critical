@@ -144,13 +144,21 @@ const PAGES = {
       const state = game.state;
       // A hardcore run is saved only by the game itself, and cannot be copied to a file and brought back.
       const hard = state.hardcore ? 'NOT IN HARDCORE' : null;
+      // Online, the game is the room's: loading waits until the room is left (KG6).
+      const room = game.online && game.online.active() ? 'LEAVE THE ROOM FIRST' : null;
       const noSave =
         noStorage(game) || (state.over ? 'THE SHIP IS LOST' : null) || (hard && 'HARDCORE SAVES ITSELF WHEN YOU DOCK');
       const quit = 'THE GAME IS LEFT AS IT WAS LAST SAVED  ·  CHOOSE AGAIN TO QUIT';
       return [
         { id: 'resume', label: 'BACK TO THE GAME', run: a.closeMenu },
         { id: 'save', label: 'SAVE GAME', right: noSave, off: !!noSave, run: () => openPage(game, 'save') },
-        { id: 'load', label: 'LOAD GAME', right: hard, off: !!hard, run: () => openPage(game, 'load') },
+        {
+          id: 'load',
+          label: 'LOAD GAME',
+          right: hard || room,
+          off: !!(hard || room),
+          run: () => openPage(game, 'load'),
+        },
         { id: 'sound', label: 'SOUND', run: () => openPage(game, 'sound') },
         { id: 'export', label: 'EXPORT THIS GAME TO A FILE', right: hard, off: !!hard, run: a.exportGame },
         // Online (F-040): the invitation, a pause for everyone by vote (R-1250), and leaving the room.

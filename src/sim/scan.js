@@ -69,6 +69,14 @@ function keepUp(v, ship, dt) {
   v.y += v.vy * dt;
 }
 
+// A jump away while a patrol scans the ship is flight like any other (KG9, B-354, R-1261): a little standing lost.
+export function jumpedFromScan(state) {
+  if (!state.scan) return;
+  changeStanding(state, WARDENS, -B.SCAN.fled);
+  state.scan = null;
+  state.events.push({ type: 'scanFled' });
+}
+
 // `orders` is { [player id]: { a, b } }: how each player turns the dials this step, from -1 to 1 for a key held, or
 // more for a click on the panel. Only the player whose turn it is (scannerOf) counts.
 export function stepScan(state, orders, dt) {

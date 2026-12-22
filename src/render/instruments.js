@@ -28,11 +28,16 @@ export function targetsOf(state) {
     .sort((a, b) => b.danger - a.danger);
 }
 const ROWS = 4;
-export function drawTargets(ctx, font, state, cam) {
+// Where the Gunner's list of targets lies, under the sensor lines at `top` (KG8, B-353), or null with none.
+export function targetsRect(state, top) {
+  const n = targetsOf(state).length;
+  return n ? { x: VIEW_W - 128, y: top, w: 120, h: 14 + Math.min(ROWS, n) * 11 } : null;
+}
+export function drawTargets(ctx, font, state, cam, top = 122) {
   const list = targetsOf(state);
   if (!list.length) return;
   const x = VIEW_W - 128,
-    y = 122;
+    y = top;
   rect(ctx, x, y, 120, 14 + Math.min(ROWS, list.length) * 11, COL.panel, COL.line);
   font.draw(ctx, 'TARGETS', x + 4, y + 3, COL.dim);
   if (list.length > ROWS) font.draw(ctx, '+' + (list.length - ROWS), x + 116, y + 3, COL.dim, { align: 'r' });

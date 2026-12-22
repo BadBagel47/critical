@@ -62,3 +62,23 @@ test('R-1298: rows of keys and texts the owner took away are not drawn; the keys
   ])
     assert.ok(help.includes(key), 'in the help: ' + key);
 });
+
+test("R-1307: the Warden scan box lies under the comms panel, and the Gunner's targets under the sensor lines", async () => {
+  const { scanRect } = await import('../src/render/scan.js');
+  const { COMMS } = await import('../src/render/comms.js');
+  const { statusKeepOut } = await import('../src/render/hud.js');
+  const { createState } = await import('../src/sim/state.js');
+  const { makeVessel } = await import('../src/sim/vessels.js');
+  const meet = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const s = createState(1);
+  s.scan = { by: 1, left: 8, hidden: false };
+  assert.ok(!meet(scanRect(s), COMMS), 'the scan box is clear of the comms panel at its biggest');
+  // A bounty on the crew puts lines in the sensor strip; a pirate close by puts a row in the targets.
+  s.bounty = { amount: 300, hunters: 0 };
+  s.vessels.push(makeVessel(s, 'gunboat', s.ship.x + 100, s.ship.y, 'pirate'));
+  const font = { width: (t) => String(t).length * 6 };
+  const rects = statusKeepOut(s, font, 'gunner');
+  assert.equal(rects.length, 3, 'the minimap, the sensor lines and the targets are all kept clear');
+  const [, sensors, targets] = rects;
+  assert.ok(!meet(sensors, targets), 'the targets are under the sensor lines');
+});
