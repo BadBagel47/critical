@@ -1,6 +1,6 @@
 # HANDOFF
 
-Rules version: v1.14
+Rules version: v1.18
 Inventory: 2026-11-14
 Project language: English (all text in the game and README)
 
@@ -472,6 +472,7 @@ Grafik
 - 2026-11-17: Anpassat till agentregler v1.11: kortare rapporter, val som knappar, och frågor med rekommendation under varje grupp i körförslaget. Frågorna har fasta etiketter enligt projektregeln om frågeserier, så de byter inte namn när grupperna får nya bokstäver. Verktyget för backloggen klarar frågorna (F-273).
 - 2026-11-17: Anpassat till agentregler v1.12: verktyget för backloggen skriver vilken gren som påbörjat något ("Pågår datum (gren)"), ID från network-kit skrivs med repots namn framför, och körförslaget börjar med vad ordningen bygger på och säger när en grupp bygger på en annan. Frågorna behåller sina fasta etiketter enligt projektregeln, vilket reglerna tillåter.
 - 2026-11-19: Anpassat till agentregler v1.14 (v1.13 och v1.14): reglerna är kortare och uppdelade (SETUP.md, WEB.md) med samma innebörd. `auto-merge.yml` har redan mallens kö (concurrency) på sitt merge-steg, och projektets tillägg med tester före merge är tillåtet enligt v1.14. Gamla grenar som redan är helt sammanslagna med main ska tas bort vid sessionens start, men sessionen fick inte ta bort grenar (2026-11-19). 41 sådana grenar finns. Webbgrunderna i WEB.md ligger under Pending adaptation och väntar på användarens ja.
+- 2026-12-22: Anpassat till agentregler v1.18 (v1.15 till v1.18). Säkerhetsinställningarna kontrollerade: Dependabot, hemlighetsskanning med spärr vid push och CodeQL är på, inga öppna Dependabot-larm. Kodskanningens larm kan inte läsas från sessionen (B-320 är känt). CLAUDE.md pekar på AGENTS.md, eftersom Claude Code inte läser AGENTS.md av sig själv. Gemensam infrastruktur sköts redan av trythis-infra. Hjälpagenter används bara för stora delar som går att göra var för sig.
 - 2026-11-16: Sessionen fick inte starta en server i bakgrunden (`npm run serve`). Provkörningen i webbläsaren och skärmbilderna kördes i stället med ett litet skript som startar en server i samma process och stänger den när testet är klart.
 
 ## Engångsåtgärder
