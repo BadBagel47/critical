@@ -10,35 +10,34 @@ Prioriterat för: användarens egen ordning, efter att fynden från D-326 och D-
 Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går att prova, sedan butiken och uppgraderingarna, och först därefter ekonomins värden, eftersom priser kan sättas först när det finns saker att köpa. Ändrat igen 2026-11-16 (användaren): butiken först, sedan uppdragen. Butiken och standardbasen är byggda, så uppdragen är nästa. Användaren 2026-11-17: först uppdragsstrukturen och en uppdragstestare, sedan uppdragen och storyn (A). Strukturen och testaren är klara 2026-11-17 (D-274, F-275), och D-274 väntar på att användaren läser storys i testaren. Frågorna under varje grupp har fasta etiketter efter projektregeln om frågeserier, så de byter inte namn när grupperna får nya bokstäver (agentregler v1.10). Priserna i butiken är preliminära tills uppdragen finns, eftersom uppdragen blir den stora inkomsten och priserna sätts efter den.
 
 
-**A** – strong model, high level – Fel från ekonomisimuleringen
-- B-368 – Prisjägaruppdrag går att klara också när målet slås ut i stället för att sprängas
-- B-369 – Stationers kanontorn går att skjuta sönder ett och ett
+**A** – strong model, high level – Ekonomin enligt det nya förslaget – väntar på svar
+- D-371 – Bygger förslagen i det omskrivna förslaget om ekonomin, i den ordning det föreslår, och mäter med simuleringen efter varje steg
+- Fråga EV1: Ett nytt mål för ekonomin: starten som nu, något värt att köpa var 10–15:e minut och minst hälften av pengarna använda efter 90 minuter, och förra versionens dubbla priser dras tillbaka? Rekommendation: ja.
+- Fråga EV2: Dyrare högre nivåer (2,5 och 5 gånger priset) och eget varv på en egen bas för 2 000–3 000? Rekommendation: ja, som ram, och vad nivåerna gör bestäms med F-050.
+- Fråga EV3: Bränsle, lagning och raketer kostar 1, 1,5, 2 och 3 gånger priset på farlighet 0–3? Rekommendation: ja.
+- Fråga EV4: Belöningar som växer 25 % per farlighetsnivå, med en Fighter som börjar på 15 i de lugnaste systemen? Rekommendation: ja, prövat i simuleringen först.
+- Fråga EV5: Ingen inkomstkälla över hälften, och inga nya belopp förrän datorbesättningarna tar uppdrag? Rekommendation: ja.
+- Fråga EV6: Målskanner, siktdator och fiendelarm tar ingen plats, och Captains skrovplats tas bort ur butiken? Rekommendation: ja.
+- Fråga EV7: En ny mätning avgör startkassan (EN3): 150 per kassa bara om besättningarna fortfarande är för fattiga vid första hoppet? Rekommendation: ja.
+- Fråga EV8: Byggs de fyra delarna som är kvar av straffen i låsspelen (D-172)? Rekommendation: ja.
 
-**B** – strong model, high level – Ekonomin efter simuleringen – väntar på svar
-- D-370 – Förslaget om ekonomin skrivs om med simuleringen som underlag, och de första ändringarna prövas i simuleringen
-- Besked EN1 (2026-12-22): enligt rekommendationen ("Kör A och B rek"). Hur får besättningen sin första förbättring före första hoppet? I simuleringen köptes noskanonen i två av tre omgångar men installerades nästan aldrig, eftersom fristaden saknar varv. Svar: den fasta kanonen går att uppgradera vid vilken handelsstation som helst, också i fristaden, som R-733 säger att den ska kunna uppgraderas billigt.
-- Besked EN2 (2026-12-22): enligt rekommendationen ("Kör A och B rek"). Ska piraterna vara snällare i de lugnaste systemen? I dag kommer tre till fyra fighters åt gången efter fem minuter, också där. Svar: högst två per våg och tre samtidigt i de lugnaste systemen, och fler först längre ut.
-- Besked EN3 (2026-12-22): enligt rekommendationen ("Kör A och B rek"). Ska fristaden ge mer pengar, eller besättningen få en startkassa? Svar: vänta, och mät igen efter EN1 och EN2.
-- Besked EN4 (2026-12-22): enligt rekommendationen ("Kör A och B rek"). Ska malm kunna säljas? I dag blir den alltid bränsle. Svar: ja, Engineer slår på och av raffinaderiet, och malm som inte raffineras säljs.
-- Besked EN5 (2026-12-22): enligt rekommendationen ("Kör A och B rek"). Ska inkomsterna jämnas ut? En fighter ger 5 krediter och ett uppdrag i snitt 734. Svar: fighter 15–20, gunboat 50–60 och uppdrag 300–800, som en första ansats som prövas i simuleringen.
-
-**C** – strong model, high level – Skärmen i alla lägen
+**B** – strong model, high level – Skärmen i alla lägen
 - D-330 – Varje läge fotograferas i många situationer och skärmstorlekar, så att överlapp och långsamma ställen hittas
 
-**D** – strong model, high level – Nätverksspelet under press
+**C** – strong model, high level – Nätverksspelet under press
 - D-331 – Flera spelare med dålig uppkoppling under lång tid, för att hitta när de kommer ur takt
 
-**E** – strong model, high level – Egna röster för spelet
+**D** – strong model, high level – Egna röster för spelet
 - D-325 – En egen röst för berättaren, varje röststil i manuset och varje faktion, gjord med ElevenLabs röstdesign, och provstoryn inspelad på nytt med dem
 - Fråga RV1: Vilka röster ska göras? Rekommendation: berättaren, kontaktens tre stilar, skurkens två, rivalens två och de fyra faktionerna, alltså tolv röster.
 - Fråga RV2: Godkänner du beskrivningarna av rösterna (de står i chatten 2026-12-22)? Röstdesignen kräver att beskrivningen är din.
 - Fråga RV3: Får rösterna läsa repliker ur spelets eget manus som provtext? Rekommendation: ja, då hörs de i sitt rätta sammanhang.
 - Besked RD1 (2026-12-22): ja, alla röster rena, och spelet lägger på radioljudet. De sju gjordes om samma dag utan radio, med tre nya förslag var.
 
-**F** – standard model, medium level – Ny kopia av network-kit – väntar på network-kit
+**E** – standard model, medium level – Ny kopia av network-kit – väntar på network-kit
 - B-320 – Hämta network-kits rättade kopia när fynden där är rättade
 
-**G** – strong model, high level – Fler skepp att möta och borda
+**F** – strong model, high level – Fler skepp att möta och borda
 - F-039 – Fler skeppsklasser som fungerar olika, för mer variation
 - F-304 – Kunna gå ombord på fler sorters skepp och platser
 - Designskiss 2026-11-28: docs/design/prototypes/ships.html, sju skepp att välja bland (D-307).
@@ -46,70 +45,70 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - Fråga TK1: Vilken design får tankfartyget? Den första såg skör ut (användaren 2026-11-28). Rekommendation: B, tankarna i en tung ram.
 - Fråga SZ1: Hur slipper fregatten vara störst nästan jämt (användaren 2026-11-28)? Rekommendation: storleksklasser, där mellanklassen ritas om till fregattens storlek, gunboaten först, och stora skepp syns oftare.
 
-**H** – strong model, high level – Varierade insidor och figurer
+**G** – strong model, high level – Varierade insidor och figurer
 - F-305 – Mer varierade inomhusmiljöer
 - F-306 – Olika utseende för varje sorts vakt och för spelarnas roller
 - Besked 2026-11-30: VI1 samma figur i rollens färg med något eget som syns ovanifrån. VI2: vraken, golv och väggar, inredningen och planlösningen känns alla likadana. VI3: en designskiss först, som artefakt.
 - Designskiss 2026-11-30: docs/design/prototypes/interiors-v2.html (D-308), med rollerna, vakterna, samma rum hos olika sidor, vad som har hänt i vraken och sorters planlösning. Väntar på att användaren tittar.
 - Synpunkter 2026-12-01, rättade i skissen samma dag (D-308): tunnan i piraternas kvarter såg ut som en röd pöl, växterna hos Charter såg ut som klot, och Drifters hängmattor syntes från sidan. Tunnan har nu kant, band, lock och skugga i rost, och växterna spetsiga blad över en kruka. Drifters hängmattor var ritade från sidan och är nu ritade uppifrån, spända mellan två stolpar.
 
-**I** – strong model, high level – Sällsynta skepp
+**H** – strong model, high level – Sällsynta skepp
 - F-070 – Lägg in Juggernauten enligt vald design, som tungt och långsamt krigsskepp på patrull hos faktioner och mycket sällan som pirat
 - F-086 – Namngivna unika skepp som dyker upp ibland, till exempel en känd pirat med prissumma
 - Fråga SS1: Hur ofta dyker Juggernauten upp? Rekommendation: högst en per omgång hos varje faktion, i de farligare systemen, och som pirat bara nära slutet.
 - Fråga SS2: Vad ger en namngiven pirat? Rekommendation: en prissumma och en unik del som loot, och en eller två sådana per omgång.
 
-**J** – strong model, high level – Värme – väntar på provspel ensam, VÄ1 och VÄ2 avvaktar
+**I** – strong model, high level – Värme – väntar på provspel ensam, VÄ1 och VÄ2 avvaktar
 - Besked 2026-11-21 (VÄ5): värmen väntar tills spelet fungerar ensam, efter provspel med skeppets dator (F-034) och Captains skott (F-291).
 - F-084 – Vapen och motorer blir varma och Engineer måste kyla, med uppgraderingar som kyler bättre, så att Engineer får mer att göra
 - Fråga VÄ1 (avvaktar, användaren 2026-12-22): Vad händer när något blir för varmt? Rekommendation: det stängs av en stund, vapnen slutar skjuta och motorerna tappar fart, men skrovet tar ingen skada.
 - Fråga VÄ2 (avvaktar, användaren 2026-12-22): Hur kyler Engineer? Rekommendation: med kraft till kylning i samma panel som kraften i dag, och med uppgraderingar som kyler bättre. En skiss först.
 
-**K** – strong model, high level – Missiler och raketer
+**J** – strong model, high level – Missiler och raketer
 - F-064 – Homing missiles som nytt vapen, raketer som släpper målet om de missar, och ammunition som köps på stationer. Båda kan träffa annat som ligger i banan
 - Besked MI1 (2026-12-12): ja, två olika delar. Missiler är snabbare och målsökande, något långsammare vid start så att de accelererar. Raketer är långsammare och går bara rakt fram.
 
-**L** – strong model, high level – Kontakt med andra skepp
+**K** – strong model, high level – Kontakt med andra skepp
 - F-082 – Anropa skepp och stationer för att be om bränsle, muta eller kräva tribut, så att Captain får en ny uppgift
 - F-083 – Skepp i nöd som ber om bränsle eller reparation, så att det händer saker som inte är strid
 - D-071 – Eskorter som hyrs på stationer mot lön och tar enkla order, så att man kan få skydd
 - Besked KO1 (2026-12-22): ja, en knapp som visar det som passar för det närmaste skeppet eller stationen (be om bränsle, kräv tribut, muta), en mindre knapp bredvid med det näst bästa, och svaret i kommunikationspanelen.
 - Besked KO2 (2026-12-12): två eskorter åt gången, så ser vi om det räcker.
 
-**M** – strong model, high level – Anomalier
+**L** – strong model, high level – Anomalier
 - F-053 – Områden i rymden som påverkar skeppet, till exempel där man flyger och skjuter långsammare eller tar skada
 - Besked AN1 och AN2 (2026-12-12): enligt rekommendation, tre sorter först, och de syns på stjärnkartan när man har varit i systemet eller har systemradar.
 
-**N** – strong model, high level – En värld som förändras
+**M** – strong model, high level – En värld som förändras
 - F-087 – Händelser som ändrar världen: en station byter ägare, priser rör sig, en sektor blir farligare
 - F-119 – Faktioner i krig med varandra, så att det spelar roll vems uppdrag man tar
 - Besked VF1 (2026-12-22): enligt rekommendation, ungefär var tionde till femtonde minut, med ett meddelande.
 - Besked VF2 (2026-12-22): enligt rekommendation, ett krig per omgång, där uppdrag för den ena sänker anseendet hos den andra.
 
-**O** – strong model, high level – Ljudeffekter
+**N** – strong model, high level – Ljudeffekter
 - F-049 – Gå igenom ljudeffekterna, lägg till de som saknas och förbättra de som finns
 - Besked LJ1 (2026-12-22): enligt rekommendation, som i dag med spelets egen ljudmotor.
 
-**P** – strong model, high level – Visuella effekter och feedback
+**O** – strong model, high level – Visuella effekter och feedback
 - F-124 – Gå igenom allt som händer i spelet och se till att skärmen svarar tydligt på det, så att spelet känns mer levande och lättare att läsa
 - F-230 – Olika stjärnor i olika system, i färg och storlek, så att varje system känns eget
 - Besked VE1 (2026-12-22): enligt rekommendation, lite mer, med ett val i menyn som stänger av skakningar och blixtar.
 
-**Q** – strong model, high level – Förslag: ekonomi och belöningar
+**P** – strong model, high level – Förslag: ekonomi och belöningar
 - D-104 – Ta fram en översikt över hur belöningar, priser, händelser och anseende hänger ihop, så att världen går att balansera
 - D-097 – Ta fram en plan över vad olika skepp lämnar efter sig och hur ofta, så att lootet blir rimligt
 - Besked EK1 (2026-12-22): ja, förslaget om ekonomin skrivs om först.
 
-**R** – strong model, high level – Svårare start och uppgraderingar som lönar sig
+**Q** – strong model, high level – Svårare start och uppgraderingar som lönar sig
 - F-050 – Justera nivåerna för vapen, sköld, motorer och engineering, så att början känns svår och uppgraderingar blir värda pengarna
 - Besked SV1 (2026-12-22): ja, nivåerna justeras efter ekonomin.
 
-**S** – strong model, high level – Handel
+**R** – strong model, high level – Handel
 - F-068 – Varor som köps och säljs hos stationer med olika priser, ett lastrum som går att bygga ut och en priskarta, så att man kan tjäna pengar på att frakta
 - Besked HA1 (2026-12-22): ja, en egen flik i butiken och en priskarta på stjärnkartan.
 - Besked HA2 (2026-12-22): ja, samma lastrum som malmen, som byggs ut.
 
-**T** – strong model, high level – Dialogporträtt (hör ihop med frågan VO4 om röster)
+**S** – strong model, high level – Dialogporträtt (hör ihop med frågan VO4 om röster)
 - F-301 – Porträtt av karaktärerna som byts efter taggar i manuset, så att dialogen får ansikten som reagerar på det som sägs
 - Besked DP1 (2026-11-27): samma stil som spelets grafik, provad på en karaktär först.
 - Besked DP2 (2026-12-22): ja, munnen rör sig, med en bild med öppen mun per uttryck.
@@ -122,7 +121,6 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
-| B-368 | Ett prisjägaruppdrag går aldrig att klara: slås det namngivna målet ut i stället för att sprängas blir det ett vrak med nytt nummer, uppdraget hittar inte sitt mål och lägger ut ett nytt med samma namn på samma ställe, om och om igen (src/sim/jobs.js putOut). En besättning fick 25 stycken på 80 sekunder och förlorade skeppet. Rättning: ett utslaget mål räknas som det namngivna, så att uppdraget blir klart när det sprängs eller besättningen besegras. Funnen i ekonomisimuleringen D-328 2026-12-22 | Pågår 2026-12-22 (claude/trusting-franklin-4z4ny4) |
 | D-325 | Egna röster för spelet med ElevenLabs nya röstdesign. Användaren 2026-12-22: "Elevenlabs har nya röstmodeller, och vi kanske borde titta på dessa till spelet. Uppgradera de vi har och göra de mer anpassade?". Läget: röstprovet (D-280) spelades redan in med den senaste talmodellen (eleven_v4), men med färdiga röster ur biblioteket. Det nya är röstdesignen (Voice Design v4), som gör en helt egen röst av en beskrivning. Spelet har i dag sju röststilar i manuset: kontakten orolig, butter eller torr, skurken kall eller hånfull, rivalen kaxig eller trött, och dessutom berättaren och faktionerna. Förslag: en egen röst per stil och en för berättaren och varje faktion, gjorda med röstdesignen, och sedan en ny inspelning av provstoryn med dem, med uttal av spelets namn inskrivna (IPA) så att Kestrel och Ibarra låter rätt. Röstdesignen ger tre förslag per röst, som du väljer bland, och kostar krediter för varje röst. Besked 2026-12-22: Kör A rek (RV1 tolv röster, RV2 beskrivningarna, RV3 repliker ur manuset). Samma dag: tolv röster gjorda med röstdesignen (eleven_ttv_v4), tre förslag var, på sidan docs/design/prototypes/voices-v2.html (testbygget /docs/design/prototypes/voices-v2), med förslagens id i voices-v2/voices.json. Väntar på att användaren väljer; sedan sparas de valda och provstoryn spelas in med dem. Valt och sparat 2026-12-22: kontakten, butter, förslag 2, kontakten, torr, förslag 3, skurken, hånfull, förslag 2, skurken, kall, förslag 2, och rivalen, kaxig, förslag 1 (sparade i voices.json). Användaren 2026-12-22: vissa förslag har radioljud, andra inte. Orsak: sju av beskrivningarna sa "över radion" (kontakterna, rivalerna, Wardens och piraterna), så röstdesignen bakade in radioljudet i rösten. Fråga RD1 om rena röster och radioljud i spelet. RD1 ja 2026-12-22: de sju (kontakterna, rivalerna, Wardens, piraterna) gjorda om utan radio; de tre som redan var sparade (kontakten butter och torr, rivalen kaxig) väljs om, och de gamla sparade rösterna ligger kvar hos ElevenLabs tills användaren tar bort dem (verktyget kan inte ta bort röster). Radioljudet i spelet byggs när rösterna kommer in i spelet | Väntar på användaren: välj röster |
 | B-324 | Röstprovet (D-280) säger andra namn än texten i uppdragstestaren. Användaren 2026-12-22: "Det är olika namn i text och i röst. The Sparrow läsas upp som Tally Ho". Undersökt samma dag utan ändringar: inspelningen gjordes 2026-11-17, och storyns generator har ändrats sedan dess, så samma frö (konvoj, mellanstor karta, frö 4) ger i dag en annan story, med till exempel kontakten Holt Ibarra i stället för Mara Quint. Testaren känner bara igen inspelningen på frö, storlek och sort, inte på texten, och spelar därför upp gamla repliker till ny text. Förslag: (a) testaren visar inspelningens egen text medan den spelas och säger att den är från en äldre version, och spelar inte upp den till en story vars text inte stämmer; (b) om du vill höra rösterna till dagens story: spela in den igen med ElevenLabs, vilket kostar krediter | Väntar: användaren 2026-12-22, behöver inte rättas än |
 | B-259 | Markören blir väldigt långsam när fler skepp med aggro kommer in. Användaren 2026-11-16: "Behöver vi optimera?" Första mätning 2026-11-16, utan ändringar: spelets logik tar under 0,3 ms per steg även med 40 fientliga skepp, så det långsamma är troligen ritandet (ljus, skuggor, skott). I en automatisk webbläsare höll spelet 60 bilder i sekunden med 24 skepp, med en enstaka långsam bild. Det säger lite om en riktig dator. Nästa steg: användaren startar spelet med ?fps i adressen (https://badbagel47.github.io/critical/?fps) när det händer och läser av FPS och SLOWEST FRAME, och säger vilken post och ungefär hur många skepp. Provat igen 2026-11-18 efter B-282 (bilden var 4K-stor på retinaskärmar, troligen orsaken): ungefär 55 bilder i sekunden med piratvågor i automatisk webbläsare med retinaskärm. Användaren provar på sin Mac med ?fps | Väntar på användaren |
@@ -134,7 +132,7 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
-| B-369 | Kanontornen på en station går inte att träffa: ett skott skadar ett torn bara om det landar inom 16 punkter från det, men skotten stannar vid stationens yttre cirkel långt utanför tornen (src/sim/stations.js damageStation, src/sim/kinds.js). Tornen tystnar bara när hela skrovet når noll, och vaknar igen efter 20 sekunder. Rättning: en träff på stationen nära ett torn skadar tornet. Funnen i ekonomisimuleringen D-328 2026-12-22 | Pågår 2026-12-22 (claude/trusting-franklin-4z4ny4) |
+| D-371 | Ekonomin enligt det omskrivna förslaget (docs/proposal-economy.md, 2026-12-22): ett nytt mål där pengarna kommer till användning, dyrare högre nivåer och eget varv, tjänster som kostar mer där det är farligt, belöningar som växer med faran, döda köp borttagna, en ny mätning som avgör startkassan (EN3), och de sista delarna av straffen i låsspelen (D-172). Frågor EV1–EV8 | Ej påbörjad |
 | D-330 | Skärmgenomgång i alla lägen: bilder av varje läge i många situationer och skärmstorlekar, med automatisk kontroll av text som ligger på text, text utanför skärmen och läsbarhet, och prestandan mätt på efterliknade telefoner. Bygger vidare på D-321. Förslag av agenten 2026-12-22 | Ej påbörjad |
 | D-331 | Nätverksspelet under press: flera klienter med fördröjning och tappade paket, värden som byts, återanslutning och långa omgångar, för att hitta lägen där spelarna kommer ur takt. Förslag av agenten 2026-12-22 | Ej påbörjad |
 | B-320 | Kodgranskningen (CodeQL, high, via trythis-infra 2026-12-07) i Critical-kopian av network-kit: "Creating biased random numbers" (rumskoder görs med `byte % alfabetets längd`, så vissa tecken blir lite vanligare) och "Resource exhaustion". Rättas i network-kit. Critical ändrar inte kopian själv utan hämtar en ny vendor-kopia när network-kit har släppt rättelsen. Väntar på network-kit | Väntar på network-kit |
@@ -188,7 +186,6 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
-| D-370 | Ekonomin efter simuleringen: 216 omgångar med datorstyrd besättning visar att starten avgör nästan allt (93 % förlorar skeppet, de flesta minuterna efter fristaden, utan någon installerad del), att fristaden ger lite, att malm inte blir någon inkomst, att uppdrag och bärgning bär ekonomin medan pirater ger lite, och att pengarna hopar sig efter ungefär 35 minuter. Underlag i docs/economy-sim.md, verktyget i tools/econsim.mjs. Besked EN1–EN5 inför att förslaget om ekonomin skrivs om (EK1). Funnen i ekonomisimuleringen D-328 2026-12-22 | Pågår 2026-12-22 (claude/trusting-franklin-4z4ny4) |
 | F-241 | Rörliga varupriser, så att man inte blir rik på att köra samma handelsrutt fram och tillbaka. Användaren 2026-11-16 (R-1144). Hör ihop med F-068 | Ej påbörjad |
 | F-224 | Sparade spel som följer med uppdateringar: varje ändring av spelets form får en liten omvandling, och ett gammalt sparat spel går igenom omvandlingarna i tur och ordning fram till den senaste formen, i stället för att nekas. Spel sparade före den första omvandlingen nekas som i dag. Användaren 2026-11-16: blir aktuellt först när uppdrag och story finns att testa | Ej påbörjad |
 | F-143 | Sparad idé för samspel mellan rollerna: var och en ser något de andra behöver. Engineer ser fiendens svaga punkter, Gunner ser vad som är på väg in, Captain ser hur lång tid som är kvar. Det ska synas på den egna skärmen och får inte bygga på viewern. Ensam: skeppets dator visar det viktigaste som en kort rad | Ej påbörjad |
@@ -514,3 +511,6 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 | D-365 | Storyns reservtexter lovar mer än spelet gör: "möter er i fristaden" är inte byggt (R-1214 är bara förslag), fast ett steg vid en stängd bas ändå blir klart när man dockar, och "målet dyker upp i ett system bredvid" stämmer inte, eftersom spelet lägger ut det på samma ställe igen. Besked ST3. Funnen i storygenomgången D-329 2026-12-22 Byggt 2026-12-22: texterna för talk, deliver och fight säger det spelet gör, och R-1214 är byggd och testad. | 2026-12-22 |
 | D-367 | Storyns premisser kryssaren och signalen är fortfarande utkast, med tre skyldiga och två sätt var mot konvojens fyra och tre. Skriv ut dem som konvojen, så att alla tre premisserna ger lika mycket variation. Funnen i storygenomgången D-329 2026-12-22 Byggt 2026-12-22: fyra skyldiga, tre sätt och fem rader stämning per akt i båda. | 2026-12-22 |
 | D-328 | Ekonomin med simulerade spelomgångar (hör till EK1 och D-104): datorstyrda besättningar spelar tusentals omgångar på olika kartor, och pengar, uppgraderingar, skador och svårighet mäts över tid, som underlag när förslaget om ekonomin skrivs om. Förslag av agenten 2026-12-22 Byggt 2026-12-22: 360 simulerade omgångar på alla kartstorlekar med tre spelstilar, två och tre spelare, och en provomgång med noskanonen från start. Resultatet i docs/economy-sim.md, och det som behöver beslut blev D-370 med EN1–EN5; två fel blev B-368 och B-369. | 2026-12-22 |
+| B-368 | Ett prisjägaruppdrag går aldrig att klara: slås det namngivna målet ut i stället för att sprängas blir det ett vrak med nytt nummer, uppdraget hittar inte sitt mål och lägger ut ett nytt med samma namn på samma ställe, om och om igen (src/sim/jobs.js putOut). En besättning fick 25 stycken på 80 sekunder och förlorade skeppet. Rättning: ett utslaget mål räknas som det namngivna, så att uppdraget blir klart när det sprängs eller besättningen besegras. Funnen i ekonomisimuleringen D-328 2026-12-22 | 2026-12-22 |
+| B-369 | Kanontornen på en station går inte att träffa: ett skott skadar ett torn bara om det landar inom 16 punkter från det, men skotten stannar vid stationens yttre cirkel långt utanför tornen (src/sim/stations.js damageStation, src/sim/kinds.js). Tornen tystnar bara när hela skrovet når noll, och vaknar igen efter 20 sekunder. Rättning: en träff på stationen nära ett torn skadar tornet. Funnen i ekonomisimuleringen D-328 2026-12-22 | 2026-12-22 |
+| D-370 | Ekonomin efter simuleringen: 216 omgångar med datorstyrd besättning visar att starten avgör nästan allt (93 % förlorar skeppet, de flesta minuterna efter fristaden, utan någon installerad del), att fristaden ger lite, att malm inte blir någon inkomst, att uppdrag och bärgning bär ekonomin medan pirater ger lite, och att pengarna hopar sig efter ungefär 35 minuter. Underlag i docs/economy-sim.md, verktyget i tools/econsim.mjs. Besked EN1–EN5 inför att förslaget om ekonomin skrivs om (EK1). Funnen i ekonomisimuleringen D-328 2026-12-22 Byggt 2026-12-22: EN1, EN2, EN4 och EN5 i spelet (R-1308 till R-1311), simuleringen körd igen (förlorade skepp från 93 % till 58 %), och förslaget om ekonomin omskrivet i docs/proposal-economy.md. Det som är kvar blev D-371 med EV1–EV8. | 2026-12-22 |
