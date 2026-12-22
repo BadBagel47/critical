@@ -114,7 +114,13 @@
     "id": "e7s3tHeccOBdMeBDI0I2"
    }
   ],
-  "text": "You are asking about the convoy. Stop. You found the name. It changes nothing. Little crew, big questions. I like you. That's going to make this sad. So now you know. Congratulations."
+  "text": "You are asking about the convoy. Stop. You found the name. It changes nothing. Little crew, big questions. I like you. That's going to make this sad. So now you know. Congratulations.",
+  "saved": {
+   "pick": 2,
+   "voice_id": "uW3VgWBQqmYEyW4pbioZ",
+   "name": "Critical - Villain, cold",
+   "at": "2026-12-22"
+  }
  },
  {
   "key": "villain-mocking",
