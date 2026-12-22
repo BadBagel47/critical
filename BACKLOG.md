@@ -5,40 +5,89 @@ Prioritet: Hög, Medel, Låg.
 
 ## Proposed runs
 
-Prioriterat för: användarens egen ordning: Playtest och onlineläget först, sedan storyn och uppdragen (besked OL1 2026-11-19).
+Prioriterat för: fel som stoppar spelet först (fynden från D-326 och D-327 2026-12-22), sedan användarens egen ordning: Playtest och onlineläget, storyn och uppdragen (besked OL1 2026-11-19).
 
 Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går att prova, sedan butiken och uppgraderingarna, och först därefter ekonomins värden, eftersom priser kan sättas först när det finns saker att köpa. Ändrat igen 2026-11-16 (användaren): butiken först, sedan uppdragen. Butiken och standardbasen är byggda, så uppdragen är nästa. Användaren 2026-11-17: först uppdragsstrukturen och en uppdragstestare, sedan uppdragen och storyn (A). Strukturen och testaren är klara 2026-11-17 (D-274, F-275), och D-274 väntar på att användaren läser storys i testaren. Frågorna under varje grupp har fasta etiketter efter projektregeln om frågeserier, så de byter inte namn när grupperna får nya bokstäver (agentregler v1.10). Priserna i butiken är preliminära tills uppdragen finns, eftersom uppdragen blir den stora inkomsten och priserna sätts efter den.
 
 
-**A** – strong model, high level – Regelboken mot spelet
-- D-326 – Ett test för varje byggd regel som saknar test, så att det syns var spelet inte gör som regeln säger
+**A** – strong model, high level – Fel som stoppar spelet eller nätverksspelet (från D-326 och D-327)
+- B-332 – Räddningsuppdrag blir klara också i vanlig bildfrekvens, och spelarna håller takten
+- B-333 – Gästens fördröjning går över när värdens flik har varit dold
+- B-334 – Rätt plats åt den som går med eller kommer tillbaka, utan dubbletter och krascher
+- B-335 – Nytt spel och laddning börjar rent: ingen frysning efter nätverksspel, rätt storykort, tom kommunikationspanel
+- B-336 – Story-val i nätverksspel når alla
+- B-337 – Förrådet går att stänga på pekskärm och handkontroll
+- B-338 – En sida som blir värd innan den har spelet startar från rummets läge i stället för att fastna
+- B-340 – Luftslussen räknas rätt efter laddning och anslutning, så att spelarna håller takten
 
-**B** – strong model, high level – Kodgranskning av hela spelet
-- D-327 – Hela koden granskas efter fel, och varje fynd prövas innan det rapporteras
+**B** – strong model, high level – Fel som behöver ett beslut – B-346 bygger på A
+- B-339 – Frånvarande spelare lämnar sina poster när en sparning från nätverksspel laddas ensam
+- B-347 – Laddning och import medan rummet är öppet förstör inte gästernas spel
+- B-348 – Värd från en sparning spelar som sig själv
+- B-343 – Ett lagat skepp går inte att slå ut och plundra om och om igen
+- B-344 – Ta bort och sätta tillbaka en del ger inget gratis
+- B-345 – Fred med en station medan besättningen är inne låser inte spelet
+- B-346 – Räddningsuppdrag vars vrak sprängs går att avsluta
+- B-354 – Hopp mitt i Wardens skanning räknas som flykt
+- B-353 – Skanningsrutan och mållistan hamnar inte under andra paneler
+- Fråga KG1: Ska de andra räknas som borta när en sparning från nätverksspel laddas ensam, så att deras poster blir fria? De får tillbaka sina platser när de ansluter. Rekommendation: ja.
+- Fråga KG2: Hur mycket lagar besättningen ett utslaget skepp (R-1288)? Rekommendation: till halva skrovet, så att det inte slås ut av första skottet.
+- Fråga KG3: Vad ska hända när en del tas bort och sätts tillbaka? Rekommendation: borttagningen tar tillbaka det delen gav (skrov och sköld), och raketerna som fanns kvar följer med delen i stället för att fyllas på.
+- Fråga KG4: När en station sluter fred medan någon är inne? Rekommendation: de som är inne kommer hem till skeppet med det de bär, som när man teleporteras ut.
+- Fråga KG5: Ett räddningsuppdrag vars vrak sprängs? Rekommendation: uppdraget misslyckas med ett meddelande, och platsen blir ledig.
+- Fråga KG6: Laddning medan rummet är öppet? Rekommendation: gäster kan inte ladda eller importera, och värden laddar först efter att ha lämnat rummet.
+- Fråga KG7: Vem blir värden från en sparning? Rekommendation: den sparade spelaren med samma namn, annars spelare 0.
+- Fråga KG8: Var ska rutorna ligga? Rekommendation: Wardens skanningsruta under kommunikationspanelen och Gunners mållista under sensorraderna, båda fria från kantpilarna.
+- Fråga KG9: Hopp mitt i Wardens skanning? Rekommendation: räknas som flykt, alltså lite lägre anseende hos Wardens (R-1261).
 
-**C** – strong model, high level – Ekonomin i siffror
+**C** – standard model, medium level – Mindre fel (från D-326 och D-327)
+- B-341 – Det som redan är förstört tar inga fler träffar, så belöningar betalas en gång
+- B-342 – Bara fientliga skepp förstör radarbojar
+- B-349 – Vapnet slutar skjuta när musknapparna släpps i valfri ordning
+- B-350 – Att stänga bordningsradarn gör inget annat samtidigt
+- B-351 – Mushjulet fungerar på snabba skärmar
+- B-352 – Gäster med en annan version av spelet får besked att ladda om
+- B-355 – En attack mot en egen station tar slut inom några minuter
+- B-356 – Småfel i simuleringen (Darts, stjärnans hetta, dörrar, trafiken)
+- B-357 – Småfel i nätverksspelet (byte av värd, väntande inmatningar, export, misslyckad sparning)
+- B-358 – Småfel på skärmen (första klicket efter förlust, hjälptexten, minnet för golvbilder)
+
+**D** – standard model, medium level – Regelboken i takt med spelet
+- D-359 – Regeltexter som är gamla skrivs om efter det byggda spelet
+- D-360 – Regler där spelet gör annorlunda rättas efter dina besked
+- Fråga RB1: Får de gamla regeltexterna skrivas om efter det byggda spelet? Rekommendation: ja, med datum och hänvisning till D-326.
+- Fråga RB2: R-631 säger tre larmade dörrar på en fientlig bas, men i dag larmas basens fyra stegdörrar och inget rum. Rekommendation: stegdörrarna kvar, och dessutom tre rumsdörrar vid byte, som koden är tänkt. Baserna blir något svårare.
+- Fråga RB3: Prisjägarna slåss också mot pirater. Rekommendation: bara mot besättningen, som R-711 säger.
+- Fråga RB4: R-366 säger prissumma också när en fri station skjuts till fientlig utifrån, men bara övertagande ger det. Rekommendation: behåll spelet och skriv om regeln.
+- Fråga RB5: R-622 (bryta sig in på stängda stationer) är inte byggd och strider mot R-186. Rekommendation: markera den som ersatt av R-186.
+- Fråga RB6: Captain dockad vid ett vrak med någon inne får tre knappar, R-980 säger högst två. Rekommendation: tre är rätt här, och regeln skrivs om.
+- Fråga RB7: Nödanropen kommer efter 1:50–3:00 och sedan var 2:30–4:10, R-908 säger 2–3 och 2,5–4 minuter. Rekommendation: regeln får spelets siffror.
+- Fråga RB8: Disk-rummen ligger inte som R-843 och R-849 säger. Rekommendation: regeltexten skrivs efter spelet.
+- Fråga RB9: Bordarnas granater, flares, pilar och vaktrobot fylls på om man går ut och in igen. Rekommendation: de gäller per dockning och fylls på först när skeppet har dockat på nytt.
+
+**E** – strong model, high level – Ekonomin i siffror
 - D-328 – Tusentals simulerade omgångar visar hur pengar, uppgraderingar och svårighet utvecklas, som underlag för den nya ekonomin
 
-**D** – strong model, high level – Storyn i stor skala
+**F** – strong model, high level – Storyn i stor skala
 - D-329 – Tusentals storys prövas efter fel och upprepningar, och manuset får fler varianter
 
-**E** – strong model, high level – Skärmen i alla lägen
+**G** – strong model, high level – Skärmen i alla lägen
 - D-330 – Varje läge fotograferas i många situationer och skärmstorlekar, så att överlapp och långsamma ställen hittas
 
-**F** – strong model, high level – Nätverksspelet under press
+**H** – strong model, high level – Nätverksspelet under press
 - D-331 – Flera spelare med dålig uppkoppling under lång tid, för att hitta när de kommer ur takt
 
-**G** – strong model, high level – Egna röster för spelet
+**I** – strong model, high level – Egna röster för spelet
 - D-325 – En egen röst för berättaren, varje röststil i manuset och varje faktion, gjord med ElevenLabs röstdesign, och provstoryn inspelad på nytt med dem
 - Fråga RV1: Vilka röster ska göras? Rekommendation: berättaren, kontaktens tre stilar, skurkens två, rivalens två och de fyra faktionerna, alltså tolv röster.
 - Fråga RV2: Godkänner du beskrivningarna av rösterna (de står i chatten 2026-12-22)? Röstdesignen kräver att beskrivningen är din.
 - Fråga RV3: Får rösterna läsa repliker ur spelets eget manus som provtext? Rekommendation: ja, då hörs de i sitt rätta sammanhang.
 - Besked RD1 (2026-12-22): ja, alla röster rena, och spelet lägger på radioljudet. De sju gjordes om samma dag utan radio, med tre nya förslag var.
 
-**H** – standard model, medium level – Ny kopia av network-kit – väntar på network-kit
+**J** – standard model, medium level – Ny kopia av network-kit – väntar på network-kit
 - B-320 – Hämta network-kits rättade kopia när fynden där är rättade
 
-**I** – strong model, high level – Fler skepp att möta och borda
+**K** – strong model, high level – Fler skepp att möta och borda
 - F-039 – Fler skeppsklasser som fungerar olika, för mer variation
 - F-304 – Kunna gå ombord på fler sorters skepp och platser
 - Designskiss 2026-11-28: docs/design/prototypes/ships.html, sju skepp att välja bland (D-307).
@@ -46,70 +95,70 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - Fråga TK1: Vilken design får tankfartyget? Den första såg skör ut (användaren 2026-11-28). Rekommendation: B, tankarna i en tung ram.
 - Fråga SZ1: Hur slipper fregatten vara störst nästan jämt (användaren 2026-11-28)? Rekommendation: storleksklasser, där mellanklassen ritas om till fregattens storlek, gunboaten först, och stora skepp syns oftare.
 
-**J** – strong model, high level – Varierade insidor och figurer
+**L** – strong model, high level – Varierade insidor och figurer
 - F-305 – Mer varierade inomhusmiljöer
 - F-306 – Olika utseende för varje sorts vakt och för spelarnas roller
 - Besked 2026-11-30: VI1 samma figur i rollens färg med något eget som syns ovanifrån. VI2: vraken, golv och väggar, inredningen och planlösningen känns alla likadana. VI3: en designskiss först, som artefakt.
 - Designskiss 2026-11-30: docs/design/prototypes/interiors-v2.html (D-308), med rollerna, vakterna, samma rum hos olika sidor, vad som har hänt i vraken och sorters planlösning. Väntar på att användaren tittar.
 - Synpunkter 2026-12-01, rättade i skissen samma dag (D-308): tunnan i piraternas kvarter såg ut som en röd pöl, växterna hos Charter såg ut som klot, och Drifters hängmattor syntes från sidan. Tunnan har nu kant, band, lock och skugga i rost, och växterna spetsiga blad över en kruka. Drifters hängmattor var ritade från sidan och är nu ritade uppifrån, spända mellan två stolpar.
 
-**K** – strong model, high level – Sällsynta skepp
+**M** – strong model, high level – Sällsynta skepp
 - F-070 – Lägg in Juggernauten enligt vald design, som tungt och långsamt krigsskepp på patrull hos faktioner och mycket sällan som pirat
 - F-086 – Namngivna unika skepp som dyker upp ibland, till exempel en känd pirat med prissumma
 - Fråga SS1: Hur ofta dyker Juggernauten upp? Rekommendation: högst en per omgång hos varje faktion, i de farligare systemen, och som pirat bara nära slutet.
 - Fråga SS2: Vad ger en namngiven pirat? Rekommendation: en prissumma och en unik del som loot, och en eller två sådana per omgång.
 
-**L** – strong model, high level – Värme – väntar på provspel ensam, VÄ1 och VÄ2 avvaktar
+**N** – strong model, high level – Värme – väntar på provspel ensam, VÄ1 och VÄ2 avvaktar
 - Besked 2026-11-21 (VÄ5): värmen väntar tills spelet fungerar ensam, efter provspel med skeppets dator (F-034) och Captains skott (F-291).
 - F-084 – Vapen och motorer blir varma och Engineer måste kyla, med uppgraderingar som kyler bättre, så att Engineer får mer att göra
 - Fråga VÄ1 (avvaktar, användaren 2026-12-22): Vad händer när något blir för varmt? Rekommendation: det stängs av en stund, vapnen slutar skjuta och motorerna tappar fart, men skrovet tar ingen skada.
 - Fråga VÄ2 (avvaktar, användaren 2026-12-22): Hur kyler Engineer? Rekommendation: med kraft till kylning i samma panel som kraften i dag, och med uppgraderingar som kyler bättre. En skiss först.
 
-**M** – strong model, high level – Missiler och raketer
+**O** – strong model, high level – Missiler och raketer
 - F-064 – Homing missiles som nytt vapen, raketer som släpper målet om de missar, och ammunition som köps på stationer. Båda kan träffa annat som ligger i banan
 - Besked MI1 (2026-12-12): ja, två olika delar. Missiler är snabbare och målsökande, något långsammare vid start så att de accelererar. Raketer är långsammare och går bara rakt fram.
 
-**N** – strong model, high level – Kontakt med andra skepp
+**P** – strong model, high level – Kontakt med andra skepp
 - F-082 – Anropa skepp och stationer för att be om bränsle, muta eller kräva tribut, så att Captain får en ny uppgift
 - F-083 – Skepp i nöd som ber om bränsle eller reparation, så att det händer saker som inte är strid
 - D-071 – Eskorter som hyrs på stationer mot lön och tar enkla order, så att man kan få skydd
 - Besked KO1 (2026-12-22): ja, en knapp som visar det som passar för det närmaste skeppet eller stationen (be om bränsle, kräv tribut, muta), en mindre knapp bredvid med det näst bästa, och svaret i kommunikationspanelen.
 - Besked KO2 (2026-12-12): två eskorter åt gången, så ser vi om det räcker.
 
-**O** – strong model, high level – Anomalier
+**Q** – strong model, high level – Anomalier
 - F-053 – Områden i rymden som påverkar skeppet, till exempel där man flyger och skjuter långsammare eller tar skada
 - Besked AN1 och AN2 (2026-12-12): enligt rekommendation, tre sorter först, och de syns på stjärnkartan när man har varit i systemet eller har systemradar.
 
-**P** – strong model, high level – En värld som förändras
+**R** – strong model, high level – En värld som förändras
 - F-087 – Händelser som ändrar världen: en station byter ägare, priser rör sig, en sektor blir farligare
 - F-119 – Faktioner i krig med varandra, så att det spelar roll vems uppdrag man tar
 - Besked VF1 (2026-12-22): enligt rekommendation, ungefär var tionde till femtonde minut, med ett meddelande.
 - Besked VF2 (2026-12-22): enligt rekommendation, ett krig per omgång, där uppdrag för den ena sänker anseendet hos den andra.
 
-**Q** – strong model, high level – Ljudeffekter
+**S** – strong model, high level – Ljudeffekter
 - F-049 – Gå igenom ljudeffekterna, lägg till de som saknas och förbättra de som finns
 - Besked LJ1 (2026-12-22): enligt rekommendation, som i dag med spelets egen ljudmotor.
 
-**R** – strong model, high level – Visuella effekter och feedback
+**T** – strong model, high level – Visuella effekter och feedback
 - F-124 – Gå igenom allt som händer i spelet och se till att skärmen svarar tydligt på det, så att spelet känns mer levande och lättare att läsa
 - F-230 – Olika stjärnor i olika system, i färg och storlek, så att varje system känns eget
 - Besked VE1 (2026-12-22): enligt rekommendation, lite mer, med ett val i menyn som stänger av skakningar och blixtar.
 
-**S** – strong model, high level – Förslag: ekonomi och belöningar
+**U** – strong model, high level – Förslag: ekonomi och belöningar
 - D-104 – Ta fram en översikt över hur belöningar, priser, händelser och anseende hänger ihop, så att världen går att balansera
 - D-097 – Ta fram en plan över vad olika skepp lämnar efter sig och hur ofta, så att lootet blir rimligt
 - Besked EK1 (2026-12-22): ja, förslaget om ekonomin skrivs om först.
 
-**T** – strong model, high level – Svårare start och uppgraderingar som lönar sig
+**V** – strong model, high level – Svårare start och uppgraderingar som lönar sig
 - F-050 – Justera nivåerna för vapen, sköld, motorer och engineering, så att början känns svår och uppgraderingar blir värda pengarna
 - Besked SV1 (2026-12-22): ja, nivåerna justeras efter ekonomin.
 
-**U** – strong model, high level – Handel
+**W** – strong model, high level – Handel
 - F-068 – Varor som köps och säljs hos stationer med olika priser, ett lastrum som går att bygga ut och en priskarta, så att man kan tjäna pengar på att frakta
 - Besked HA1 (2026-12-22): ja, en egen flik i butiken och en priskarta på stjärnkartan.
 - Besked HA2 (2026-12-22): ja, samma lastrum som malmen, som byggs ut.
 
-**V** – strong model, high level – Dialogporträtt (hör ihop med frågan VO4 om röster)
+**X** – strong model, high level – Dialogporträtt (hör ihop med frågan VO4 om röster)
 - F-301 – Porträtt av karaktärerna som byts efter taggar i manuset, så att dialogen får ansikten som reagerar på det som sägs
 - Besked DP1 (2026-11-27): samma stil som spelets grafik, provad på en karaktär först.
 - Besked DP2 (2026-12-22): ja, munnen rör sig, med en bild med öppen mun per uttryck.
@@ -122,6 +171,15 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
+| B-332 | Räddningsuppdrag blir aldrig klara när spelet tar ett steg per bild (vanliga 60 Hz-skärmar), och i nätverksspel kommer spelarna ur takt. Uppdraget märks klart genom en händelse som rensas innan uppdragen hinner läsa den (src/sim/jobs.js, loot.js, step.js, main.js). Rättning: lämningen av den räddade märker uppdraget direkt. Ändrar inget annat. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-333 | Nätverksspel: om värdens flik är dold en stund (under tio sekunder) får gästen en fördröjning som aldrig går över, eftersom värden tar exakt en av gästens inmatningar per steg (src/online.js). Uppmätt: nio sekunders fördröjning kvar efter en minut. Rättning: värden tar ikapp när kön är lång. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-334 | Nätverksspel, platserna: två som går med mellan två bilder hos värden får samma spelare, och den som lämnar och kommer tillbaka efter mer än en minut blir dubbel. Med full besättning kraschar då gästen (src/online.js). Rättning: värden räknar med väntande anslutningar och glömmer den som har gått. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-335 | Nytt spel eller laddning efter ett annat spel: efter ett nätverksspel som gäst fryser spelet helt, eftersom spelarens nummer inte nollställs. Dessutom hoppas storykorten över eller visas igen, och kommunikationspanelen fastnar öppen med förra spelets meddelande och går inte att fälla ihop (src/main.js play). Rättning: vyn nollställs när ett spel sätts på skärmen. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad i webbläsaren | Ej påbörjad |
+| B-336 | Nätverksspel: ett val i storyn når inte de andra. Hos en gäst försvinner valet och kortet går inte att stänga, så gästen kan inte skjuta. Hos värden ändras spelet utan att gästerna får veta det (src/main.js storyChoice). Testspelens summon har samma fel. Rättning: valet skickas som en inmatning som simuleringen tar emot. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-337 | Butiken (förrådet) går inte att stänga på pekskärm eller handkontroll: knappen CLOSE och B skickar E, men förrådet stängs bara med I. Dockad går man ombord i stället. Rättning: E stänger förrådet, som R-1239 säger (E lämnar paneler). Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad i webbläsaren | Ej påbörjad |
+| B-338 | Nätverksspel: blir en sida värd innan den har fått spelet, till exempel när någon öppnar länken till ett tomt rum eller när värden är borta mer än tio sekunder medan den enda gästen ansluter, startar spelet aldrig och sidan står på JOINING. Rummets sparade läge används aldrig (src/online.js). Rättning: starta från rummets läge om det finns, annars lämna med ett meddelande. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, trolig, inte återskapad hela vägen | Ej påbörjad |
+| B-340 | Luftslussens ingång tappas när spelet sparas och laddas eller när en gäst får hela läget, och då räknas den yttre luckan som öppen. Bordare kan lämna saker genom en stängd lucka hos gästen men inte hos värden, så spelarna kommer ur takt (src/sim/airlock.js, interior.js). Rättning: ingången knyts ihop igen efter laddning. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-339 | Laddar man en sparning från ett nätverksspel ensam står de andra kvar på sina poster som om de var där: Captain kan inte skjuta, posterna går inte att ta, och svårigheten räknas för full besättning (src/main.js). Fråga KG1. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
 | D-325 | Egna röster för spelet med ElevenLabs nya röstdesign. Användaren 2026-12-22: "Elevenlabs har nya röstmodeller, och vi kanske borde titta på dessa till spelet. Uppgradera de vi har och göra de mer anpassade?". Läget: röstprovet (D-280) spelades redan in med den senaste talmodellen (eleven_v4), men med färdiga röster ur biblioteket. Det nya är röstdesignen (Voice Design v4), som gör en helt egen röst av en beskrivning. Spelet har i dag sju röststilar i manuset: kontakten orolig, butter eller torr, skurken kall eller hånfull, rivalen kaxig eller trött, och dessutom berättaren och faktionerna. Förslag: en egen röst per stil och en för berättaren och varje faktion, gjorda med röstdesignen, och sedan en ny inspelning av provstoryn med dem, med uttal av spelets namn inskrivna (IPA) så att Kestrel och Ibarra låter rätt. Röstdesignen ger tre förslag per röst, som du väljer bland, och kostar krediter för varje röst. Besked 2026-12-22: Kör A rek (RV1 tolv röster, RV2 beskrivningarna, RV3 repliker ur manuset). Samma dag: tolv röster gjorda med röstdesignen (eleven_ttv_v4), tre förslag var, på sidan docs/design/prototypes/voices-v2.html (testbygget /docs/design/prototypes/voices-v2), med förslagens id i voices-v2/voices.json. Väntar på att användaren väljer; sedan sparas de valda och provstoryn spelas in med dem. Valt och sparat 2026-12-22: kontakten, butter, förslag 2, kontakten, torr, förslag 3, skurken, hånfull, förslag 2, skurken, kall, förslag 2, och rivalen, kaxig, förslag 1 (sparade i voices.json). Användaren 2026-12-22: vissa förslag har radioljud, andra inte. Orsak: sju av beskrivningarna sa "över radion" (kontakterna, rivalerna, Wardens och piraterna), så röstdesignen bakade in radioljudet i rösten. Fråga RD1 om rena röster och radioljud i spelet. RD1 ja 2026-12-22: de sju (kontakterna, rivalerna, Wardens, piraterna) gjorda om utan radio; de tre som redan var sparade (kontakten butter och torr, rivalen kaxig) väljs om, och de gamla sparade rösterna ligger kvar hos ElevenLabs tills användaren tar bort dem (verktyget kan inte ta bort röster). Radioljudet i spelet byggs när rösterna kommer in i spelet | Väntar på användaren: välj röster |
 | B-324 | Röstprovet (D-280) säger andra namn än texten i uppdragstestaren. Användaren 2026-12-22: "Det är olika namn i text och i röst. The Sparrow läsas upp som Tally Ho". Undersökt samma dag utan ändringar: inspelningen gjordes 2026-11-17, och storyns generator har ändrats sedan dess, så samma frö (konvoj, mellanstor karta, frö 4) ger i dag en annan story, med till exempel kontakten Holt Ibarra i stället för Mara Quint. Testaren känner bara igen inspelningen på frö, storlek och sort, inte på texten, och spelar därför upp gamla repliker till ny text. Förslag: (a) testaren visar inspelningens egen text medan den spelas och säger att den är från en äldre version, och spelar inte upp den till en story vars text inte stämmer; (b) om du vill höra rösterna till dagens story: spela in den igen med ElevenLabs, vilket kostar krediter | Väntar: användaren 2026-12-22, behöver inte rättas än |
 | B-259 | Markören blir väldigt långsam när fler skepp med aggro kommer in. Användaren 2026-11-16: "Behöver vi optimera?" Första mätning 2026-11-16, utan ändringar: spelets logik tar under 0,3 ms per steg även med 40 fientliga skepp, så det långsamma är troligen ritandet (ljus, skuggor, skott). I en automatisk webbläsare höll spelet 60 bilder i sekunden med 24 skepp, med en enstaka långsam bild. Det säger lite om en riktig dator. Nästa steg: användaren startar spelet med ?fps i adressen (https://badbagel47.github.io/critical/?fps) när det händer och läser av FPS och SLOWEST FRAME, och säger vilken post och ungefär hur många skepp. Provat igen 2026-11-18 efter B-282 (bilden var 4K-stor på retinaskärmar, troligen orsaken): ungefär 55 bilder i sekunden med piratvågor i automatisk webbläsare med retinaskärm. Användaren provar på sin Mac med ?fps | Väntar på användaren |
@@ -133,8 +191,21 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
-| D-326 | Regelboken mot spelet: 668 av de 898 byggda reglerna i docs/rules.md saknar test. Gå igenom dem, skriv ett test per regel som går att pröva, och rätta eller rapportera där spelet inte gör som regeln säger. Förslag av agenten 2026-12-22, när användaren hade gott om tokens | Pågår 2026-12-22 (claude/trusting-franklin-4z4ny4) |
-| D-327 | Kodgranskning av hela spelet efter fel: simuleringen, sparningar, nätverksspelet och ritningen, med flera granskare som letar var för sig och ett andra varv som prövar varje fynd. Förslag av agenten 2026-12-22 | Pågår 2026-12-22 (claude/trusting-franklin-4z4ny4) |
+| B-341 | En sten eller ett utslaget skepp kan förstöras flera gånger i samma steg när flera skott träffar samtidigt, så malm, bitar, kills och prissumma betalas två eller tre gånger (src/sim/step.js, shots.js, rocks.js, hulks.js). Händer med dubbla kanontorn mot något som redan är skadat. Rättning: det som redan är förstört tar inga fler träffar. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-342 | Radarbojar förstörs av alla skepp som kommer nära, också vänliga fraktskepp och patruller. Koden och meddelandet säger att bara fientliga ska skjuta ner dem (src/sim/map.js stepBuoys). Rättning: bara fientliga räknas. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-343 | Ett utslaget skepp som besättningen lagar (R-1288) kommer tillbaka med samma låga skrov, så ett enda skott slår ut det igen, som ett nytt vrak med nytt byte och ny prissumma. Det går att upprepa (src/sim/hulks.js repaired). Fråga KG2. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-344 | Tar man bort en del på varvet och sätter tillbaka den fylls den på gratis: pansaret ger 80 skrov varje gång, raketerna laddas fullt, skölden får 50 och en Dart till (src/sim/upgrades.js). Fråga KG3. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-345 | Sluter en station fred medan besättningen är inne försvinner stationens insida med dem i den. Spelaren står kvar som borta, hoppet spärras med CREW STILL AWAY och spelet går inte att fortsätta (src/sim/stations.js makePeace). Händer främst i nätverksspel, när de på skeppet höjer anseendet medan någon är inne. Fråga KG4. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-346 | Ett räddningsuppdrag vars vrak sprängs (reaktorn, R-533) blir varken klart eller går att lämna, och uppdrag utan tidsgräns tar en av de fem platserna för alltid (src/sim/jobs.js). Bygger på B-332. Fråga KG5. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-347 | Nätverksspel: laddar värden en sparning, importerar eller trycker R efter en förlust medan rummet är öppet byts spelet utan att gästerna får sina platser, och de kan krascha som i B-335. Hos en gäst skrivs laddningen över men GAME LOADED visas (src/main.js, menu.js). Fråga KG6. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-348 | Nätverksspel: den som blir värd från en sparning där hen inte var Captain tar över spelare 0:s namn och plats, och den riktiga Captain får sedan "crew full" (src/main.js hostOnline). Fråga KG7. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-349 | Håller man vänster och höger musknapp och släpper i fel ordning fortsätter vapnet att skjuta av sig självt, och märket med höger knapp försvinner (src/input.js). Rättning: läs knapparnas läge ur e.buttons. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad i webbläsaren | Ej påbörjad |
+| B-350 | Stänger Captain bordningsradarn med E går hen samtidigt ombord, och Escape pausar samtidigt som den stänger. Samma gäller pekskärmens CLOSE och handkontrollens B (src/screens.js viewKeys). Rättning: tangenten som stänger en panel används inte en gång till. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad i webbläsaren | Ej påbörjad |
+| B-351 | På snabba skärmar (120–144 Hz, R-1292) tappas ungefär varannan rörelse med mushjulet: vapenbyte, Engineers kraft och rullning i butiken (src/main.js). Uppmätt: 13 av 30 vid 144 Hz. Rättning: hjulet tvingar fram ett steg som tangenterna gör. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad i webbläsaren | Ej påbörjad |
+| B-352 | Nätverksspel: spelarna jämför inte spelets version, så en flik som varit öppen över en publicering kommer ur takt om och om igen eller kraschar (src/online.js). Rättning: versionen följer med, och en gäst med annan version får RELOAD THE PAGE. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, trolig | Ej påbörjad |
+| B-353 | Paneler ovanpå varandra, mot R-1297: Wardens skanningsruta ligger under kommunikationspanelen, som öppnas av själva skanningen, och raden BOUNTY ON YOU ritas över Gunners TARGETS. Ingen av dem hålls fri från kantpilarna (src/render/scan.js, hud.js, instruments.js). Fråga KG8. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skärmbilder | Ej påbörjad |
+| B-354 | Hoppar man bort medan Wardens skannar behåller man smuggelgodset och anseendet sjunker inte, fast R-1261 säger att flykt kostar lite hos Wardens (src/sim/sectors.js, scan.js). Fråga KG9. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv, bekräftad med skript | Ej påbörjad |
+| B-355 | En attack mot en egen station kan stå still i över 25 minuter: borta från besättningen får stationen tillbaka skölden 5 per sekund utan paus, och en liten piratgrupp skjuter knappt mer än så (src/sim/stations.js). Regeln R-215 säger 4–6 minuter; uppmätt annars 2–5 minuter. Funnen när regelboken prövades mot spelet (D-326) 2026-12-22 | Ej påbörjad |
 | D-328 | Ekonomin med simulerade spelomgångar (hör till EK1 och D-104): datorstyrda besättningar spelar tusentals omgångar på olika kartor, och pengar, uppgraderingar, skador och svårighet mäts över tid, som underlag när förslaget om ekonomin skrivs om. Förslag av agenten 2026-12-22 | Ej påbörjad |
 | D-329 | Storyn i stor skala: tusentals storys av varje sort, storlek och frö skapas och prövas efter luckor, upprepningar, namn som krockar och steg som inte går att klara, och manuset får fler varianter där det upprepar sig. Förslag av agenten 2026-12-22 | Ej påbörjad |
 | D-330 | Skärmgenomgång i alla lägen: bilder av varje läge i många situationer och skärmstorlekar, med automatisk kontroll av text som ligger på text, text utanför skärmen och läsbarhet, och prestandan mätt på efterliknade telefoner. Bygger vidare på D-321. Förslag av agenten 2026-12-22 | Ej påbörjad |
@@ -190,6 +261,11 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
+| B-356 | Småfel i simuleringen: en Dart som dör samma steg som den landar räknas hem; Darts som är ute när hangaren tas bort fryser i rymden; stjärnans hetta tas upp av en avstängd sköld i upp till två sekunder (mot R-1129); en dörr som stängs kan låsa fast den som står nära kanten, tills E trycks igen; trafiken kan bli sex skepp när regeln säger fem (R-349), eftersom en patrull kommer två och två. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv; R-349 från D-326 | Ej påbörjad |
+| B-357 | Småfel i nätverksspelet: vid byte av värd tappas den gamla värdens sista bråkdel av en sekund och gästerna gör den två gånger; inmatningar som rummet vägrar medan värden är borta ligger kvar som väntande, så gästens eget skepp ritas för långt fram; export hos en gäst sparar gissningen; en automatisk sparning som misslyckas säger inget, vilket i hardcore betyder att framsteg kan gå förlorade utan varning. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv | Ej påbörjad |
+| B-358 | Småfel på skärmen: efter en förlust tas första klicket av ett story-kort eller en hjälp som inte syns; hjälpen säger att Captain skjuter Darts med R, men det är Gunners (R-1256), och handkontrollens Y gör inget för Captain; bilderna av basernas golv sparas för alltid, ungefär 20 MB per besökt bas, vilket kan märkas på surfplattor. Funnen i kodgranskningen D-327 2026-12-22 och prövad i ett andra varv | Ej påbörjad |
+| D-359 | Regeltexter som inte stämmer med det byggda spelet. Spelet är rätt men texten gammal: R-088 (antalet asteroidfält), R-153 (storlekar), R-162 (en kanon tål flera skott), R-182 (dörrar stängda utan någon nära, F-152), R-187 och R-188 (mainframen sitter i COMMAND), R-190 (personalrum har en egen märkning), R-487 och R-532 (valvet och reaktorn är inte alltid längst in), R-503 (kameror i personaldelen), R-632 (neutrala baser tas med seize), R-776 (kursen sparas, R-827), R-836 (kartan gäller 2–3 hopp bort), R-856 (varvets priser), R-868 (baser har mer än vrak), R-988 (kantpilarna), R-996 (statusraderna), R-1052 (sparversionen), R-347 (faktioner slåss i omstridda system). Gammal tangent i texten: R-155, R-531, R-541, R-553, R-554, R-606 och R-844 säger F, nu E; R-546 säger L, nu F. Fråga RB1. Funnen när regelboken prövades mot spelet (D-326) 2026-12-22 | Ej påbörjad |
+| D-360 | Regler där spelet gör annorlunda och användaren bestämmer: R-631 och larmdörrarna (RB2), R-711 prisjägarna slåss också mot pirater (RB3), R-366 prissumma när en fri station skjuts till fientlig (RB4), R-622 bryta sig in på stängda stationer (RB5), R-980 tre knappar för Captain dockad vid ett vrak med någon inne (RB6), R-908 tiderna för nödanrop (RB7), R-843 och R-849 var disk-rummen ligger (RB8), och om bordarnas granater, flares, pilar och vaktrobot fylls på när man går ut och in igen (RB9, R-562, R-540, R-544). Funnen när regelboken prövades mot spelet (D-326) 2026-12-22; RB9 från D-327 | Ej påbörjad |
 | F-241 | Rörliga varupriser, så att man inte blir rik på att köra samma handelsrutt fram och tillbaka. Användaren 2026-11-16 (R-1144). Hör ihop med F-068 | Ej påbörjad |
 | F-224 | Sparade spel som följer med uppdateringar: varje ändring av spelets form får en liten omvandling, och ett gammalt sparat spel går igenom omvandlingarna i tur och ordning fram till den senaste formen, i stället för att nekas. Spel sparade före den första omvandlingen nekas som i dag. Användaren 2026-11-16: blir aktuellt först när uppdrag och story finns att testa | Ej påbörjad |
 | F-143 | Sparad idé för samspel mellan rollerna: var och en ser något de andra behöver. Engineer ser fiendens svaga punkter, Gunner ser vad som är på väg in, Captain ser hur lång tid som är kvar. Det ska synas på den egna skärmen och får inte bygga på viewern. Ensam: skeppets dator visar det viktigaste som en kort rad | Ej påbörjad |
@@ -475,3 +551,5 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 | F-322 | Mjukare svängar för NPC-skeppen. Användaren 2026-12-12: "NPC-skeppen skulle behöva vrida sig lite mjukare än vad de gör idag för att kännas mer äkta". Undersökt samma dag utan ändringar: de andra skeppen vrider sig med full fart från första stund och stannar tvärt när de pekar rätt (turnToward i src/sim/vessels.js), och målriktningen hoppar när de väjer för varandra eller byter mål, så nosen rycker. Farten följer nosen direkt och byter också på en gång. Spelarens skepp har i stället en svängfart som byggs upp och ebbar ut (TURN_SMOOTH). Förslag: samma sorts svängfart för de andra skeppen, som saktar in innan de pekar rätt, och fart som ändras gradvis; stora skepp långsammare än små. Fråga MJ1: ska de också glida lite i svängarna (farten släpar efter nosen)? Rekommendation: inte nu, eftersom det ändrar hur de träffar och är svårare att balansera; först mjuka svängar Byggt 2026-12-12 (R-1296, MJ1 enligt rekommendation: ingen glidning): svängen byggs upp och ebbar ut och farten ändras gradvis (steer i src/sim/vessels.js, B.VESSEL_*). Mätt i en simulerad strid med sex skepp i 20 sekunder: största ändringen av svängen mellan två steg gick från 0,08 till 0,0027, och ryck från 191 till inga. SAVE_VERSION 37, så äldre sparningar laddas inte. Inte provat av användaren | 2026-12-12 |
 | F-323 | Ta bort de texter användaren valde i D-321 (2026-12-22): TX1 raden med system, KILLS och klocka; TX2 M MAP J STARS; TX3 antalet fiender i sikte (ändrar MD2, R-1265); TX8 C SET A COURSE; TX9 Captains tangentrad; TX13 Engineers tangentrad under panelen; TX18 rollens rad vid bordning; TX22 F LAMP Q FLARE G GRENADE vid bordning; TX23 meddelandet BOARDING; TX34 rutan ENEMY ALARM överst i rymden när fienderna är här (ändrar MD1, R-1263); TX35 rutan ENEMY ALARM vid bordning. Tangenterna ska finnas kvar i hjälpen på H. Det som tas bort ur rutorna ska inte lämna tomma hål Byggt 2026-12-22 (R-1298). AFTERBURNER visas medan efterbrännaren brinner, i stället för tangentraden | 2026-12-22 |
 | D-321 | Ordning på texterna och notiserna på skärmen. Användaren 2026-12-11: "själva ui där notiser och texter som ligger fast hanteras. Sist jag kollade så hamnade det ibland ovanpå varandra, och mycket känns ostrukturerat. Vi pratade t ex om att kunna visa meddelanden i någon device". Återskapat 2026-12-11 i automatisk webbläsare med pirater, anfall och lite bränsle: avståndsmarkörerna vid skärmkanten (pilar med meter) hamnar ovanpå HUD-panelerna och hjälpraden nere (GUNS PULSE · CLICK FIRE), NÖDANROP-markören ligger över motorpanelen, två hjälprader skrivs på samma ställe i Engineers panel (ALL SYSTEMS och LEFT RIGHT PICK), och vid bordning döljer rutorna överst (ENEMY ALARM, BOARDING) rummens namn. Förslag: en genomgång av allt som skrivs på skärmen i varje läge, fasta zoner som inget annat får rita i (fara överst, poster uppe till vänster, läge och sensorer uppe till höger, HUD och knappar nere), markörer som håller sig utanför zonerna, och en designskiss som artefakt innan något byggs Designskiss 2026-12-11 (användaren: "Kör a med en kommunikationspanel. Designskiss för att se om vi går vidare med idén"): docs/design/prototypes/ui-zones.html, på testbygget https://critical-dev.trythis.one/docs/design/prototypes/ui-zones. Bilder ur spelet i dag, fasta platser (POSTS, DANGER, STATUS, COMMS, PANELS och spelytan) och en kommunikationspanel som går att prova. Frågor UI2 (panelens plats, rek. till vänster under posterna), UI3 (alla händelser bort från mitten, rek. ja utom fara), UI4 (fälls ihop av sig själv efter ungefär åtta sekunder, K för hand, rek. ja), UI5 (panelen på den andra skärmen, rek. ja). Användaren 2026-12-11: först titta på info som inte är relevant eller är överflödig. Genomgång samma dag på samma sida, avsnittet "Det som kan tas bort": TX1–TX22 är fasta texter (hjälprader med tangenter, siffror som staplar och pilar redan visar, rader som står kvar fast de bara behövs en gång) och TX23–TX33 meddelanden som bara bekräftar det man ser. TX3 ändrar beslutet MD2. Väntar på vilka användaren vill behålla. 2026-12-12: avsnittet går att välja i: tryck på en ruta för ta bort eller behåll, rita fritt, och kopiera valet till chatten. Användarens val 2026-12-22: ta bort TX1, TX2, TX3, TX8, TX9, TX13, TX18, TX22 och TX23, och också rutan med ENEMY ALARM (TX34 i rymden, TX35 vid bordning). Inget valt att behålla; de andra (TX4–TX7, TX10–TX12, TX14–TX17, TX19–TX21, TX24–TX33) är inte valda och behålls tills vidare. Byggs som F-323 Byggt 2026-12-22 (R-1297, UI2–UI5 enligt rekommendation): kommunikationspanelen till vänster under posterna, allt utom fara bort från mitten, fälls ihop efter åtta sekunder, U i stället för K (K är skeppets dator), och den syns på den andra skärmen. Pilarna vid kanten håller sig på spelytan och bredvid panelerna, deras ord ligger inte på varandra, och rummens namn döljs under det som ligger över. Inte provat av användaren | 2026-12-22 |
+| D-326 | Regelboken mot spelet: 668 av de 898 byggda reglerna i docs/rules.md saknar test. Gå igenom dem, skriv ett test per regel som går att pröva, och rätta eller rapportera där spelet inte gör som regeln säger. Förslag av agenten 2026-12-22, när användaren hade gott om tokens Resultat 2026-12-22: 564 regler fick test i tests/rulebook-0 till -4, 22 regler märktes som ersatta av nyare regler som spelet följer, och 82 byggda regler saknar test (mest sådant som bara syns på skärmen eller hörs). Avvikelserna blev R-349-delen av B-356, B-355, D-359 och D-360. Ingen spelkod ändrades. | 2026-12-22 |
+| D-327 | Kodgranskning av hela spelet efter fel: simuleringen, sparningar, nätverksspelet och ritningen, med flera granskare som letar var för sig och ett andra varv som prövar varje fynd. Förslag av agenten 2026-12-22 Resultat 2026-12-22: fyra granskare (rymden, insidor, sparning och nätverk, skärm och styrning) och två som prövade fynden. 40 fynd (tre hittades av två granskare var för sig), varav ett avvisat som fel och lagt som designfråga (RB9). Blev B-332 till B-358. Ingen spelkod ändrades. | 2026-12-22 |
