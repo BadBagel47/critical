@@ -34,11 +34,11 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - Fråga SS1: Hur ofta dyker Juggernauten upp? Rekommendation: högst en per omgång hos varje faktion, i de farligare systemen, och som pirat bara nära slutet.
 - Fråga SS2: Vad ger en namngiven pirat? Rekommendation: en prissumma och en unik del som loot, och en eller två sådana per omgång.
 
-**E** – strong model, high level – Värme – väntar på provspel ensam
+**E** – strong model, high level – Värme – väntar på provspel ensam, VÄ1 och VÄ2 avvaktar
 - Besked 2026-11-21 (VÄ5): värmen väntar tills spelet fungerar ensam, efter provspel med skeppets dator (F-034) och Captains skott (F-291).
 - F-084 – Vapen och motorer blir varma och Engineer måste kyla, med uppgraderingar som kyler bättre, så att Engineer får mer att göra
-- Fråga VÄ1: Vad händer när något blir för varmt? Rekommendation: det stängs av en stund, vapnen slutar skjuta och motorerna tappar fart, men skrovet tar ingen skada.
-- Fråga VÄ2: Hur kyler Engineer? Rekommendation: med kraft till kylning i samma panel som kraften i dag, och med uppgraderingar som kyler bättre. En skiss först.
+- Fråga VÄ1 (avvaktar, användaren 2026-12-22): Vad händer när något blir för varmt? Rekommendation: det stängs av en stund, vapnen slutar skjuta och motorerna tappar fart, men skrovet tar ingen skada.
+- Fråga VÄ2 (avvaktar, användaren 2026-12-22): Hur kyler Engineer? Rekommendation: med kraft till kylning i samma panel som kraften i dag, och med uppgraderingar som kyler bättre. En skiss först.
 
 **F** – strong model, high level – Missiler och raketer
 - F-064 – Homing missiles som nytt vapen, raketer som släpper målet om de missar, och ammunition som köps på stationer. Båda kan träffa annat som ligger i banan
@@ -48,7 +48,7 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - F-082 – Anropa skepp och stationer för att be om bränsle, muta eller kräva tribut, så att Captain får en ny uppgift
 - F-083 – Skepp i nöd som ber om bränsle eller reparation, så att det händer saker som inte är strid
 - D-071 – Eskorter som hyrs på stationer mot lön och tar enkla order, så att man kan få skydd
-- Fråga KO1: Hur anropar Captain, utan att det blir krångligt (användaren 2026-12-12: vet inte)? Nytt förslag: ingen meny. Samma knapp som för att docka visar det som passar just det skeppet eller den stationen som är närmast, till exempel be om bränsle av en vänlig station, kräva tribut av ett fraktskepp och muta en pirat, och en mindre knapp bredvid har det näst bästa. Svaret kommer i kommunikationspanelen.
+- Besked KO1 (2026-12-22): ja, en knapp som visar det som passar för det närmaste skeppet eller stationen (be om bränsle, kräv tribut, muta), en mindre knapp bredvid med det näst bästa, och svaret i kommunikationspanelen.
 - Besked KO2 (2026-12-12): två eskorter åt gången, så ser vi om det räcker.
 
 **H** – strong model, high level – Anomalier
@@ -58,36 +58,36 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 **I** – strong model, high level – En värld som förändras
 - F-087 – Händelser som ändrar världen: en station byter ägare, priser rör sig, en sektor blir farligare
 - F-119 – Faktioner i krig med varandra, så att det spelar roll vems uppdrag man tar
-- Fråga VF1: Hur ofta händer något i världen? Rekommendation: ungefär var tionde till femtonde minut, med ett meddelande när det händer.
-- Fråga VF2: Ska två faktioner vara i krig i varje omgång? Rekommendation: ja, ett krig per omgång, där uppdrag för den ena sänker anseendet hos den andra.
+- Besked VF1 (2026-12-22): enligt rekommendation, ungefär var tionde till femtonde minut, med ett meddelande.
+- Besked VF2 (2026-12-22): enligt rekommendation, ett krig per omgång, där uppdrag för den ena sänker anseendet hos den andra.
 
 **J** – strong model, high level – Ljudeffekter
 - F-049 – Gå igenom ljudeffekterna, lägg till de som saknas och förbättra de som finns
-- Fråga LJ1: Görs ljuden som i dag, av spelets egen ljudmotor, eller som inspelade filer? Rekommendation: som i dag, så slipper vi licensfrågor och stora filer.
+- Besked LJ1 (2026-12-22): enligt rekommendation, som i dag med spelets egen ljudmotor.
 
 **K** – strong model, high level – Visuella effekter och feedback
 - F-124 – Gå igenom allt som händer i spelet och se till att skärmen svarar tydligt på det, så att spelet känns mer levande och lättare att läsa
 - F-230 – Olika stjärnor i olika system, i färg och storlek, så att varje system känns eget
-- Fråga VE1: Ska skärmen skaka och blinka mer vid träffar? Rekommendation: lite mer, med ett val i menyn som stänger av skakningar och blixtar, av hänsyn till ljuskänsliga.
+- Besked VE1 (2026-12-22): enligt rekommendation, lite mer, med ett val i menyn som stänger av skakningar och blixtar.
 
 **L** – strong model, high level – Förslag: ekonomi och belöningar
 - D-104 – Ta fram en översikt över hur belöningar, priser, händelser och anseende hänger ihop, så att världen går att balansera
 - D-097 – Ta fram en plan över vad olika skepp lämnar efter sig och hur ofta, så att lootet blir rimligt
-- Fråga EK1: Förslaget om ekonomin skrevs innan den nya världen, butiken och kassorna per roll. Ska det skrivas om innan du svarar på frågorna i det? Rekommendation: ja.
+- Besked EK1 (2026-12-22): ja, förslaget om ekonomin skrivs om först.
 
 **M** – strong model, high level – Svårare start och uppgraderingar som lönar sig
 - F-050 – Justera nivåerna för vapen, sköld, motorer och engineering, så att början känns svår och uppgraderingar blir värda pengarna
-- Fråga SV1: Ska nivåerna justeras först när ekonomin är bestämd? Rekommendation: ja, efter gruppen om ekonomi och belöningar, eftersom priserna och nivåerna hänger ihop.
+- Besked SV1 (2026-12-22): ja, nivåerna justeras efter ekonomin.
 
 **N** – strong model, high level – Handel
 - F-068 – Varor som köps och säljs hos stationer med olika priser, ett lastrum som går att bygga ut och en priskarta, så att man kan tjäna pengar på att frakta
-- Fråga HA1: Var handlar man varor? Rekommendation: i en egen flik i butiken, med en priskarta på stjärnkartan.
-- Fråga HA2: Delar varorna lastrum med malmen? Rekommendation: ja, samma lastrum, som byggs ut.
+- Besked HA1 (2026-12-22): ja, en egen flik i butiken och en priskarta på stjärnkartan.
+- Besked HA2 (2026-12-22): ja, samma lastrum som malmen, som byggs ut.
 
 **O** – strong model, high level – Dialogporträtt (hör ihop med frågan VO4 om röster)
 - F-301 – Porträtt av karaktärerna som byts efter taggar i manuset, så att dialogen får ansikten som reagerar på det som sägs
 - Besked DP1 (2026-11-27): samma stil som spelets grafik, provad på en karaktär först.
-- Fråga DP2: Ska munnen röra sig när någon pratar? Rekommendation: ja, med en bild med öppen mun per uttryck, eftersom det ger mycket liv för lite jobb.
+- Besked DP2 (2026-12-22): ja, munnen rör sig, med en bild med öppen mun per uttryck.
 
 Hos en annan agent: F-048 (musik) är byggd av en annan agent enligt docs/music-brief.md. Det senaste musikvalet gäller tills vidare (användaren, 2026-11-15).
 
