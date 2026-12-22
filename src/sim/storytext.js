@@ -6,7 +6,7 @@
 //   - The contact, the rival and the villain each have a voice, and call over the radio between the steps (R-1223).
 //   - A step is a scene: how it opens, what happens there, and where it leads. The task itself is only in the log.
 //   - The side left out of a choice comes back later, and the contact remembers what the crew chose (R-1224).
-// The convoy is written in full. The cruiser and the signal are drafts with one text of each kind.
+// All three premises are written in full: four culprits and three methods each (D-367).
 import { FACTIONS } from './sides.js';
 import { fill } from '../quest/core.js';
 
@@ -91,7 +91,7 @@ export const PREMISES = {
   },
   cruiser: {
     name: 'Den försvunna kryssaren',
-    full: false,
+    full: true,
     items: [
       'THE FLIGHT RECORDER',
       'A NAV CORE',
@@ -124,6 +124,10 @@ export const PREMISES = {
         who: '{name}, A CHARTER SALVAGE BROKER,',
         hint: 'Every part sold so far went through Charter salvage papers.',
       },
+      engineer: {
+        who: '{name}, HER CHIEF ENGINEER,',
+        hint: 'Her chief engineer went ashore at the last stop and never came back aboard. Nobody asked why.',
+      },
       rival: {
         who: '{name}, CAPTAIN OF {rivalShip},',
         hint: "A ship was seen near the cruiser's last position, just leaving. It was {rivalShip}.",
@@ -138,6 +142,10 @@ export const PREMISES = {
         clue: 'Half her crew was swapped the week before she left. The new names are fake.',
         reveal: 'swapped out her crew',
       },
+      drive: {
+        clue: 'Her jump drive was set to fail on the third jump. The work was done in dock, by someone with a pass.',
+        reveal: 'set her jump drive to fail',
+      },
     },
     color: {
       investigation: [
@@ -145,18 +153,20 @@ export const PREMISES = {
         'A dock hand at the bar wears a patch from the {thing}. He bought it off a scrapper last week.',
         'Two Warden officers at the next table argue about the {thing} in low voices, and stop when the crew sits down.',
         'Somebody is selling bolts from the {thing} as lucky charms. Business is good.',
+        'A widow at the bar asks every new crew whether they have seen the {thing}. Nobody has the heart to say no.',
       ],
       escalation: [
         'Warden patrols stop every ship that carries salvage now. They are looking for the {thing}.',
         'The Wardens pay for any part of the {thing}. Scrappers dump them out the airlock rather than be caught with one.',
         'Somebody has painted the name {thing} on the wall outside the docks, with a line through it.',
         'A Warden patrol takes apart the ship in the next berth, looking for anything from the {thing}.',
+        'The scrap yards have stopped buying Warden plating. Whoever sold it last is not coming back for the money.',
       ],
     },
   },
   signal: {
     name: 'Signalen',
-    full: false,
+    full: true,
     items: [
       'A BEACON SHARD',
       'A DATA SPIKE',
@@ -186,6 +196,10 @@ export const PREMISES = {
         who: '{name}, A DRIFTER RELIC HUNTER,',
         hint: 'The relay it comes from was found by Drifters, and never reported.',
       },
+      clerk: {
+        who: '{name}, A CHARTER TRAFFIC CLERK,',
+        hint: 'The bursts always come an hour after the Charter posts its sailing times. Somebody reads them out.',
+      },
       rival: {
         who: '{name}, CAPTAIN OF {rivalShip},',
         hint: 'One ship is always near when the signal starts. It is {rivalShip}.',
@@ -200,6 +214,10 @@ export const PREMISES = {
         clue: 'The orders are hidden in a public trade broadcast. Anyone could hear them. Nobody listened.',
         reveal: 'hid the orders in a trade broadcast',
       },
+      probe: {
+        clue: 'The signal comes from a probe parked in a dead system, sending whatever it is fed, to whoever listens.',
+        reveal: 'left a probe in a dead system to send the orders',
+      },
     },
     color: {
       investigation: [
@@ -207,12 +225,14 @@ export const PREMISES = {
         'Somebody at the bar plays a recording of the signal for anyone who buys a round. Nobody listens to it twice.',
         'An old radio operator swears the signal used to be music, years ago.',
         'A cargo pilot has taped over her radio. She says the signal kept her awake.',
+        'The bar has a betting board for when the signal comes next. The odds change every hour.',
       ],
       escalation: [
         'The signal comes more often now, and the pirates move faster after it.',
         'Ships fly with their radios off now. Nobody wants to hear the signal, or to be heard by it.',
         'The last raid came eleven minutes after the signal. The bar has started timing them.',
         'Every dock in the region keeps a radio tuned to the dead band now, and someone always listening.',
+        'A trader at the bar says he has heard the signal answered. Nobody believes him, and nobody laughs either.',
       ],
     },
   },
@@ -259,14 +279,14 @@ export const VOICES = {
       ask: "Please. I can't do this alone, and nobody else will help.",
       early: "Did you find anything? Sorry. I'll stop asking. Call me when you do.",
       good: ["Thank you. They'll remember this. So will I.", 'Good. Good. That buys us some friends, at least.'],
-      bad: ["You gave it to them? I hope you know what you're doing.", 'Again? Please tell me you have a plan.'],
+      bad: ["You gave it to them? I hope you know what you're doing.", 'Please tell me you have a plan.'],
       last: "This is it, isn't it? Come back. All of you.",
       betray: "They had my family. I'm sorry. I'm so sorry.",
     },
     gruff: {
       ask: "I'm not asking for pity. I am asking for a name.",
       early: "Don't call me with nothing. Call me with a name.",
-      good: ['Right call. Keep going.', 'Twice now. I owe you a drink.'],
+      good: ['Right call. Keep going.', 'That one will count for something. I owe you a drink.'],
       bad: ["That wasn't yours to give away.", "You're making this harder than it needs to be."],
       last: 'End it.',
       betray: "You'd have done the same. Don't look at me like that.",
@@ -295,10 +315,12 @@ export const VOICES = {
     weary: { meet: "Turn around. I don't want to do this either." },
   },
 };
+// Said by the side left out of a choice. None of them says how many times it has happened, which the text cannot
+// know, and none needs a verb that agrees with the side's name: THE WARDENS and THE DRIFTERS are many (B-362).
 const SNUBBED = [
   '{side} will remember who you sided with.',
-  'Noted. {side} has a long memory.',
-  'That is twice now. {side} does not forget.',
+  'Noted. Nobody at {side} will forget it.',
+  'Word of this will reach every corner of {side}.',
 ];
 const COOLED = [
   'The {short} dock officer at {base} knows what the crew did with {lost}, and makes them wait.',
@@ -525,16 +547,16 @@ const GOALS = {
   choose: 'Decide who gets {carries}: {sideA} or {sideB}.',
   raid: 'Take the star map from the vault of {base} in {system}.',
 };
-// The way out if something goes wrong, so that the crew never gets stuck (R-1214).
+// The way out if something goes wrong, so that the crew never gets stuck (R-1214). Each says what the game does
+// (D-365, ST3).
 export const FALLBACKS = {
-  talk: 'If the base is closed to the crew, the person meets them in the sanctuary instead.',
+  talk: 'If the base is closed to the crew, docking there is enough: the person comes out to the ship.',
   acquire: 'The price is never more than the crew has. With no credits, the trader takes ore or a favour.',
   search: 'The wreck cannot be blown up while the story needs it, and what is in it is never lost.',
   scan: 'The signal shows on the system map once the crew is there, also without a bought sensor.',
-  fight:
-    'If the target gets away, it turns up again in a system next to this one. What it carries drops when it is shot down.',
+  fight: 'If the target gets away, it turns up again where it was. What it carries drops when it is shot down.',
   board: 'If the ship is destroyed instead of disabled, what the crew wanted is found in the wreck it leaves.',
-  deliver: 'If the base is closed to the crew, the person meets them in the sanctuary instead.',
+  deliver: 'If the base is closed to the crew, docking there is enough: the person comes out to the ship.',
   choose: 'Either choice leads on to the end.',
   raid: 'The star map cannot be destroyed. If the crew loses, it is still in the vault for the next try.',
 };

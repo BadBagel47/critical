@@ -64,7 +64,8 @@ const SECOND = [
   'DRIFT',
   'GATE',
   'BELT',
-  'PIER',
+  // Not a word bases are named with (STATION), nor HAVEN, the sanctuary's (B-364).
+  'SHELF',
   'WAKE',
   'SHOAL',
   'VERGE',
@@ -76,7 +77,7 @@ const SECOND = [
   'BASIN',
   'CROSS',
   'STRAND',
-  'HAVEN',
+  'LEE',
   'REST',
   'TIDE',
   'FIELD',
