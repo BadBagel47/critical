@@ -70,47 +70,47 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1086 | Ett vrak har 0 eller 1 bränslecell, och en cell räcker till ett hopp. En station har en cell i valvet. | byggd | Användaren 2026-11-16 | tests/world.test.js |
 | R-1087 | Bränslemätaren visar med markeringar hur många hopp skeppet kan göra, utan siffror. | byggd | Användaren 2026-11-16 | tests/world.test.js |
 | R-1088 | Krediterna från alla belöningar räknas om efter antalet spelare, gånger 1, 0,75 och 0,6 för en, två och tre, så att en besättning på tre tjänar ungefär en femtedel mer än en ensam spelare totalt. | förslag | Agenten 2026-11-16, utifrån docs/economy.md | – |
-| R-001 | Överladdningen av vapen och sköld är borttagen, och bara motorernas överladdning (boosten) finns kvar. | byggd | HANDOFF beslut 2026-11-16 | saknas |
+| R-001 | Överladdningen av vapen och sköld är borttagen, och bara motorernas överladdning (boosten) finns kvar. | byggd | HANDOFF beslut 2026-11-16 | tests/rulebook-0.test.js |
 | R-002 | En träff på skölden nollställer en boost som håller på att laddas. | byggd | HANDOFF beslut 2026-11-16; proposal-world.md steg 2 fråga 2, BACKLOG F-197 | tests/fuel.test.js |
-| R-003 | Bränslet är gratis bara på besättningens egen varvsstation. | byggd | HANDOFF beslut 2026-11-16; proposal-world.md steg 2, BACKLOG D-100, proposal-economy.md 1.5 regel 9 (bestämt) | saknas |
-| R-004 | Solcellerna tar en slot. | byggd | HANDOFF beslut 2026-11-16 | saknas |
+| R-003 | Bränslet är gratis bara på besättningens egen varvsstation. | byggd | HANDOFF beslut 2026-11-16; proposal-world.md steg 2, BACKLOG D-100, proposal-economy.md 1.5 regel 9 (bestämt) | tests/rulebook-0.test.js |
+| R-004 | Solcellerna tar en slot. | byggd | HANDOFF beslut 2026-11-16 | tests/rulebook-0.test.js |
 | R-005 | Solcellerna fyller bränsle för ett hopp på ungefär fem minuter. | byggd | HANDOFF beslut 2026-11-16 | tests/fuel.test.js |
-| R-006 | Hopp kostar bränsle. | byggd | HANDOFF beslut | saknas |
-| R-007 | Bränsle kostar pengar hos neutrala stationer. | byggd | HANDOFF beslut | saknas |
-| R-008 | Bränsle förbrukas av gasen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-009 | Med tom tank står skeppet nästan still. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-006 | Hopp kostar bränsle. | byggd | HANDOFF beslut | tests/rulebook-0.test.js |
+| R-007 | Bränsle kostar pengar hos neutrala stationer. | byggd | HANDOFF beslut | tests/rulebook-0.test.js |
+| R-008 | Bränsle förbrukas av gasen. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-009 | Med tom tank står skeppet nästan still. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
 | R-010 | Man ska kunna få slut på både bränsle och pengar. | byggd | HANDOFF beslut 2026-11-15; proposal-world.md steg 2 och "Aldrig låsa sig", BACKLOG D-100 | tests/fuel.test.js |
-| R-011 | Bränsle kommer inte tillbaka av sig självt; vägarna ut är asteroider som ger bränsle och solceller som köps. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-012 | Långa sträckor inom ett system tas med en speed boost som laddas upp. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-013 | Boosten laddas fortare med mer energi till motorerna. | byggd | HANDOFF beslut 2026-11-15; proposal-world.md steg 2, BACKLOG F-197 | saknas |
-| R-014 | Boosten nollställs av beskjutning, och samma regel gäller hoppet till ett nytt system. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-015 | Boosten är samma sak som överladdningen av motorerna. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-016 | Tanken rymmer 100 bränsle, och Fuel Tank ger 60 till. | byggd | proposal-world.md steg 2 (Läget i dag), proposal-economy.md 1.1, proposal-items.md 1 | saknas |
-| R-017 | Ett hopp kostar 25 bränsle, eller 15 med Jump Coils. | byggd | proposal-world.md steg 2, proposal-economy.md 1.2 | saknas |
-| R-018 | Ett hopp laddas i 8 sekunder, och Jump Coils kortar tiden (4 sekunder enligt src). | byggd | proposal-world.md steg 2, src/sim/balance.js | saknas |
-| R-019 | Bränslet kommer inte tillbaka av sig självt. | byggd | proposal-world.md steg 2, BACKLOG D-100 | saknas |
+| R-011 | Bränsle kommer inte tillbaka av sig självt; vägarna ut är asteroider som ger bränsle och solceller som köps. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-012 | Långa sträckor inom ett system tas med en speed boost som laddas upp. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-013 | Boosten laddas fortare med mer energi till motorerna. | byggd | HANDOFF beslut 2026-11-15; proposal-world.md steg 2, BACKLOG F-197 | tests/rulebook-0.test.js |
+| R-014 | Boosten nollställs av beskjutning, och samma regel gäller hoppet till ett nytt system. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-015 | Boosten är samma sak som överladdningen av motorerna. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-016 | Tanken rymmer 100 bränsle, och Fuel Tank ger 60 till. | ersatt av: R-1125 | proposal-world.md steg 2 (Läget i dag), proposal-economy.md 1.1, proposal-items.md 1; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-017 | Ett hopp kostar 25 bränsle, eller 15 med Jump Coils. | byggd | proposal-world.md steg 2, proposal-economy.md 1.2 | tests/rulebook-0.test.js |
+| R-018 | Ett hopp laddas i 8 sekunder, och Jump Coils kortar tiden (4 sekunder enligt src). | byggd | proposal-world.md steg 2, src/sim/balance.js | tests/rulebook-0.test.js |
+| R-019 | Bränslet kommer inte tillbaka av sig självt. | byggd | proposal-world.md steg 2, BACKLOG D-100 | tests/rulebook-0.test.js |
 | R-020 | Med tom tank kryper skeppet fram på en femtedels kraft. | byggd | proposal-world.md steg 2 och "Aldrig låsa sig", BACKLOG D-100 | tests/fuel.test.js |
-| R-021 | Full gas drar ungefär 0,2 bränsle i sekunden, så en full tank räcker till åtta till tio minuters gas. | byggd | proposal-economy.md 1.2 | saknas |
-| R-022 | Speed boost är motorernas överladdning. Engineer eller Captain laddar den med Z, och Captain släpper den. | byggd | proposal-world.md steg 2, BACKLOG F-197 | saknas |
-| R-023 | Boosten ger 1,7 gånger dragkraften i 12 sekunder. | byggd | BACKLOG F-197 | saknas |
-| R-024 | Boosten drar bränsle i samma takt som den ökar farten, så den sparar tid men inte bränsle. | byggd | BACKLOG F-197, proposal-world.md steg 2 (förslag) | saknas |
+| R-021 | Full gas drar ungefär 0,2 bränsle i sekunden, så en full tank räcker till åtta till tio minuters gas. | ersatt av: R-1125 | proposal-economy.md 1.2; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-022 | Speed boost är motorernas överladdning. Engineer eller Captain laddar den med Z, och Captain släpper den. | byggd | proposal-world.md steg 2, BACKLOG F-197 | tests/rulebook-0.test.js |
+| R-023 | Boosten ger 1,7 gånger dragkraften i 12 sekunder. | byggd | BACKLOG F-197 | tests/rulebook-0.test.js |
+| R-024 | Boosten drar bränsle i samma takt som den ökar farten, så den sparar tid men inte bränsle. | byggd | BACKLOG F-197, proposal-world.md steg 2 (förslag) | tests/rulebook-0.test.js |
 | R-025 | Ett hopp som laddas börjar om vid en träff, så att man inte kan fly ur en strid. | byggd | proposal-world.md steg 2, BACKLOG F-197 | tests/fuel.test.js |
-| R-026 | En scanning kostar 3 bränsle. | byggd | proposal-world.md steg 2, BACKLOG D-100, src/sim/balance.js | saknas |
+| R-026 | En scanning kostar 3 bränsle. | byggd | proposal-world.md steg 2, BACKLOG D-100, src/sim/balance.js | tests/rulebook-0.test.js |
 | R-027 | Varje asteroid som går sönder lämnar en bit malm. | byggd | proposal-world.md steg 2, BACKLOG F-085 | tests/fuel.test.js |
-| R-028 | Man plockar upp malm genom att flyga över den eller dra in den med traktorstrålen, och lastrummet tar högst 30 bitar. | byggd | BACKLOG F-085 | saknas |
-| R-029 | Malm blir bränsle av sig själv, men bara när tanken inte räcker till ett hopp. | byggd | proposal-world.md steg 2, BACKLOG F-085, D-100 | saknas |
-| R-030 | Den malm som inte går till bränsle säljs på stationer (SELL ORE). | byggd | proposal-world.md steg 2, BACKLOG F-085 | saknas |
-| R-031 | En bit malm ger 4 bränsle eller säljs för 6 krediter. | byggd | src/sim/balance.js | saknas |
-| R-032 | Vanliga vapen bryter asteroider och behöver ingen ammunition. | byggd | BACKLOG F-085, D-100, proposal-world.md steg 2 (förslag) | saknas |
-| R-033 | Solceller kostar 200 krediter, tar en systemslot och fyller ungefär ett hopps bränsle på fem minuter. | byggd | proposal-world.md steg 2, BACKLOG F-194 | saknas |
-| R-034 | Bränsle hos vänliga stationer kostar 70 procent av normalpriset. | byggd | proposal-world.md steg 2, BACKLOG D-100 | saknas |
-| R-035 | Bränsle hos neutrala stationer kostar 1 kredit per enhet, alltså 100 för en full tank. | byggd | proposal-economy.md 1.2 | saknas |
-| R-036 | En bränslecell ger 25 bränsle. | byggd | proposal-economy.md 1.1 | saknas |
-| R-037 | Man kan inte hoppa medan skeppet ligger dockat eller någon i besättningen är kvar i det man bordat. | byggd | src/sim/sectors.js, BACKLOG F-211 | saknas |
-| R-038 | Man anländer en liten bit från basen, med nosen mot den och svag motoreffekt, och glider dit. | byggd | proposal-world.md steg 3, BACKLOG F-196 och D-089, src/sim/balance.js | saknas |
-| R-039 | Man hamnar aldrig i stjärnan efter ett hopp, och aldrig så nära att man inte hinner styra bort. | byggd | proposal-world.md steg 3, BACKLOG D-089, src/sim/balance.js | saknas |
-| R-040 | Vid en fientlig bas anländer man utanför basens räckvidd. | byggd | proposal-world.md steg 3 (förslag), src/sim/balance.js | saknas |
-| R-041 | Man kan hoppa tillbaka, och ett system är som man lämnade det. | byggd | proposal-world.md steg 3, BACKLOG D-031, src/sim/sectors.js | saknas |
+| R-028 | Man plockar upp malm genom att flyga över den eller dra in den med traktorstrålen, och lastrummet tar högst 30 bitar. | byggd | BACKLOG F-085 | tests/rulebook-0.test.js |
+| R-029 | Malm blir bränsle av sig själv, men bara när tanken inte räcker till ett hopp. | byggd | proposal-world.md steg 2, BACKLOG F-085, D-100 | tests/rulebook-0.test.js |
+| R-030 | Den malm som inte går till bränsle säljs på stationer (SELL ORE). | byggd | proposal-world.md steg 2, BACKLOG F-085 | tests/rulebook-0.test.js |
+| R-031 | En bit malm ger 4 bränsle eller säljs för 6 krediter. | byggd | src/sim/balance.js | tests/rulebook-0.test.js |
+| R-032 | Vanliga vapen bryter asteroider och behöver ingen ammunition. | byggd | BACKLOG F-085, D-100, proposal-world.md steg 2 (förslag) | tests/rulebook-0.test.js |
+| R-033 | Solceller kostar 200 krediter, tar en systemslot och fyller ungefär ett hopps bränsle på fem minuter. | byggd | proposal-world.md steg 2, BACKLOG F-194 | tests/rulebook-0.test.js |
+| R-034 | Bränsle hos vänliga stationer kostar 70 procent av normalpriset. | byggd | proposal-world.md steg 2, BACKLOG D-100 | tests/rulebook-0.test.js |
+| R-035 | Bränsle hos neutrala stationer kostar 1 kredit per enhet, alltså 100 för en full tank. | ersatt av: R-1125 | proposal-economy.md 1.2; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-036 | En bränslecell ger 25 bränsle. | byggd | proposal-economy.md 1.1 | tests/rulebook-0.test.js |
+| R-037 | Man kan inte hoppa medan skeppet ligger dockat eller någon i besättningen är kvar i det man bordat. | byggd | src/sim/sectors.js, BACKLOG F-211 | tests/rulebook-0.test.js |
+| R-038 | Man anländer en liten bit från basen, med nosen mot den och svag motoreffekt, och glider dit. | byggd | proposal-world.md steg 3, BACKLOG F-196 och D-089, src/sim/balance.js | tests/rulebook-0.test.js |
+| R-039 | Man hamnar aldrig i stjärnan efter ett hopp, och aldrig så nära att man inte hinner styra bort. | byggd | proposal-world.md steg 3, BACKLOG D-089, src/sim/balance.js | tests/rulebook-0.test.js |
+| R-040 | Vid en fientlig bas anländer man utanför basens räckvidd. | byggd | proposal-world.md steg 3 (förslag), src/sim/balance.js | tests/rulebook-0.test.js |
+| R-041 | Man kan hoppa tillbaka, och ett system är som man lämnade det. | byggd | proposal-world.md steg 3, BACKLOG D-031, src/sim/sectors.js | tests/rulebook-0.test.js |
 | R-042 | Hoppen med bränsle är en viktig del av spelet. | bestämd | HANDOFF beslut 2026-11-15 | – |
 | R-043 | Vid hopp till ett utforskat system väljer Captain vilken bas man anländer vid, med förvald bas i ordningen vänlig, neutral, fientlig. | byggd | HANDOFF beslut 2026-11-15; proposal-world.md steg 3, BACKLOG D-089 | tests/world.test.js |
 | R-044 | Vid hopp till ett okänt system slumpas ankomstplatsen. | byggd | HANDOFF beslut 2026-11-15; proposal-world.md steg 3, BACKLOG D-089 | tests/world.test.js |
@@ -134,44 +134,44 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 |---|---|---|---|---|
 | R-1089 | De flesta system har 2–3 hoppvägar, och några tomma system längst ut är återvändsgränder med en enda väg. Slutet har också en enda väg in (R-1099). | byggd | Användaren 2026-11-16 (krock 9) | tests/world.test.js |
 | R-058 | Sektorer nås med stjärnkartor som hittas eller köps. | ersatt av: R-115 och R-120 | HANDOFF beslut | – |
-| R-059 | Det går att hoppa tillbaka till sektorer man varit i, och de är som de lämnades (tills vidare). | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-060 | Det är fri sikt i rymden. | byggd | HANDOFF beslut | saknas |
-| R-061 | Stillastående objekt ligger kvar på kartan i senast kända läge, och skepp syns bara medan de ses. | byggd | HANDOFF beslut | saknas |
-| R-062 | Det finns fem fasta sektorer: Kestrel Drift, Ash Belt, Hollow Reach, The Narrows och The Maw. | byggd | HANDOFF beslut 2026-11-14; proposal-economy.md 1.5 regel 3, src/sim/sectors.js | saknas |
-| R-063 | Stjärnkartor kan ligga i valv. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-064 | Ett nödanrop visar var stationen ligger, även om den inte är hittad. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-065 | Scannerpuls, sonder och radarbojar finns från start tills butiken är byggd. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-059 | Det går att hoppa tillbaka till sektorer man varit i, och de är som de lämnades (tills vidare). | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-060 | Det är fri sikt i rymden. | byggd | HANDOFF beslut | tests/rulebook-0.test.js |
+| R-061 | Stillastående objekt ligger kvar på kartan i senast kända läge, och skepp syns bara medan de ses. | byggd | HANDOFF beslut | tests/rulebook-0.test.js |
+| R-062 | Det finns fem fasta sektorer: Kestrel Drift, Ash Belt, Hollow Reach, The Narrows och The Maw. | ersatt av: R-1200 (genererad värld, D-089) | HANDOFF beslut 2026-11-14; proposal-economy.md 1.5 regel 3, src/sim/sectors.js; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-063 | Stjärnkartor kan ligga i valv. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-064 | Ett nödanrop visar var stationen ligger, även om den inte är hittad. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-065 | Scannerpuls, sonder och radarbojar finns från start tills butiken är byggd. | ersatt av: R-1146 och R-1148 | HANDOFF beslut 2026-11-14; D-326 2026-12-22: spelet följer den nyare regeln | – |
 | R-066 | Sonder och bojar fylls på av sig själva med tiden. | ersatt av: R-1148; fortfarande byggt | HANDOFF beslut 2026-11-14 | – |
-| R-067 | Kartan öppnas med M av vem som helst. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-068 | Kartans verktyg används från Engineer-posten. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-069 | Systemen finns i tre storlekar. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-070 | Kartans skala följer systemets storlek. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-071 | Asteroider finns i varje system men aldrig runt baser, och i större samlingar på vissa ställen. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-072 | Asteroider genereras så att de inte tar slut. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-073 | Varje system har en stjärna i mitten och ett asteroidbälte. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-074 | Kartan inuti ett system har ingen fog of war och visar stjärnan och det skeppet ser. | byggd | HANDOFF beslut 2026-11-15; proposal-world.md steg 1, BACKLOG F-199 | saknas |
-| R-075 | En scanning kostar bränsle och visar hela systemet som en engångsbild av nuläget. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-076 | Asteroider är det enda skeppet krockar med. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-077 | Stjärnans mitt spränger ett skepp utan bra sköld, men med mycket sköld klarar man sig. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-078 | Systemets kant är ett dis av stoft och is som bromsar skeppet tills det stannar. | byggd | HANDOFF beslut 2026-11-15; proposal-world.md steg 1, BACKLOG F-196 | saknas |
-| R-079 | Stjärnan och diset är påslagna i alla spel. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-080 | Andra skepp påverkas inte av stjärnan eller diset (avvikelse). | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-196 | saknas |
-| R-081 | Systemen är runda som ett solsystem, med en stjärna i mitten och ett asteroidbälte. | byggd | proposal-world.md steg 1, BACKLOG F-196 | saknas |
+| R-067 | Kartan öppnas med M av vem som helst. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-068 | Kartans verktyg används från Engineer-posten. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-069 | Systemen finns i tre storlekar. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-070 | Kartans skala följer systemets storlek. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-071 | Asteroider finns i varje system men aldrig runt baser, och i större samlingar på vissa ställen. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-072 | Asteroider genereras så att de inte tar slut. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-073 | Varje system har en stjärna i mitten och ett asteroidbälte. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-074 | Kartan inuti ett system har ingen fog of war och visar stjärnan och det skeppet ser. | byggd | HANDOFF beslut 2026-11-15; proposal-world.md steg 1, BACKLOG F-199 | tests/rulebook-0.test.js |
+| R-075 | En scanning kostar bränsle och visar hela systemet som en engångsbild av nuläget. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-076 | Asteroider är det enda skeppet krockar med. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-077 | Stjärnans mitt spränger ett skepp utan bra sköld, men med mycket sköld klarar man sig. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-078 | Systemets kant är ett dis av stoft och is som bromsar skeppet tills det stannar. | byggd | HANDOFF beslut 2026-11-15; proposal-world.md steg 1, BACKLOG F-196 | tests/rulebook-0.test.js |
+| R-079 | Stjärnan och diset är påslagna i alla spel. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-0.test.js |
+| R-080 | Andra skepp påverkas inte av stjärnan eller diset (avvikelse). | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-196 | tests/rulebook-0.test.js |
+| R-081 | Systemen är runda som ett solsystem, med en stjärna i mitten och ett asteroidbälte. | byggd | proposal-world.md steg 1, BACKLOG F-196 | tests/rulebook-0.test.js |
 | R-082 | Systemen finns i tre storlekar: 1200, 1800 och 2400 punkter från mitten. | ersatt av: R-1200 | proposal-world.md steg 1 (förslag), BACKLOG F-196, src/sim/balance.js | saknas |
 | R-1200 | Systemen finns i tre storlekar: 3000, 4000 och 5000 punkter från mitten till kanten. | byggd | Användaren 2026-11-16 (F-258, kartsimuleringen) | tests/sim.test.js |
 | R-083 | Diset ritas som en mjuk ring på kartan. | byggd | proposal-world.md steg 1 | saknas |
-| R-084 | Stjärnans mitt bränner först skölden och sedan skrovet tre gånger hårdare. | byggd | proposal-world.md steg 1, BACKLOG F-196 | saknas |
-| R-085 | Med vanlig sköld går skeppet förlorat rakt över stjärnan, men med den bättre skölden och all energi på sköld och motorer klarar det sig. | byggd | proposal-world.md steg 1, BACKLOG F-196 | saknas |
-| R-086 | Stjärnans farliga område är litet, och skadan stiger ju närmare mitten man kommer. | byggd | proposal-world.md steg 1 (förslag), src/sim/balance.js | saknas |
+| R-084 | Stjärnans mitt bränner först skölden och sedan skrovet tre gånger hårdare. | byggd | proposal-world.md steg 1, BACKLOG F-196 | tests/rulebook-0.test.js |
+| R-085 | Med vanlig sköld går skeppet förlorat rakt över stjärnan, men med den bättre skölden och all energi på sköld och motorer klarar det sig. | byggd | proposal-world.md steg 1, BACKLOG F-196 | tests/rulebook-0.test.js |
+| R-086 | Stjärnans farliga område är litet, och skadan stiger ju närmare mitten man kommer. | byggd | proposal-world.md steg 1 (förslag), src/sim/balance.js | tests/rulebook-0.test.js |
 | R-087 | Det finns asteroider i varje system, så att man alltid kan skaffa bränsle. | byggd | proposal-world.md steg 1 och steg 3 besked, BACKLOG D-089 och D-100 | tests/world.test.js |
 | R-088 | Asteroiderna ligger i ett bälte och i två till fyra tätare fält, aldrig närmare en station än 330. | byggd | proposal-world.md steg 1, BACKLOG F-200 | saknas |
-| R-089 | Nya asteroider kommer till utom synhåll, så att fälten aldrig tar slut. | byggd | proposal-world.md steg 1, BACKLOG F-200 | saknas |
-| R-090 | Asteroider är det enda skeppet krockar med. Över baser, skepp, vrak och pods flyger man. | byggd | proposal-world.md steg 1, BACKLOG F-200 | saknas |
-| R-091 | En stor asteroid som skjuts sönder blir två mellanstora, en mellanstor blir två små, och en liten försvinner. | byggd | BACKLOG F-200 | saknas |
-| R-092 | En scanning (Q) lägger allt i systemet på kartan som en engångsbild och visar asteroidfälten. | byggd | proposal-world.md steg 1, BACKLOG F-199 | saknas |
-| R-093 | Engineer har sonder och bojar som förbrukas och fylls på (3 sonder och 2 bojar enligt src). | byggd | proposal-items.md 1, src/sim/balance.js | saknas |
-| R-094 | En stjärnkarta kostar 100 hos en vänlig station och 150 hos en neutral. | byggd | proposal-economy.md 1.2 | saknas |
-| R-095 | Ett vraks valv har 35 procents chans på en stjärnkarta om en saknas, en stations valv har den alltid, och en karta man redan har ger 60 krediter. | byggd | proposal-economy.md 1.1 och 2.1 | saknas |
+| R-089 | Nya asteroider kommer till utom synhåll, så att fälten aldrig tar slut. | byggd | proposal-world.md steg 1, BACKLOG F-200 | tests/rulebook-0.test.js |
+| R-090 | Asteroider är det enda skeppet krockar med. Över baser, skepp, vrak och pods flyger man. | byggd | proposal-world.md steg 1, BACKLOG F-200 | tests/rulebook-0.test.js |
+| R-091 | En stor asteroid som skjuts sönder blir två mellanstora, en mellanstor blir två små, och en liten försvinner. | byggd | BACKLOG F-200 | tests/rulebook-0.test.js |
+| R-092 | En scanning (Q) lägger allt i systemet på kartan som en engångsbild och visar asteroidfälten. | byggd | proposal-world.md steg 1, BACKLOG F-199 | tests/rulebook-0.test.js |
+| R-093 | Engineer har sonder och bojar som förbrukas och fylls på (3 sonder och 2 bojar enligt src). | byggd | proposal-items.md 1, src/sim/balance.js | tests/rulebook-0.test.js |
+| R-094 | En stjärnkarta kostar 100 hos en vänlig station och 150 hos en neutral. | byggd | proposal-economy.md 1.2 | tests/rulebook-0.test.js |
+| R-095 | Ett vraks valv har 35 procents chans på en stjärnkarta om en saknas, en stations valv har den alltid, och en karta man redan har ger 60 krediter. | byggd | proposal-economy.md 1.1 och 2.1 | tests/rulebook-0.test.js |
 | R-096 | Det ska finnas många system, mindre än dagens sektorer och runda som ett solsystem. | bestämd | HANDOFF beslut 2026-11-15 | – |
 | R-097 | En systemradar som köps visar vilken sida grannsystemen hör till. | bestämd | HANDOFF beslut 2026-11-15 | – |
 | R-098 | Det minsta antalet system ska vara fler än fem. | bestämd | HANDOFF beslut 2026-11-15 | – |
@@ -183,7 +183,7 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-104 | Olika system får olika stjärnor när kartan blir genererad. | bestämd | HANDOFF beslut 2026-11-15 | – |
 | R-105 | Kartans storlek väljs vid start. | byggd | HANDOFF beslut 2026-11-14 | tests/world.test.js |
 | R-106 | Startsystemet är en fristad nära kartans mitt, utan pirater och utan faktioner som bråkar. | byggd | HANDOFF beslut 2026-11-16; proposal-world.md steg 3 besked, BACKLOG F-213 och D-089 | tests/world.test.js |
-| R-107 | Kartan ska inte vara symmetrisk. | byggd | HANDOFF beslut 2026-11-16; proposal-bases.md §5; BACKLOG F-213 och D-089 | saknas |
+| R-107 | Kartan ska inte vara symmetrisk. | byggd | HANDOFF beslut 2026-11-16; proposal-bases.md §5; BACKLOG F-213 och D-089 | tests/rulebook-0.test.js |
 | R-108 | Det minsta valet av antal system ska ge ungefär två timmars spel. | bestämd | proposal-bases.md §2 | – |
 | R-109 | Startsystemet är en fristad utan pirater och utan bråkande faktioner, med bara en neutral bas. | byggd | proposal-bases.md §5 | tests/sim.test.js |
 | R-110 | Fristaden ligger i eller nära mitten av stjärnkartan. | byggd | proposal-bases.md §5 | tests/world.test.js |
@@ -214,7 +214,7 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-128 | Stjärnkartan visar ett system i ägarens färg och ett omstritt system randigt i båda färgerna. | byggd | proposal-world.md steg 3 besked, BACKLOG D-089 | saknas |
 | R-129 | Status syns bara för system som man har köpt karta över, scannat eller satt ut en boj i. | byggd | proposal-world.md steg 3 besked, BACKLOG D-089 | tests/world.test.js |
 | R-130 | Systemen närmast fristaden är lätta. | byggd | proposal-bases.md §5 | tests/world.test.js |
-| R-131 | Systemen sprids i klungor med tomrum emellan, och hoppvägar går mellan närmaste grannar med några genvägar, återvändsgränder och slingor. | byggd | proposal-bases.md §5; BACKLOG D-089 (agentens förslag i proposal-bases.md avsnitt 5) Byggt som agentens förslag i världssteg 3. | saknas |
+| R-131 | Systemen sprids i klungor med tomrum emellan, och hoppvägar går mellan närmaste grannar med några genvägar, återvändsgränder och slingor. | byggd | proposal-bases.md §5; BACKLOG D-089 (agentens förslag i proposal-bases.md avsnitt 5) Byggt som agentens förslag i världssteg 3. | tests/rulebook-0.test.js |
 | R-132 | Varje faktion får ett sammanhängande område, inte jämna tårtbitar. | förslag | proposal-bases.md §5 | – |
 | R-133 | Piraternas slutbas ligger långt ut, och dolda system ligger utanför de vanliga vägarna. | förslag | proposal-bases.md §5 | – |
 | R-134 | Baserna ligger stilla på olika avstånd från stjärnan, och inget rör sig i banor. | förslag | proposal-world.md steg 1 | – |
@@ -229,106 +229,106 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | Nr | Regel | Status | Källa | Test |
 |---|---|---|---|---|
 | R-140 | Dockning ska vara enkel. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-141 | Nosen behöver vara inom 48 punkter från dockningsarmen för att docka (förut 20). | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-142 | Närmaste dockningsarm väljs. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-143 | Skeppet dras in och vrids rätt av sig självt på ungefär en sekund. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-144 | Farten får vara högst 32 vid dockning. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-145 | Stationer är vänliga, neutrala eller fientliga mot besättningen. | byggd | HANDOFF beslut | saknas |
-| R-146 | Skeppet kan bara byggas om vid en station med shipyard. | byggd | HANDOFF beslut | saknas |
-| R-147 | En vänlig eller neutral station som anfalls kan sända nödanrop. | byggd | HANDOFF beslut | saknas |
-| R-148 | En station som inte överlever ett anfall faller till piraterna och blir fientlig. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-149 | En station som fallit till piraterna måste tas över för att bli vänlig igen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-150 | Baser har turrets och sköld. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-151 | Dockade skepp får en liten extra sköld som syns på sköldmätaren och går att uppgradera. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-152 | En fientlig station tas över från en terminal i dess valv. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-141 | Nosen behöver vara inom 48 punkter från dockningsarmen för att docka (förut 20). | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-142 | Närmaste dockningsarm väljs. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-143 | Skeppet dras in och vrids rätt av sig självt på ungefär en sekund. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-144 | Farten får vara högst 32 vid dockning. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-145 | Stationer är vänliga, neutrala eller fientliga mot besättningen. | byggd | HANDOFF beslut | tests/rulebook-0.test.js |
+| R-146 | Skeppet kan bara byggas om vid en station med shipyard. | byggd | HANDOFF beslut | tests/rulebook-0.test.js |
+| R-147 | En vänlig eller neutral station som anfalls kan sända nödanrop. | byggd | HANDOFF beslut | tests/rulebook-0.test.js |
+| R-148 | En station som inte överlever ett anfall faller till piraterna och blir fientlig. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-149 | En station som fallit till piraterna måste tas över för att bli vänlig igen. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-150 | Baser har turrets och sköld. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-151 | Dockade skepp får en liten extra sköld som syns på sköldmätaren och går att uppgradera. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-152 | En fientlig station tas över från en terminal i dess valv. | ersatt av: R-193 | HANDOFF beslut 2026-11-14; D-326 2026-12-22: spelet följer den nyare regeln | – |
 | R-153 | Stationerna är 192 punkter tvärs över, mot fregattens 108 på längden. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-154 | Ett nödanrop som ingen svarar på avgörs av stationens eget försvar, som klarar sig eller faller till piraterna. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-154 | Ett nödanrop som ingen svarar på avgörs av stationens eget försvar, som klarar sig eller faller till piraterna. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
 | R-155 | F vid en vänlig eller neutral station går ombord, utan lås och utan krav på laddad teleporter. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-156 | Att lägga ut kallar hem dem som är ombord på en station, utan teleport och utan kostnad. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-157 | En station som blir fientlig får en ny insida. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-158 | En övertagen station får diskar nästa gång någon går in. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-156 | Att lägga ut kallar hem dem som är ombord på en station, utan teleport och utan kostnad. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-157 | En station som blir fientlig får en ny insida. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-158 | En övertagen station får diskar nästa gång någon går in. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
 | R-159 | En station har fyra kanontorn. | ersatt av: R-1163 | HANDOFF beslut 2026-11-14 | saknas |
-| R-160 | En stations sköld är 200 och börjar laddas efter fem sekunder utan träffar. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-161 | En stations skrov är 1500 och lagas efter tjugo sekunder utan träffar. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-160 | En stations sköld är 200 och börjar laddas efter fem sekunder utan träffar. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-161 | En stations skrov är 1500 och lagas efter tjugo sekunder utan träffar. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
 | R-162 | En träff på ett kanontorn slår ut tornet. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-163 | En piratstations kanoner gör dubbel skada. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-164 | En station som fallit till piraterna tas över som andra piratstationer och blir då besättningens. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-165 | En station som besättningen själv skjutit ner till noll tystnar bara och byter inte ägare. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-166 | Dockningsskölden är 40, och 90 med uppgraderingen Docking Field. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-167 | Dockningsskölden laddas på fyra sekunder och försvinner när skeppet lägger ut. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-168 | Under en sådan strid släpper stationen inte in någon. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-169 | En neutral bas ska gå att ta över inifrån, med stor risk: red alert, bounty hunters som anfaller skeppet och sjunkande anseende. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-170 | Stationer kan falla till angripare även när besättningen är i ett annat system (på prov). | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §14 | saknas |
-| R-171 | En station som anfalls varnar i tre nivåer, low, medium och high, efter hur stor risken är att den faller. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-163 | En piratstations kanoner gör dubbel skada. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-164 | En station som fallit till piraterna tas över som andra piratstationer och blir då besättningens. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-165 | En station som besättningen själv skjutit ner till noll tystnar bara och byter inte ägare. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-166 | Dockningsskölden är 40, och 90 med uppgraderingen Docking Field. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-167 | Dockningsskölden laddas på fyra sekunder och försvinner när skeppet lägger ut. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-168 | Under en sådan strid släpper stationen inte in någon. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-169 | En neutral bas ska gå att ta över inifrån, med stor risk: red alert, bounty hunters som anfaller skeppet och sjunkande anseende. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-170 | Stationer kan falla till angripare även när besättningen är i ett annat system (på prov). | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §14 | tests/rulebook-0.test.js |
+| R-171 | En station som anfalls varnar i tre nivåer, low, medium och high, efter hur stor risken är att den faller. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
 | R-172 | Ljusen på dockningsarmarnas spetsar visar hållningen: grönt vänlig, vitt neutral, gult avvaktande, släckt stängd och rött fientlig. | byggd | HANDOFF beslut 2026-11-14 | tests/base.test.js |
-| R-173 | Dockningsarmarna är infällda och fälls ut när ett skepp är inom 150 punkter och rör sig långsamt. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-174 | Spelet börjar vid den egna varvsstationen och inte i systemets mitt. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-175 | Skeppet startar så nära varvsstationen att ett F-tryck kan börja docka. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-176 | En station under attack ska ge dockningssköld tills angriparna hackat mainframen. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-173 | saknas |
-| R-177 | Wardens extra plattor på stationsringen är bara utseende och har inga kanoner. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-178 | En station är en ring runt ett nav med en luftsluss i varje arm. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-179 | Anfall på egna stationer sker i tre steg. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-180 | En station som faller behåller halva försvaret. | byggd | HANDOFF beslut 2026-11-14; BACKLOG F-122, proposal-bases.md avsnitt 1 | saknas |
+| R-173 | Dockningsarmarna är infällda och fälls ut när ett skepp är inom 150 punkter och rör sig långsamt. | ersatt av: R-1154 | HANDOFF beslut 2026-11-14; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-174 | Spelet börjar vid den egna varvsstationen och inte i systemets mitt. | ersatt av: R-109 och R-253 | HANDOFF beslut 2026-11-15; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-175 | Skeppet startar så nära varvsstationen att ett F-tryck kan börja docka. | ersatt av: R-038 | HANDOFF beslut 2026-11-15; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-176 | En station under attack ska ge dockningssköld tills angriparna hackat mainframen. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-173 | tests/rulebook-0.test.js |
+| R-177 | Wardens extra plattor på stationsringen är bara utseende och har inga kanoner. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-178 | En station är en ring runt ett nav med en luftsluss i varje arm. | ersatt av: R-1154 | HANDOFF beslut 2026-11-14; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-179 | Anfall på egna stationer sker i tre steg. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-0.test.js |
+| R-180 | En station som faller behåller halva försvaret. | byggd | HANDOFF beslut 2026-11-14; BACKLOG F-122, proposal-bases.md avsnitt 1 | tests/rulebook-0.test.js |
 | R-181 | Stationernas nuvarande storlek är godkänd. | byggd | HANDOFF beslut 2026-11-14 | saknas |
 | R-182 | Dörrarna till butik och armory är öppna i lugnt läge och stängda i lockdown och vid larm. | byggd | station-boarding.md §1 | saknas |
-| R-183 | Den egna stationen är alltid i lugnt läge. | byggd | station-boarding.md §2 | saknas |
-| R-184 | En vänlig eller neutral station är i lugnt läge när man kommer in, och går till larm om man blir upptäckt där man inte får vara. | byggd | station-boarding.md §2 | saknas |
-| R-185 | En fientlig station är i lockdown när man kommer in. | byggd | station-boarding.md §2 | saknas |
-| R-186 | En stängd station släpper inte in någon alls. | byggd | station-boarding.md §2 | saknas |
+| R-183 | Den egna stationen är alltid i lugnt läge. | byggd | station-boarding.md §2 | tests/rulebook-0.test.js |
+| R-184 | En vänlig eller neutral station är i lugnt läge när man kommer in, och går till larm om man blir upptäckt där man inte får vara. | byggd | station-boarding.md §2 | tests/rulebook-0.test.js |
+| R-185 | En fientlig station är i lockdown när man kommer in. | byggd | station-boarding.md §2 | tests/rulebook-0.test.js |
+| R-186 | En stängd station släpper inte in någon alls. | byggd | station-boarding.md §2 | tests/rulebook-0.test.js |
 | R-187 | Mainframen står längst in, och man måste alltid ta sig förbi vakterna för att nå den. | byggd | station-boarding.md §3 | saknas |
 | R-188 | Mainframen står i det rum som ligger längst från luftslussen, utom valvet. | byggd | station-boarding.md §8 | saknas |
-| R-189 | Varje station har en öppen del för besökare och en personaldel. | byggd | station-boarding.md §3 | saknas |
+| R-189 | Varje station har en öppen del för besökare och en personaldel. | byggd | station-boarding.md §3 | tests/rulebook-0.test.js |
 | R-190 | I det byggda är personaldelen rummen utan disk, eftersom planlösningen ännu saknar nav. | byggd | station-boarding.md §9 | saknas |
-| R-191 | Handelsstationer får vakter, kameror och en personaldel. | byggd | station-boarding.md §13 | saknas |
-| R-192 | Det finns en mainframe-panel på varje station, och innehållet beror på vem man är för stationen. | byggd | station-boarding.md §8 | saknas |
-| R-193 | Övertagandet flyttar från terminalen i valvet till mainframen. | byggd | station-boarding.md §8, §13 | saknas |
-| R-194 | På en ägd station kan man i mainframen reparera stationen, slå på lagade kanontorn och uppgradera försvaret. | byggd | station-boarding.md §8 | saknas |
-| R-195 | Ägda stationer lagar sig inte själva, utan man väljer i panelen vad som ska lagas och arbetet fortsätter när man är borta. | byggd | station-boarding.md §8, §13 | saknas |
-| R-196 | Säkerheten inuti ger fler vakter om stationen faller och ska tas tillbaka. | byggd | station-boarding.md §8 | saknas |
-| R-197 | Övertagandet av en neutral bas startas med två klick i panelen och tar 30 sekunder. | byggd | station-boarding.md §9 | saknas |
-| R-198 | Stationens kanoner vänder sig mot skeppet medan övertagandet pågår. | byggd | station-boarding.md §9 | saknas |
-| R-199 | Det pågår aldrig mer än ett anfall åt gången på era stationer i hela världen, och det går alltid att hinna dit. | byggd | station-boarding.md §11, §14 | saknas |
-| R-200 | En station som anfalls skickar ett meddelande med varningen LOW, MEDIUM eller HIGH. | byggd | station-boarding.md §14 | saknas |
-| R-201 | Varningen är LOW under en fjärdedels risk att falla, MEDIUM mellan en fjärdedel och hälften och HIGH över hälften. | byggd | station-boarding.md §14 | saknas |
-| R-202 | Varningsnivån uppdateras när läget ändras. | byggd | station-boarding.md §14 | saknas |
-| R-203 | Ett anfall sker i tre steg: belägring, bordning och avgörande, likadant vare sig ni är på plats eller inte. | byggd | station-boarding.md §14 | saknas |
-| R-204 | Belägringen avgörs av angriparnas styrka mot stationens sköld och kanontorn. | byggd | station-boarding.md §14 | saknas |
-| R-205 | När det yttre försvaret är nere dockar ett bordningsskepp och striden flyttar in. | byggd | station-boarding.md §14 | saknas |
-| R-206 | Bordningen avgörs av bordarnas styrka mot vakter, turrets och säkerhetsnivå. | byggd | station-boarding.md §14 | saknas |
-| R-207 | Bordarna behöver ungefär en och en halv minut inne för att nå mainframen och ta stationen. | byggd | station-boarding.md §14 | saknas |
-| R-208 | Är besättningen på plats spelas belägringen som en vanlig strid i rymden. | byggd | station-boarding.md §14 | saknas |
-| R-209 | Är besättningen i ett annat system räknas varje steg ut med samma styrkor och lite slump. | byggd | station-boarding.md §14 | saknas |
-| R-210 | Kommer besättningen fram mitt i ett anfall blir det en riktig strid i det steg anfallet nått, med stationen så skadad som den är. | byggd | station-boarding.md §14 | saknas |
-| R-211 | Att skjuta sönder det dockade bordningsskeppet stoppar inte övertagandet, bara förstärkning och flykt. | byggd | station-boarding.md §14 | saknas |
-| R-212 | Bordningsskeppet skyddas av stationens dockningssköld, precis som ert eget skepp. | byggd | station-boarding.md §14 | saknas |
-| R-213 | Övertagandet stoppas bara inne i stationen, av det inre försvaret eller av besättningen. | byggd | station-boarding.md §14 | saknas |
-| R-214 | Varje bordare som slås ut försvagar anfallet, men klockan fram till mainframen går ändå. | byggd | station-boarding.md §14 | saknas |
+| R-191 | Handelsstationer får vakter, kameror och en personaldel. | byggd | station-boarding.md §13 | tests/rulebook-0.test.js |
+| R-192 | Det finns en mainframe-panel på varje station, och innehållet beror på vem man är för stationen. | byggd | station-boarding.md §8 | tests/rulebook-0.test.js |
+| R-193 | Övertagandet flyttar från terminalen i valvet till mainframen. | byggd | station-boarding.md §8, §13 | tests/rulebook-0.test.js |
+| R-194 | På en ägd station kan man i mainframen reparera stationen, slå på lagade kanontorn och uppgradera försvaret. | byggd | station-boarding.md §8 | tests/rulebook-0.test.js |
+| R-195 | Ägda stationer lagar sig inte själva, utan man väljer i panelen vad som ska lagas och arbetet fortsätter när man är borta. | byggd | station-boarding.md §8, §13 | tests/rulebook-0.test.js |
+| R-196 | Säkerheten inuti ger fler vakter om stationen faller och ska tas tillbaka. | byggd | station-boarding.md §8 | tests/rulebook-0.test.js |
+| R-197 | Övertagandet av en neutral bas startas med två klick i panelen och tar 30 sekunder. | byggd | station-boarding.md §9 | tests/rulebook-0.test.js |
+| R-198 | Stationens kanoner vänder sig mot skeppet medan övertagandet pågår. | byggd | station-boarding.md §9 | tests/rulebook-0.test.js |
+| R-199 | Det pågår aldrig mer än ett anfall åt gången på era stationer i hela världen, och det går alltid att hinna dit. | byggd | station-boarding.md §11, §14 | tests/rulebook-0.test.js |
+| R-200 | En station som anfalls skickar ett meddelande med varningen LOW, MEDIUM eller HIGH. | byggd | station-boarding.md §14 | tests/rulebook-0.test.js |
+| R-201 | Varningen är LOW under en fjärdedels risk att falla, MEDIUM mellan en fjärdedel och hälften och HIGH över hälften. | byggd | station-boarding.md §14 | tests/rulebook-0.test.js |
+| R-202 | Varningsnivån uppdateras när läget ändras. | byggd | station-boarding.md §14 | tests/rulebook-0.test.js |
+| R-203 | Ett anfall sker i tre steg: belägring, bordning och avgörande, likadant vare sig ni är på plats eller inte. | byggd | station-boarding.md §14 | tests/rulebook-0.test.js |
+| R-204 | Belägringen avgörs av angriparnas styrka mot stationens sköld och kanontorn. | byggd | station-boarding.md §14 | tests/rulebook-0.test.js |
+| R-205 | När det yttre försvaret är nere dockar ett bordningsskepp och striden flyttar in. | byggd | station-boarding.md §14 | tests/rulebook-0.test.js |
+| R-206 | Bordningen avgörs av bordarnas styrka mot vakter, turrets och säkerhetsnivå. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-207 | Bordarna behöver ungefär en och en halv minut inne för att nå mainframen och ta stationen. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-208 | Är besättningen på plats spelas belägringen som en vanlig strid i rymden. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-209 | Är besättningen i ett annat system räknas varje steg ut med samma styrkor och lite slump. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-210 | Kommer besättningen fram mitt i ett anfall blir det en riktig strid i det steg anfallet nått, med stationen så skadad som den är. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-211 | Att skjuta sönder det dockade bordningsskeppet stoppar inte övertagandet, bara förstärkning och flykt. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-212 | Bordningsskeppet skyddas av stationens dockningssköld, precis som ert eget skepp. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-213 | Övertagandet stoppas bara inne i stationen, av det inre försvaret eller av besättningen. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-214 | Varje bordare som slås ut försvagar anfallet, men klockan fram till mainframen går ändå. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
 | R-215 | Ett anfall tar fyra till sex minuter från första varningen till avgörandet om ingen hjälper till. | byggd | station-boarding.md §14 | saknas |
-| R-216 | En nyss övertagen station lämnas i fred i fem minuter. | byggd | station-boarding.md §14 | saknas |
-| R-217 | Det går minst åtta minuter mellan två anfall, och fler egna stationer ger inte fler anfall. | byggd | station-boarding.md §14 | saknas |
-| R-218 | En station som faller blir angriparens och behåller halva det försvar ni köpt, och ni får tillbaka den halvan om ni tar den igen. | byggd | station-boarding.md §14 | saknas |
-| R-219 | Bordningsskeppet dockar vid den arm som ligger längst från fregatten. | byggd | station-boarding.md §14 | saknas |
-| R-220 | Går besättningen in medan stationen bordas möter den bordarna som vakter. | byggd | station-boarding.md §14; BACKLOG F-122 | saknas |
-| R-221 | Försvaret för en egen station köps i mainframen: sköld, kanoner och säkerhet inuti, i tre nivåer för 250, 450 och 700 krediter. | byggd | BACKLOG F-110 och F-215 | saknas |
-| R-222 | En egen station lagas från mainframen del för del, även från ett annat system, och lagar sig inte själv. | byggd | BACKLOG F-110 | saknas |
-| R-223 | Ett lagat kanontorn står avslaget tills man slår på det i panelen. | byggd | BACKLOG F-110 | saknas |
-| R-224 | Uppgraderingar i HULL och SYSTEMS kräver shipyard, och ARMORY säljs på alla stationer som handlar. | byggd | proposal-economy.md 1.2 | saknas |
+| R-216 | En nyss övertagen station lämnas i fred i fem minuter. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-217 | Det går minst åtta minuter mellan två anfall, och fler egna stationer ger inte fler anfall. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-218 | En station som faller blir angriparens och behåller halva det försvar ni köpt, och ni får tillbaka den halvan om ni tar den igen. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-219 | Bordningsskeppet dockar vid den arm som ligger längst från fregatten. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-220 | Går besättningen in medan stationen bordas möter den bordarna som vakter. | byggd | station-boarding.md §14; BACKLOG F-122 | tests/rulebook-1.test.js |
+| R-221 | Försvaret för en egen station köps i mainframen: sköld, kanoner och säkerhet inuti, i tre nivåer för 250, 450 och 700 krediter. | byggd | BACKLOG F-110 och F-215 | tests/rulebook-1.test.js |
+| R-222 | En egen station lagas från mainframen del för del, även från ett annat system, och lagar sig inte själv. | byggd | BACKLOG F-110 | tests/rulebook-1.test.js |
+| R-223 | Ett lagat kanontorn står avslaget tills man slår på det i panelen. | byggd | BACKLOG F-110 | tests/rulebook-1.test.js |
+| R-224 | Uppgraderingar i HULL och SYSTEMS kräver shipyard, och ARMORY säljs på alla stationer som handlar. | byggd | proposal-economy.md 1.2 | tests/rulebook-1.test.js |
 | R-225 | Alla stationer har en mainframe längst in i det rum som ligger längst från luftslussen. | ersatt av: R-563 | BACKLOG F-109 | saknas |
-| R-226 | Hos en fiende hackar man mainframen i tre nivåer, och varje nivå fyller en spårningsmätare som utlöser larmet när den är full. | byggd | BACKLOG F-109 | saknas |
-| R-227 | Nivå 1 visar planritningen för alla, nivå 2 låter Engineer stänga av kameror och turrets i 60 sekunder och öppna valvet, och nivå 3 tar över stationen. | byggd | BACKLOG F-109 | saknas |
-| R-228 | Alla poster kan ta över en station, så den som spelar ensam är aldrig utelåst. | byggd | BACKLOG F-109 | saknas |
-| R-229 | Ett övertagande av en station som handlar med en tar 30 sekunder, och Engineer gör det snabbare. | byggd | BACKLOG F-114 | saknas |
-| R-230 | En egen station rapporterar anfall med risk LOW, MEDIUM eller HIGH och ungefär hur många minuter som är kvar, även när besättningen är i ett annat system. | byggd | BACKLOG F-121, proposal-bases.md avsnitt 1 | saknas |
-| R-231 | Högst ett anfall pågår åt gången i hela världen. | byggd | BACKLOG F-123, proposal-bases.md avsnitt 1 | saknas |
-| R-232 | En nytagen station lämnas i fred i fem minuter, och det går minst åtta minuter mellan anfall. | byggd | BACKLOG F-123 | saknas |
-| R-233 | Pirater anfaller oftare i farliga sektorer med piratstationer, i en grupp på fyra till sex med en Gunboat som bordar. | byggd | BACKLOG F-123 | saknas |
-| R-234 | En faktion anfaller bara när den är fientlig, oftare ju sämre anseendet är, och helst stationer som tagits från den. | byggd | BACKLOG F-123 | saknas |
-| R-235 | En faktion anfaller med två Gunboats och håller sig till stationens försvar. | byggd | BACKLOG F-123 | saknas |
-| R-236 | Ett anfall på en egen station har tre steg: belägring, bordning och avgörande. Där besättningen inte är räknas de ut. | byggd | BACKLOG F-122 | saknas |
-| R-237 | Handelsstationer har en personaldel (skylt STAFF) med vakter och kameror, och den som blir sedd där utlöser larmet. | byggd | BACKLOG F-206 | saknas |
-| R-238 | Ingen kastas ut när en station blir fientlig. Stationen larmar i stället. | byggd | BACKLOG F-206 och F-114 | saknas |
-| R-239 | Egna stationer har ingen personal att smyga förbi. | byggd | BACKLOG F-206 | saknas |
-| R-240 | En station kan inte förstöras, den tystnar bara, och dess kanontorn lämnar inget. | byggd | proposal-economy.md 2.1 | saknas |
+| R-226 | Hos en fiende hackar man mainframen i tre nivåer, och varje nivå fyller en spårningsmätare som utlöser larmet när den är full. | byggd | BACKLOG F-109 | tests/rulebook-1.test.js |
+| R-227 | Nivå 1 visar planritningen för alla, nivå 2 låter Engineer stänga av kameror och turrets i 60 sekunder och öppna valvet, och nivå 3 tar över stationen. | byggd | BACKLOG F-109 | tests/rulebook-1.test.js |
+| R-228 | Alla poster kan ta över en station, så den som spelar ensam är aldrig utelåst. | byggd | BACKLOG F-109 | tests/rulebook-1.test.js |
+| R-229 | Ett övertagande av en station som handlar med en tar 30 sekunder, och Engineer gör det snabbare. | byggd | BACKLOG F-114 | tests/rulebook-1.test.js |
+| R-230 | En egen station rapporterar anfall med risk LOW, MEDIUM eller HIGH och ungefär hur många minuter som är kvar, även när besättningen är i ett annat system. | byggd | BACKLOG F-121, proposal-bases.md avsnitt 1 | tests/rulebook-1.test.js |
+| R-231 | Högst ett anfall pågår åt gången i hela världen. | byggd | BACKLOG F-123, proposal-bases.md avsnitt 1 | tests/rulebook-1.test.js |
+| R-232 | En nytagen station lämnas i fred i fem minuter, och det går minst åtta minuter mellan anfall. | byggd | BACKLOG F-123 | tests/rulebook-1.test.js |
+| R-233 | Pirater anfaller oftare i farliga sektorer med piratstationer, i en grupp på fyra till sex med en Gunboat som bordar. | byggd | BACKLOG F-123 | tests/rulebook-1.test.js |
+| R-234 | En faktion anfaller bara när den är fientlig, oftare ju sämre anseendet är, och helst stationer som tagits från den. | byggd | BACKLOG F-123 | tests/rulebook-1.test.js |
+| R-235 | En faktion anfaller med två Gunboats och håller sig till stationens försvar. | byggd | BACKLOG F-123 | tests/rulebook-1.test.js |
+| R-236 | Ett anfall på en egen station har tre steg: belägring, bordning och avgörande. Där besättningen inte är räknas de ut. | byggd | BACKLOG F-122 | tests/rulebook-1.test.js |
+| R-237 | Handelsstationer har en personaldel (skylt STAFF) med vakter och kameror, och den som blir sedd där utlöser larmet. | byggd | BACKLOG F-206 | tests/rulebook-1.test.js |
+| R-238 | Ingen kastas ut när en station blir fientlig. Stationen larmar i stället. | byggd | BACKLOG F-206 och F-114 | tests/rulebook-1.test.js |
+| R-239 | Egna stationer har ingen personal att smyga förbi. | byggd | BACKLOG F-206 | tests/rulebook-1.test.js |
+| R-240 | En station kan inte förstöras, den tystnar bara, och dess kanontorn lämnar inget. | byggd | proposal-economy.md 2.1 | tests/rulebook-1.test.js |
 | R-241 | Ett övertagande ska inte gå att fuska sig ur genom att skjuta sönder skeppet som har dockat. | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-242 | En fiende som skeppet ligger dockat vid ger ingen extra sköld. | bestämd | HANDOFF beslut 2026-11-15 | – |
 | R-243 | En attack inifrån på en neutral bas börjar i en öppen del, och det finns en del bara för personal. | bestämd | HANDOFF beslut 2026-11-14 | – |
@@ -432,74 +432,74 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 
 | Nr | Regel | Status | Källa | Test |
 |---|---|---|---|---|
-| R-319 | En neutral station som får hjälp förblir neutral men ger rabatt under en tid. | byggd | HANDOFF beslut | saknas |
-| R-320 | Anseendet hör till den faktion som stationen tillhör. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-321 | Hos en station utan faktion gäller anseendet bara just den stationen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-322 | Pirater är fristående och aggressiva mot alla. | byggd | HANDOFF beslut | saknas |
-| R-323 | Faktioner finns i spelet. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-324 | En station som besättningen skjuter på i lugn och ro varnar vid första träffen och slår tillbaka från nästa. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-319 | En neutral station som får hjälp förblir neutral men ger rabatt under en tid. | byggd | HANDOFF beslut | tests/rulebook-1.test.js |
+| R-320 | Anseendet hör till den faktion som stationen tillhör. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-321 | Hos en station utan faktion gäller anseendet bara just den stationen. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-322 | Pirater är fristående och aggressiva mot alla. | byggd | HANDOFF beslut | tests/rulebook-1.test.js |
+| R-323 | Faktioner finns i spelet. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-324 | En station som besättningen skjuter på i lugn och ro varnar vid första träffen och slår tillbaka från nästa. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
 | R-325 | Av träffar på en station blir den avvaktande efter två, stängd efter fem och fientlig för gott efter åtta. | ersatt av: R-1190 | HANDOFF beslut 2026-11-14 (ersatt av krock 3) | saknas |
 | R-1190 | Av träffar blir en station avvaktande efter två, stängd efter fem och fientlig efter åtta. Det är inte för gott: anseendet kan återtas, med uppdrag när de finns. | bestämd | Användaren 2026-11-16 (krock 3) | – |
-| R-326 | Ett besvarat nödanrop ger 40 procent rabatt i tre minuter hos en neutral station. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-327 | En vänlig station betalar 100 krediter för ett besvarat nödanrop. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-328 | Man börjar som neutral hos alla faktioner. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-329 | Piraterna står utanför faktionerna. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-330 | Dåligt anseende ger först högre priser, sedan stängda stationer och sist patruller som anfaller. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-331 | Det ska alltid gå att höja ett lågt anseende. | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §11 | saknas |
-| R-332 | Drift Post står för sig själv, Ash Depot är Drifters, Hollow Market är Charter, Narrows Dock är Wardens och övriga stationer är piraternas. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-333 | Faktionerna syns oftast i sina hemsektorer. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-326 | Ett besvarat nödanrop ger 40 procent rabatt i tre minuter hos en neutral station. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-327 | En vänlig station betalar 100 krediter för ett besvarat nödanrop. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-328 | Man börjar som neutral hos alla faktioner. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-329 | Piraterna står utanför faktionerna. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-330 | Dåligt anseende ger först högre priser, sedan stängda stationer och sist patruller som anfaller. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-331 | Det ska alltid gå att höja ett lågt anseende. | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §11 | tests/rulebook-1.test.js |
+| R-332 | Drift Post står för sig själv, Ash Depot är Drifters, Hollow Market är Charter, Narrows Dock är Wardens och övriga stationer är piraternas. | ersatt av: R-1200 (genererad värld, D-089) | HANDOFF beslut 2026-11-14; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-333 | Faktionerna syns oftast i sina hemsektorer. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
 | R-334 | Faktionernas färger är Charter gult, Wardens blått, Drifters rostbrunt och pirater lila med röda märken. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-335 | Anseendet går från -100 till 100 och börjar på 0. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-336 | Vid anseende från 50 är man vänlig och får billig reparation. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-337 | Från -20 är man avvaktande och priserna blir 1,5 gånger högre. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-338 | Från -50 är man stängd: ingen handel och ingen släpps in. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-339 | Från -80 är man fientlig och stationer och skepp öppnar eld. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-340 | Anseendet sjunker 10 per träff på en station, 2 per träff på ett skepp och 25 för ett förstört skepp. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-341 | Har det väl gått till eld faller anseendet till botten. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-342 | Anseendet stiger 0,5 hos alla för varje nedskjuten pirat. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-343 | Anseendet stiger 20 hos stationens sida för att rädda en station ur ett anfall. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-335 | Anseendet går från -100 till 100 och börjar på 0. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-336 | Vid anseende från 50 är man vänlig och får billig reparation. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-337 | Från -20 är man avvaktande och priserna blir 1,5 gånger högre. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-338 | Från -50 är man stängd: ingen handel och ingen släpps in. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-339 | Från -80 är man fientlig och stationer och skepp öppnar eld. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-340 | Anseendet sjunker 10 per träff på en station, 2 per träff på ett skepp och 25 för ett förstört skepp. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-341 | Har det väl gått till eld faller anseendet till botten. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-342 | Anseendet stiger 0,5 hos alla för varje nedskjuten pirat. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-343 | Anseendet stiger 20 hos stationens sida för att rädda en station ur ett anfall. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
 | R-344 | Anseendet stiger av sig självt med tiden upp till avvaktande. | ersatt av: R-405 | HANDOFF beslut 2026-11-14 | saknas |
-| R-345 | Från botten tar det ungefär sju minuter till stängd och tjugo minuter till avvaktande. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-345 | Från botten tar det ungefär sju minuter till stängd och tjugo minuter till avvaktande. | ersatt av: R-405 | HANDOFF beslut 2026-11-14; D-326 2026-12-22: spelet följer den nyare regeln | – |
 | R-346 | Ingen förlåter medan besättningen ligger dockad vid en av deras fientliga stationer. | ersatt av: R-405 | HANDOFF beslut 2026-11-14 | saknas |
-| R-347 | Faktionerna slåss inte med varandra, och alla slåss med pirater. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-348 | Tacken för hjälp vid ett anfall (rabatt eller krediter) kommer bara om besättningen själv träffat någon av angriparna. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-347 | Faktionerna slåss inte med varandra, och alla slåss med pirater. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-348 | Tacken för hjälp vid ett anfall (rabatt eller krediter) kommer bara om besättningen själv träffat någon av angriparna. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
 | R-349 | Ett nytt trafikskepp eller en patrull kommer var tjugonde till fyrtiofemte sekund, högst fem samtidigt. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-350 | Två av tre trafikskepp är fraktskepp. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-351 | Fraktskepp besöker en eller två stationer i 12 till 25 sekunder var. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-352 | Patruller är två skepp som går en runda förbi stationerna. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-353 | Ingen trafik kommer till en sektor där piraterna har alla stationer. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-354 | Den första träffen på någon som inte är fiende ger en varning. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-355 | En träff till inom en halv minut efter varningen startar en strid där sidans skepp och stationens kanoner i sektorn behandlar besättningen som fiende. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-356 | Skott som redan var på väg när varningen kom räknas inte. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-357 | Striden lägger sig 25 sekunder efter besättningens sista skott. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-358 | Striden gäller bara i sektorn och är skild från anseendet, som fortsätter sjunka för varje träff. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-359 | Beväpnade skepp från samma sida kommer till hjälp från längre håll än de annars ser, både mot besättningen och när pirater anfaller sidans station. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-360 | Obeväpnade skepp flyr från fiender som kommer nära och från besättningens första skott. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-361 | Skepp från andra sidor nära en strid mellan besättningen och någon annan ger upp sitt ärende och hoppar ut. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-362 | När det blir strid vid en bas ger sig skepp med intresse av striden in i den, och skepp utan intresse håller sig undan eller lämnar. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-363 | Bounty hunters är en kombination av en prissumma och anfall då och då. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-364 | En faktion man är ovän med kan anfalla ens stationer, mer organiserat och aggressivt än pirater, och oftare ju sämre anseendet är och ju mer utbredd faktionen är i systemet. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-365 | Den som har en egen flotta kommer själv, och den som inte har det sätter ett pris på besättningen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-350 | Två av tre trafikskepp är fraktskepp. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-351 | Fraktskepp besöker en eller två stationer i 12 till 25 sekunder var. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-352 | Patruller är två skepp som går en runda förbi stationerna. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-353 | Ingen trafik kommer till en sektor där piraterna har alla stationer. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-354 | Den första träffen på någon som inte är fiende ger en varning. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-355 | En träff till inom en halv minut efter varningen startar en strid där sidans skepp och stationens kanoner i sektorn behandlar besättningen som fiende. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-356 | Skott som redan var på väg när varningen kom räknas inte. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-357 | Striden lägger sig 25 sekunder efter besättningens sista skott. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-358 | Striden gäller bara i sektorn och är skild från anseendet, som fortsätter sjunka för varje träff. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-359 | Beväpnade skepp från samma sida kommer till hjälp från längre håll än de annars ser, både mot besättningen och när pirater anfaller sidans station. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-360 | Obeväpnade skepp flyr från fiender som kommer nära och från besättningens första skott. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-361 | Skepp från andra sidor nära en strid mellan besättningen och någon annan ger upp sitt ärende och hoppar ut. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-362 | När det blir strid vid en bas ger sig skepp med intresse av striden in i den, och skepp utan intresse håller sig undan eller lämnar. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-363 | Bounty hunters är en kombination av en prissumma och anfall då och då. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-364 | En faktion man är ovän med kan anfalla ens stationer, mer organiserat och aggressivt än pirater, och oftare ju sämre anseendet är och ju mer utbredd faktionen är i systemet. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-365 | Den som har en egen flotta kommer själv, och den som inte har det sätter ett pris på besättningen. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
 | R-366 | Stationer utan faktion sätter prissumma, både vid övertagande och när de skjuts till fiende utifrån. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-367 | Faktioner svarar med egna skepp och anfall, aldrig med bounty hunters. | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §16 | saknas |
+| R-367 | Faktioner svarar med egna skepp och anfall, aldrig med bounty hunters. | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §16 | tests/rulebook-1.test.js |
 | R-368 | Att ta över en neutral bas ska vara svårt och en stor risk. | byggd | station-boarding.md §9 | saknas |
-| R-369 | När larmet går på en neutral bas sjunker anseendet hos basens sida direkt med 40. | byggd | station-boarding.md §9 | saknas |
-| R-370 | Tar man över en bas som tillhör en faktion blir faktionen fientlig. | byggd | station-boarding.md §9 | saknas |
-| R-371 | Vid övertagande tappar alla andra sidor 10 i anseende. | byggd | station-boarding.md §9 | saknas |
-| R-372 | Dåligt anseende förbättras av sig själv med tiden, men bara upp till "misstänksam". | byggd | station-boarding.md §10 (ska ersättas när uppdragen finns) | saknas |
-| R-373 | Anseendet "stängd" betyder ingen handel och att ingen släpps in, men de skjuter inte. | byggd | station-boarding.md §10 | saknas |
-| R-374 | Pirater anfaller oftare ju farligare sektorn är och ju fler piratstationer där finns. | byggd | station-boarding.md §14 | saknas |
-| R-375 | En ovän faktion anfaller oftare ju sämre anseendet är och ju fler stationer den har i och nära sektorn, helst mot stationer ni tagit från den. | byggd | station-boarding.md §14 | saknas |
-| R-376 | En faktion anfaller bara när anseendet är "fientlig", och vid "stängd" håller den bara er ute. | byggd | station-boarding.md §14 | saknas |
-| R-377 | Varje nedskjuten pirat ger 0,5 i anseende hos alla sidor man har träffat. | byggd | proposal-economy.md 1.4 punkt 5 | saknas |
-| R-378 | Ett besvarat nödanrop ger 20 i anseende. | byggd | proposal-economy.md 1.1 och 1.5 regel 6 | saknas |
-| R-379 | Stegen i anseende är vänlig, neutral, avvaktande (högre priser), stängd (ingen handel) och fientlig (öppnar eld). | byggd | proposal-economy.md 1.5 regel 5, src/sim/balance.js | saknas |
-| R-380 | Att skjuta ett fraktskepp eller en faktionspatrull kostar 25 i anseende plus 2 per träff. | byggd | proposal-economy.md 1.4 punkt 8 och 2.1 | saknas |
-| R-381 | Den som tar över en station som handlar med en förlorar 40 i anseende hos stationens sida, och larmet går direkt. | byggd | BACKLOG F-114 | saknas |
-| R-382 | När en station har tagits över blir dess faktion fiende, alla andra sidor sänker anseendet med 10, och en fri station sätter en prissumma på 300 krediter. | byggd | BACKLOG F-114 | saknas |
-| R-383 | En minut efter att ett övertagande börjat kommer hjälp: bounty hunters från en fri station eller faktionens egna skepp. | byggd | BACKLOG F-114 | saknas |
-| R-384 | Bounty hunters (två Fighters och en Gunboat) kommer var tredje till fjärde minut, högst en grupp åt gången. | byggd | BACKLOG F-114 | saknas |
-| R-385 | Jakten slutar när prissumman betalas på en station som handlar med en, eller när tre grupper är besegrade. | byggd | BACKLOG F-114 | saknas |
+| R-369 | När larmet går på en neutral bas sjunker anseendet hos basens sida direkt med 40. | byggd | station-boarding.md §9 | tests/rulebook-1.test.js |
+| R-370 | Tar man över en bas som tillhör en faktion blir faktionen fientlig. | byggd | station-boarding.md §9 | tests/rulebook-1.test.js |
+| R-371 | Vid övertagande tappar alla andra sidor 10 i anseende. | byggd | station-boarding.md §9 | tests/rulebook-1.test.js |
+| R-372 | Dåligt anseende förbättras av sig själv med tiden, men bara upp till "misstänksam". | ersatt av: R-405 | station-boarding.md §10 (ska ersättas när uppdragen finns); D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-373 | Anseendet "stängd" betyder ingen handel och att ingen släpps in, men de skjuter inte. | byggd | station-boarding.md §10 | tests/rulebook-1.test.js |
+| R-374 | Pirater anfaller oftare ju farligare sektorn är och ju fler piratstationer där finns. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-375 | En ovän faktion anfaller oftare ju sämre anseendet är och ju fler stationer den har i och nära sektorn, helst mot stationer ni tagit från den. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-376 | En faktion anfaller bara när anseendet är "fientlig", och vid "stängd" håller den bara er ute. | byggd | station-boarding.md §14 | tests/rulebook-1.test.js |
+| R-377 | Varje nedskjuten pirat ger 0,5 i anseende hos alla sidor man har träffat. | byggd | proposal-economy.md 1.4 punkt 5 | tests/rulebook-1.test.js |
+| R-378 | Ett besvarat nödanrop ger 20 i anseende. | byggd | proposal-economy.md 1.1 och 1.5 regel 6 | tests/rulebook-1.test.js |
+| R-379 | Stegen i anseende är vänlig, neutral, avvaktande (högre priser), stängd (ingen handel) och fientlig (öppnar eld). | byggd | proposal-economy.md 1.5 regel 5, src/sim/balance.js | tests/rulebook-1.test.js |
+| R-380 | Att skjuta ett fraktskepp eller en faktionspatrull kostar 25 i anseende plus 2 per träff. | byggd | proposal-economy.md 1.4 punkt 8 och 2.1 | tests/rulebook-1.test.js |
+| R-381 | Den som tar över en station som handlar med en förlorar 40 i anseende hos stationens sida, och larmet går direkt. | byggd | BACKLOG F-114 | tests/rulebook-1.test.js |
+| R-382 | När en station har tagits över blir dess faktion fiende, alla andra sidor sänker anseendet med 10, och en fri station sätter en prissumma på 300 krediter. | byggd | BACKLOG F-114 | tests/rulebook-1.test.js |
+| R-383 | En minut efter att ett övertagande börjat kommer hjälp: bounty hunters från en fri station eller faktionens egna skepp. | byggd | BACKLOG F-114 | tests/rulebook-1.test.js |
+| R-384 | Bounty hunters (två Fighters och en Gunboat) kommer var tredje till fjärde minut, högst en grupp åt gången. | byggd | BACKLOG F-114 | tests/rulebook-1.test.js |
+| R-385 | Jakten slutar när prissumman betalas på en station som handlar med en, eller när tre grupper är besegrade. | byggd | BACKLOG F-114 | tests/rulebook-1.test.js |
 | R-386 | Faktionernas namn och karaktär är platshållare som ses över i D-095. | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-387 | THE CHARTER är ett handelsförbund med rika stationer och bra priser som betalar för frakt och eskort (platshållare). | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-388 | THE WARDENS är en ordningsmakt som patrullerar med tunga skepp, har de bästa varven och skannar efter smuggelgods (platshållare). | bestämd | HANDOFF beslut 2026-11-14 | – |
@@ -534,155 +534,155 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 |---|---|---|---|---|
 | R-413 | Bordning visas uppifrån, i samma vinkel som rymden. | byggd | HANDOFF beslut | saknas |
 | R-414 | Vem som bordar bestäms genom att spelarna pratar med varandra. | byggd | HANDOFF beslut | saknas |
-| R-415 | Vem som helst kan gå in eller ut medan skeppet ligger dockat. | byggd | HANDOFF beslut | saknas |
-| R-416 | Den som nästan dör teleporteras hem och kan inte gå in igen under samma bordning. | byggd | HANDOFF beslut | saknas |
-| R-417 | När alla är tillbaka på skeppet får alla tillbaka sitt liv. | byggd | HANDOFF beslut | saknas |
-| R-418 | Teleportern måste vara laddad för att en spelare ska kunna borda nästa gång. | byggd | HANDOFF beslut | saknas |
-| R-419 | Det som bärs blir kvar på platsen när någon teleporteras hem, så att en annan bordare kan plocka upp det. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-420 | Captain kan lägga ut medan någon är kvar inne. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-421 | Mål är olika svåra att borda. | byggd | HANDOFF beslut | saknas |
+| R-415 | Vem som helst kan gå in eller ut medan skeppet ligger dockat. | byggd | HANDOFF beslut | tests/rulebook-1.test.js |
+| R-416 | Den som nästan dör teleporteras hem och kan inte gå in igen under samma bordning. | byggd | HANDOFF beslut | tests/rulebook-1.test.js |
+| R-417 | När alla är tillbaka på skeppet får alla tillbaka sitt liv. | byggd | HANDOFF beslut | tests/rulebook-1.test.js |
+| R-418 | Teleportern måste vara laddad för att en spelare ska kunna borda nästa gång. | byggd | HANDOFF beslut | tests/rulebook-1.test.js |
+| R-419 | Det som bärs blir kvar på platsen när någon teleporteras hem, så att en annan bordare kan plocka upp det. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-420 | Captain kan lägga ut medan någon är kvar inne. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-421 | Mål är olika svåra att borda. | byggd | HANDOFF beslut | tests/rulebook-1.test.js |
 | R-422 | En scanner visar hur svårt ett mål är att borda. | byggd | HANDOFF beslut | saknas |
-| R-423 | Vrakets reaktor räknar ner från första steget in. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-424 | När reaktorn når noll sprängs vraket och alla som är inne teleporteras hem. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-425 | När ett vrak sprängs skadas ett dockat skepp. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-423 | Vrakets reaktor räknar ner från första steget in. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-424 | När reaktorn når noll sprängs vraket och alla som är inne teleporteras hem. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-425 | När ett vrak sprängs skadas ett dockat skepp. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
 | R-426 | När ett vrak sprängs dyker ett nytt vrak upp på annat håll. | ersatt av: R-1097 | HANDOFF beslut 2026-11-14 | – |
-| R-427 | En nedskjuten Gunboat blir ett vrak som går att borda. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-428 | Inne på ett ställe finns tre lägen: lugnt (handelsgolv), lockdown (stället räknar besättningen som fiende) och larm (upptäckt). | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-427 | En nedskjuten Gunboat blir ett vrak som går att borda. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-428 | Inne på ett ställe finns tre lägen: lugnt (handelsgolv), lockdown (stället räknar besättningen som fiende) och larm (upptäckt). | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
 | R-429 | Lockdown är mörkt med roterande röda ljus och stängda dörrar, och man smyger. | ersatt av: R-1149 | HANDOFF beslut 2026-11-14 | saknas |
-| R-430 | Ett larm ligger kvar tills man gått, och man kan inte gömma sig och vänta ut det. | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §1 | saknas |
-| R-431 | Smygande med larm, kameror och lockdown gäller inte i vrak, där räknar reaktorn ner i stället. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-432 | Sövda vakter vaknar efter en stund. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-433 | Den som går fram till en sövd vakt innan den vaknar kan oskadliggöra den med knappen TAKE DOWN. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-434 | En vakt som hittar en sövd vakt utlöser larmet direkt. | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §4 | saknas |
-| R-435 | Alla tre rollerna har en bonus vid bordning, och bonusen får inte ge mycket övertag. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-436 | Gunner slåss bättre vid bordning. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-437 | Engineer hackar mainframen snabbare och når fler funktioner. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-438 | Alla kan använda mainframen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-439 | Stationens egna turrets inomhus ska gå att smyga förbi och är bara aggressiva mot fiender. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-440 | Spelarnas egna turrets är engångssaker. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-441 | Inomhusmiljöns form matchar objektet man bordat. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-442 | Planlösningen slumpas för varje omgång, så att alla objekt har olika vägar och rum. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-443 | Skepp och stationer ser olika ut inuti. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-444 | Vakter slåss från skydd, går runt när de är flera och hör varandras skott. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-445 | Vakter av det försiktiga slaget drar sig undan när de är skadade. | byggd | HANDOFF beslut 2026-11-15 | saknas |
+| R-430 | Ett larm ligger kvar tills man gått, och man kan inte gömma sig och vänta ut det. | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §1 | tests/rulebook-1.test.js |
+| R-431 | Smygande med larm, kameror och lockdown gäller inte i vrak, där räknar reaktorn ner i stället. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-432 | Sövda vakter vaknar efter en stund. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-433 | Den som går fram till en sövd vakt innan den vaknar kan oskadliggöra den med knappen TAKE DOWN. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-434 | En vakt som hittar en sövd vakt utlöser larmet direkt. | byggd | HANDOFF beslut 2026-11-14; station-boarding.md §4 | tests/rulebook-1.test.js |
+| R-435 | Alla tre rollerna har en bonus vid bordning, och bonusen får inte ge mycket övertag. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-436 | Gunner slåss bättre vid bordning. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-437 | Engineer hackar mainframen snabbare och når fler funktioner. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-438 | Alla kan använda mainframen. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-439 | Stationens egna turrets inomhus ska gå att smyga förbi och är bara aggressiva mot fiender. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-440 | Spelarnas egna turrets är engångssaker. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-441 | Inomhusmiljöns form matchar objektet man bordat. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-442 | Planlösningen slumpas för varje omgång, så att alla objekt har olika vägar och rum. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-443 | Skepp och stationer ser olika ut inuti. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-444 | Vakter slåss från skydd, går runt när de är flera och hör varandras skott. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-1.test.js |
+| R-445 | Vakter av det försiktiga slaget drar sig undan när de är skadade. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-1.test.js |
 | R-446 | Den stora radarn finns bara på skeppet. | byggd | HANDOFF beslut 2026-11-14 | saknas |
 | R-447 | Captain har en bärbar radar med kort räckvidd när hen själv går in, och det är Captains bonus vid bordning. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-448 | Den som spelar ensam väljer mellan mer skada (Gunner), snabbare hack (Engineer) och bärbar radar (Captain). | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-449 | Bordarens lampa går att tända och släcka så att man inte syns. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-450 | Bordarens lampa lyser bara framåt, som en ficklampa. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-451 | Vakter ser åt ett håll, ser spelare i ljus på långt håll och i mörker bara på nära håll. | byggd | HANDOFF beslut 2026-11-15; station-boarding.md §2; BACKLOG F-161 | saknas |
-| R-452 | Den som blir sedd i ett vrak får vakten på sig, men larmet går inte. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-453 | En vakt som ser ljus utan att se någon går dit och tittar, så en flare kan användas som lockbete. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-161 | saknas |
+| R-448 | Den som spelar ensam väljer mellan mer skada (Gunner), snabbare hack (Engineer) och bärbar radar (Captain). | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-449 | Bordarens lampa går att tända och släcka så att man inte syns. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-450 | Bordarens lampa lyser bara framåt, som en ficklampa. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-1.test.js |
+| R-451 | Vakter ser åt ett håll, ser spelare i ljus på långt håll och i mörker bara på nära håll. | byggd | HANDOFF beslut 2026-11-15; station-boarding.md §2; BACKLOG F-161 | tests/rulebook-1.test.js |
+| R-452 | Den som blir sedd i ett vrak får vakten på sig, men larmet går inte. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-453 | En vakt som ser ljus utan att se någon går dit och tittar, så en flare kan användas som lockbete. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-161 | tests/rulebook-2.test.js |
 | R-454 | Rött ljus betyder alltid att stället räknar besättningen som fiende: roterande i lockdown och blinkande vid larm. | ersatt av: R-1150 | HANDOFF beslut 2026-11-15; station-boarding.md §2 | saknas |
 | R-455 | Vrakens nödlampor är kallt vita. | byggd | HANDOFF beslut 2026-11-15 | saknas |
 | R-456 | Vakter och turrets har ett rött öga. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-457 | Vrak är mörka, och man letar sig fram med ficklampa och flares. | byggd | HANDOFF beslut 2026-11-15 | saknas |
+| R-457 | Vrak är mörka, och man letar sig fram med ficklampa och flares. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
 | R-458 | Mörkernivån i vraken ändras inte nu. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-459 | Flares studsar mot väggar och brinner i 30 sekunder. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-460 | Ett vrak är dött och mörkt. | byggd | HANDOFF beslut 2026-11-15 | saknas |
+| R-459 | Flares studsar mot väggar och brinner i 30 sekunder. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-460 | Ett vrak är dött och mörkt. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
 | R-461 | Larmade dörrar syns på nära håll även utan radar. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-462 | Engineer kan koppla ur larmade dörrar på plats. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-463 | Det finns alltid en väg till mainframen och till valvet utan larmad dörr. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-158 | saknas |
-| R-464 | Vakter går fasta rundor i stället för slumpat, så att smygandet går att planera. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-465 | En fientlig station är i lockdown när man kommer in och går till larm när besättningen upptäcks. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-466 | Vakter har synfält och går antingen fasta rundor eller står på en post och ser sig om. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-467 | Det som påverkar vakternas syn är flares och bordarnas lampor, inte nödlamporna. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-468 | En turret inomhus vaktar en smal kon och följer målet inom en bredare vinkel när den vaknat. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-469 | En turret på en station går inte att förstöra, bara att slå ut med en granat eller vända med Engineer. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-470 | En turret i ett vrak går att skjuta sönder. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-471 | Kameror sveper och ger besättningen bort men skadar ingen. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-472 | Besättningens egna turrets går bara att sätta ut i strid och försvinner efteråt. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-473 | En bordares roll är den post hen lämnade, och den avgör vad bara en viss post kan göra. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-474 | Gunner gör mer skada med geväret vid bordning. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-113 | saknas |
+| R-462 | Engineer kan koppla ur larmade dörrar på plats. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-463 | Det finns alltid en väg till mainframen och till valvet utan larmad dörr. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-158 | tests/rulebook-2.test.js |
+| R-464 | Vakter går fasta rundor i stället för slumpat, så att smygandet går att planera. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-465 | En fientlig station är i lockdown när man kommer in och går till larm när besättningen upptäcks. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-466 | Vakter har synfält och går antingen fasta rundor eller står på en post och ser sig om. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-467 | Det som påverkar vakternas syn är flares och bordarnas lampor, inte nödlamporna. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-468 | En turret inomhus vaktar en smal kon och följer målet inom en bredare vinkel när den vaknat. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-469 | En turret på en station går inte att förstöra, bara att slå ut med en granat eller vända med Engineer. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-470 | En turret i ett vrak går att skjuta sönder. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-471 | Kameror sveper och ger besättningen bort men skadar ingen. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-472 | Besättningens egna turrets går bara att sätta ut i strid och försvinner efteråt. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-473 | En bordares roll är den post hen lämnade, och den avgör vad bara en viss post kan göra. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-474 | Gunner gör mer skada med geväret vid bordning. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-113 | tests/rulebook-2.test.js |
 | R-475 | Gunner har alltid en sprängladdning vid bordning. | ersatt av: R-529 och R-847 | HANDOFF beslut 2026-11-15 (ersatt av krock 4) | saknas |
-| R-476 | Engineer är tyst och snabbare med lås och övertagande vid bordning. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-477 | Engineer kan vända turrets och stänga av larmade dörrar. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-113 | saknas |
-| R-478 | Engineer kan stabilisera reaktorn i ett vrak en gång, vilket ger en minut till. | byggd | HANDOFF beslut 2026-11-15 | saknas |
+| R-476 | Engineer är tyst och snabbare med lås och övertagande vid bordning. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-477 | Engineer kan vända turrets och stänga av larmade dörrar. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-113 | tests/rulebook-2.test.js |
+| R-478 | Engineer kan stabilisera reaktorn i ett vrak en gång, vilket ger en minut till. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
 | R-479 | Captain har radarn och ser vad valvet innehåller. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-113 och F-181 | saknas |
-| R-480 | Att skära upp valvdörren hörs av vakterna för alla utom Engineer. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-481 | Vakter går inte genom dörrar och utlöser därför inga larm (avvikelse). | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-482 | Skeppet bär en sprängladdning åt gången. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-483 | Bara Gunner tar med sprängladdningen in. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-484 | Ett fraktskepp som förstörs lämnar ett vrak. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-480 | Att skära upp valvdörren hörs av vakterna för alla utom Engineer. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-481 | Vakter går inte genom dörrar och utlöser därför inga larm (avvikelse). | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-482 | Skeppet bär en sprängladdning åt gången. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-483 | Bara Gunner tar med sprängladdningen in. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-484 | Ett fraktskepp som förstörs lämnar ett vrak. | ersatt av: R-1102 | HANDOFF beslut 2026-11-14; D-326 2026-12-22: spelet följer den nyare regeln | – |
 | R-485 | Insidans storlek i rutor är Gunboat 38 gånger 21, okänt skrov 54 gånger 25, fraktskepp 80 gånger 21 och station 73 gånger 73. | ersatt av: R-1186 och R-1206 | HANDOFF beslut 2026-11-14 | saknas |
-| R-486 | Vrak har ibland rum som är uppslitna mot rymden och inte går att gå in i. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-486 | Vrak har ibland rum som är uppslitna mot rymden och inte går att gå in i. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-2.test.js |
 | R-487 | Valvet är rummet längst från luftslussen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
 | R-488 | En station har tills vidare en enda väg in till navet, som är valvet, genom en låst dörr. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-489 | Luftslussen ligger i vrakets sida, med en korridor längs vrakets mitt. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-489 | Luftslussen ligger i vrakets sida, med en korridor längs vrakets mitt. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-2.test.js |
 | R-490 | Vid larm blinkar lamporna och ljuskäglor snurrar. | byggd | HANDOFF beslut 2026-11-14 | saknas |
 | R-491 | Insidorna byggs av samma bitar i varje sidas färger. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-492 | Varje ställe man går in på är alltid i ett av tre lägen: lugnt, lockdown eller larm. | byggd | station-boarding.md §1 | saknas |
-| R-493 | Lugnt läge gäller när stället handlar med besättningen. | byggd | station-boarding.md §1 | saknas |
-| R-494 | Lockdown gäller när stället räknar besättningen som fiende men inte har upptäckt den. | byggd | station-boarding.md §1 | saknas |
-| R-495 | Larm gäller när besättningen är upptäckt. | byggd | station-boarding.md §1 | saknas |
-| R-496 | I lugnt läge är ljuset normalt. | byggd | station-boarding.md §1 | saknas |
-| R-497 | I lockdown är det mörkare än normalt, med roterande röda ljus. | byggd | station-boarding.md §1 | saknas |
+| R-492 | Varje ställe man går in på är alltid i ett av tre lägen: lugnt, lockdown eller larm. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
+| R-493 | Lugnt läge gäller när stället handlar med besättningen. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
+| R-494 | Lockdown gäller när stället räknar besättningen som fiende men inte har upptäckt den. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
+| R-495 | Larm gäller när besättningen är upptäckt. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
+| R-496 | I lugnt läge är ljuset normalt. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
+| R-497 | I lockdown är det mörkare än normalt, med roterande röda ljus. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
 | R-498 | Vid larm är det lika mörkt som i lockdown, men ljusen blinkar snabbt och en siren ljuder. | ersatt av: R-1188 och R-1193 | station-boarding.md §1 (ersatt av krock 8) | saknas |
 | R-1193 | Vid larm blinkar ljusen högst en gång i sekunden, av hänsyn till ljuskänslig epilepsi. En siren ljuder. | bestämd | Användaren 2026-11-16 (krock 8) | – |
 | R-499 | Larmet syns också på en röd ram runt bilden, så att det märks direkt även utan ljud. | byggd | station-boarding.md §1 | saknas |
-| R-500 | I lugnt läge är vakterna fredliga och går sina rundor. | byggd | station-boarding.md §1 | saknas |
-| R-501 | I lockdown patrullerar vakterna och letar. | byggd | station-boarding.md §1 | saknas |
-| R-502 | Vid larm jagar vakterna besättningen. | byggd | station-boarding.md §1 | saknas |
+| R-500 | I lugnt läge är vakterna fredliga och går sina rundor. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
+| R-501 | I lockdown patrullerar vakterna och letar. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
+| R-502 | Vid larm jagar vakterna besättningen. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
 | R-503 | I lugnt läge vilar kameror och turrets, och i lockdown vaktar de. | byggd | station-boarding.md §1 | saknas |
-| R-504 | Vid larm skjuter turrets, och kamerorna spelar ingen roll längre. | byggd | station-boarding.md §1 | saknas |
-| R-505 | Den som är inne när en station blir fientlig kastas inte ut, utan blir kvar och stället går till larm. | byggd | station-boarding.md §1, §13 | saknas |
-| R-506 | I vrak finns inget smygande: vakter och turrets slåss direkt och reaktorn räknar ner. | byggd | station-boarding.md §2 | saknas |
-| R-507 | I vrak finns inget larm, inga kameror och ingen lockdown, så den som blir sedd får bara vakten på sig. | byggd | station-boarding.md §2 | saknas |
-| R-508 | Vrak som man hittar i rymden är strömlösa och nästan helt mörka, utan rött ljus. | byggd | station-boarding.md §2 | saknas |
-| R-509 | I vrak har spelarna ficklampa och flares. | byggd | station-boarding.md §2 | saknas |
-| R-510 | På en vänlig eller neutral station börjar smygandet i personaldelen, och den som blir sedd där utlöser larmet. | byggd | station-boarding.md §3 | saknas |
-| R-511 | På en fientlig station är hela stället personaldel. | byggd | station-boarding.md §3 | saknas |
-| R-512 | Larmet går när en vakt ser en spelare. | byggd | station-boarding.md §4 | saknas |
-| R-513 | Vakter och kameror har ett synfält som ritas på golvet, och väggar skymmer. | byggd | station-boarding.md §4 | saknas |
-| R-514 | Att bli sedd tar ungefär en sekund medan en mätare över spelaren fylls, och den töms om man hinner ur synfältet. | byggd | station-boarding.md §4; BACKLOG F-107 | saknas |
-| R-515 | Att bli upptäckt är inget misslyckande, utan då blir det strid. | byggd | station-boarding.md §4 | saknas |
-| R-516 | En vakt som vaknar av sig själv och inte ser någon går tillbaka till sin runda utan att utlösa larmet. | byggd | station-boarding.md §5 | saknas |
-| R-517 | Varje vakt har en fast runda mellan bestämda punkter, som är densamma under hela besöket. | byggd | station-boarding.md §5 | saknas |
-| R-518 | Vid vissa punkter stannar vakten och ser sig om åt bestämda håll, och somliga vakter står på post och vrider bara blicken. | byggd | station-boarding.md §5 | saknas |
-| R-519 | Rundan ändras bara av något spelaren gör, som ljus från flare eller ficklampa, ett skott eller en sövd vakt. | byggd | station-boarding.md §5 | saknas |
-| R-520 | En vakt som undersökt något och inte hittat någon går tillbaka till sin runda. | byggd | station-boarding.md §5 | saknas |
+| R-504 | Vid larm skjuter turrets, och kamerorna spelar ingen roll längre. | byggd | station-boarding.md §1 | tests/rulebook-2.test.js |
+| R-505 | Den som är inne när en station blir fientlig kastas inte ut, utan blir kvar och stället går till larm. | byggd | station-boarding.md §1, §13 | tests/rulebook-2.test.js |
+| R-506 | I vrak finns inget smygande: vakter och turrets slåss direkt och reaktorn räknar ner. | byggd | station-boarding.md §2 | tests/rulebook-2.test.js |
+| R-507 | I vrak finns inget larm, inga kameror och ingen lockdown, så den som blir sedd får bara vakten på sig. | byggd | station-boarding.md §2 | tests/rulebook-2.test.js |
+| R-508 | Vrak som man hittar i rymden är strömlösa och nästan helt mörka, utan rött ljus. | byggd | station-boarding.md §2 | tests/rulebook-2.test.js |
+| R-509 | I vrak har spelarna ficklampa och flares. | byggd | station-boarding.md §2 | tests/rulebook-2.test.js |
+| R-510 | På en vänlig eller neutral station börjar smygandet i personaldelen, och den som blir sedd där utlöser larmet. | byggd | station-boarding.md §3 | tests/rulebook-2.test.js |
+| R-511 | På en fientlig station är hela stället personaldel. | byggd | station-boarding.md §3 | tests/rulebook-2.test.js |
+| R-512 | Larmet går när en vakt ser en spelare. | byggd | station-boarding.md §4 | tests/rulebook-2.test.js |
+| R-513 | Vakter och kameror har ett synfält som ritas på golvet, och väggar skymmer. | byggd | station-boarding.md §4 | tests/rulebook-2.test.js |
+| R-514 | Att bli sedd tar ungefär en sekund medan en mätare över spelaren fylls, och den töms om man hinner ur synfältet. | byggd | station-boarding.md §4; BACKLOG F-107 | tests/rulebook-2.test.js |
+| R-515 | Att bli upptäckt är inget misslyckande, utan då blir det strid. | byggd | station-boarding.md §4 | tests/rulebook-2.test.js |
+| R-516 | En vakt som vaknar av sig själv och inte ser någon går tillbaka till sin runda utan att utlösa larmet. | byggd | station-boarding.md §5 | tests/rulebook-2.test.js |
+| R-517 | Varje vakt har en fast runda mellan bestämda punkter, som är densamma under hela besöket. | byggd | station-boarding.md §5 | tests/rulebook-2.test.js |
+| R-518 | Vid vissa punkter stannar vakten och ser sig om åt bestämda håll, och somliga vakter står på post och vrider bara blicken. | byggd | station-boarding.md §5 | tests/rulebook-2.test.js |
+| R-519 | Rundan ändras bara av något spelaren gör, som ljus från flare eller ficklampa, ett skott eller en sövd vakt. | byggd | station-boarding.md §5 | tests/rulebook-2.test.js |
+| R-520 | En vakt som undersökt något och inte hittat någon går tillbaka till sin runda. | byggd | station-boarding.md §5 | tests/rulebook-2.test.js |
 | R-521 | Radarn visar var vakterna är. | byggd | station-boarding.md §5 | saknas |
-| R-522 | Kameror sveper fram och tillbaka och skadar ingen. | byggd | station-boarding.md §6 | saknas |
-| R-523 | Kameror går att stänga av från mainframen men inte att skjuta sönder. | byggd | station-boarding.md §6 | saknas |
-| R-524 | Är besättningen på plats under bordningen kan den docka vid en annan arm, gå in och slå ut bordarna. | byggd | station-boarding.md §14 | saknas |
+| R-522 | Kameror sveper fram och tillbaka och skadar ingen. | byggd | station-boarding.md §6 | tests/rulebook-2.test.js |
+| R-523 | Kameror går att stänga av från mainframen men inte att skjuta sönder. | byggd | station-boarding.md §6 | tests/rulebook-2.test.js |
+| R-524 | Är besättningen på plats under bordningen kan den docka vid en annan arm, gå in och slå ut bordarna. | byggd | station-boarding.md §14 | tests/rulebook-2.test.js |
 | R-525 | Rollen vid bordning är den post man lämnade, och en rad under rubriken säger vad den ger. | byggd | BACKLOG F-113 | saknas |
-| R-526 | Engineer är tyst och en och en halv gång så snabb med lås och övertagande. | byggd | BACKLOG F-113 | saknas |
-| R-527 | Valvdörren öppnas på tre sätt: Engineer kopplar förbi tyst och snabbare, och Gunner spränger den, vilket hörs. | byggd | BACKLOG F-181 | saknas |
-| R-528 | Alla kan skära upp valvlåset, men det hörs av vakterna. | byggd | BACKLOG F-181 | saknas |
-| R-529 | Sprängladdningen är Gunners: den kostar 50 krediter, skeppet bär en åt gången, och den förbrukas. | byggd | BACKLOG F-191, proposal-items.md 1 | saknas |
-| R-530 | Bara den som lämnade Gunners post tar med laddningen in. De andra ser knappen släckt. | byggd | BACKLOG F-191 | saknas |
-| R-531 | Engineer stabiliserar reaktorn i ett vrak genom att hålla F i tre sekunder, och besättningen får en minut till, en gång per vrak. | byggd | BACKLOG F-182 | saknas |
+| R-526 | Engineer är tyst och en och en halv gång så snabb med lås och övertagande. | byggd | BACKLOG F-113 | tests/rulebook-2.test.js |
+| R-527 | Valvdörren öppnas på tre sätt: Engineer kopplar förbi tyst och snabbare, och Gunner spränger den, vilket hörs. | byggd | BACKLOG F-181 | tests/rulebook-2.test.js |
+| R-528 | Alla kan skära upp valvlåset, men det hörs av vakterna. | byggd | BACKLOG F-181 | tests/rulebook-2.test.js |
+| R-529 | Sprängladdningen är Gunners: den kostar 50 krediter, skeppet bär en åt gången, och den förbrukas. | byggd | BACKLOG F-191, proposal-items.md 1 | tests/rulebook-2.test.js |
+| R-530 | Bara den som lämnade Gunners post tar med laddningen in. De andra ser knappen släckt. | byggd | BACKLOG F-191 | tests/rulebook-2.test.js |
+| R-531 | Engineer stabiliserar reaktorn i ett vrak genom att hålla F i tre sekunder, och besättningen får en minut till, en gång per vrak. | byggd | BACKLOG F-182 | tests/rulebook-2.test.js |
 | R-532 | Reaktorn står i det rum som ligger längst från ingången. | byggd | BACKLOG F-182 | saknas |
-| R-533 | Ett vrak sprängs alltid när reaktorn har räknat ner, 130 till 170 sekunder efter första steget in, även om alla har gått ut. | byggd | proposal-economy.md 1.1 och 3.4 (bestämt) | saknas |
-| R-534 | När färre än tre vrak finns kvar dyker ett nytt upp, så vrak tar aldrig slut. | byggd | proposal-economy.md 1.1 och 1.5 regel 9 (bestämt) | saknas |
-| R-535 | När ett vrak sprängs med skeppet dockat kastas skeppet loss och tar 60 i skada, först på dockningsskölden (40) och sedan på skölden. | byggd | proposal-economy.md 3.1 | saknas |
-| R-536 | Ett skepp som är dockat vid en fiende får ingen extra sköld. | byggd | BACKLOG F-173 | saknas |
-| R-537 | En bordare bär tre saker åt gången, eller fem med Cargo Pack. | byggd | proposal-economy.md 2.3, BACKLOG F-192 | saknas |
-| R-538 | Vakter som inte märkt något går en fast runda eller står på post, och deras synfält ritas på golvet. | byggd | BACKLOG F-107 | saknas |
-| R-539 | Skott och granater hörs av vakterna. | byggd | BACKLOG F-107 | saknas |
-| R-540 | Tranq gun kostar 120 krediter och ger sex pilar per bordning, och man växlar till den med R. | byggd | BACKLOG F-107, proposal-items.md 1 | saknas |
-| R-541 | En sövd vakt vaknar efter 30 sekunder. Den som hinner fram kan ta ner den med F (TAKE DOWN), och då är den borta resten av bordningen. | byggd | BACKLOG F-107 | saknas |
-| R-542 | En vakt som hittar en sövd eller nedtagen vakt slår larm. | byggd | BACKLOG F-107 | saknas |
-| R-543 | I vrak finns inget larm. Där anfaller bara den vakt som såg en. | byggd | BACKLOG F-107 | saknas |
-| R-544 | Flares kostar 60 krediter och ger tre per bordning. Q kastar en, och den lyser upp ungefär ett rum i 30 sekunder. | byggd | BACKLOG F-160 | saknas |
-| R-545 | Väggar stoppar ljus från lampa och flares. | byggd | BACKLOG F-160 och F-136 | saknas |
-| R-546 | Vrak är mörka inuti, och L tänder och släcker ficklampan. | byggd | BACKLOG F-159 | saknas |
-| R-547 | Fientliga stationer är i lockdown med mörker och röda ljus. Blir man upptäckt går larmet, och det ligger kvar tills alla har lämnat stället. | byggd | BACKLOG F-102 | saknas |
-| R-548 | Kameror på fientliga stationer upptäcker en efter ungefär en sekund, även i mörker, och går inte att förstöra. | byggd | BACKLOG F-108 | saknas |
-| R-549 | Kameror stängs av från mainframen. | byggd | BACKLOG F-108 och F-109 | saknas |
-| R-550 | Turrets inomhus skjuter på den som går in i deras kon, och på en station går larmet. | byggd | BACKLOG F-115 | saknas |
-| R-551 | Turrets på stationer går inte att förstöra, men en granat slår ut dem i 20 sekunder. I vrak går de att skjuta sönder. | byggd | BACKLOG F-115 | saknas |
-| R-552 | Besättningens egna turrets kan bara sättas ut när en strid pågår, och de försvinner några sekunder efter striden. | byggd | BACKLOG F-116 | saknas |
-| R-553 | Engineer vänder en turret genom att hålla F i två och en halv sekund, och den skjuter sedan på vakterna i 15 sekunder. | byggd | BACKLOG F-183 | saknas |
-| R-554 | Engineer stänger av en larmad dörr genom att hålla F i två och en halv sekund. Vrak har inga larmade dörrar. | byggd | BACKLOG F-158 | saknas |
-| R-555 | Vaktsorterna är väktare, soldat, tekniker, drönare och tung vakt, och vilka som finns beror på stället och farligheten. | byggd | BACKLOG F-126 | saknas |
-| R-556 | Drönare kan inte sövas eller tas ner, och tekniker slår på turrets som en granat har slagit ut. | byggd | BACKLOG F-126 | saknas |
-| R-557 | Vakter slåss från skydd, och vakter i närheten hör skott och kommer till hjälp. | byggd | BACKLOG F-125 | saknas |
-| R-558 | Saker i rummen går att ta skydd bakom och stänger aldrig en väg, och ungefär tre av fyra rum har något att gömma sig bakom. | byggd | BACKLOG F-152 | saknas |
-| R-559 | Dörrar stängs när ingen är nära och skymmer då sikt och skott, men de öppnas för den som går fram. | byggd | BACKLOG F-152 | saknas |
-| R-560 | Captain öppnar bordningsradarn med B när skeppet ligger dockat och någon har varit inne, och ett klick sätter en markering som bordarna ser. | byggd | BACKLOG F-140 | saknas |
+| R-533 | Ett vrak sprängs alltid när reaktorn har räknat ner, 130 till 170 sekunder efter första steget in, även om alla har gått ut. | byggd | proposal-economy.md 1.1 och 3.4 (bestämt) | tests/rulebook-2.test.js |
+| R-534 | När färre än tre vrak finns kvar dyker ett nytt upp, så vrak tar aldrig slut. | ersatt av: R-1097 | proposal-economy.md 1.1 och 1.5 regel 9 (bestämt); D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-535 | När ett vrak sprängs med skeppet dockat kastas skeppet loss och tar 60 i skada, först på dockningsskölden (40) och sedan på skölden. | byggd | proposal-economy.md 3.1 | tests/rulebook-2.test.js |
+| R-536 | Ett skepp som är dockat vid en fiende får ingen extra sköld. | byggd | BACKLOG F-173 | tests/rulebook-2.test.js |
+| R-537 | En bordare bär tre saker åt gången, eller fem med Cargo Pack. | ersatt av: R-1268 | proposal-economy.md 2.3, BACKLOG F-192; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-538 | Vakter som inte märkt något går en fast runda eller står på post, och deras synfält ritas på golvet. | byggd | BACKLOG F-107 | tests/rulebook-2.test.js |
+| R-539 | Skott och granater hörs av vakterna. | byggd | BACKLOG F-107 | tests/rulebook-2.test.js |
+| R-540 | Tranq gun kostar 120 krediter och ger sex pilar per bordning, och man växlar till den med R. | byggd | BACKLOG F-107, proposal-items.md 1 | tests/rulebook-2.test.js |
+| R-541 | En sövd vakt vaknar efter 30 sekunder. Den som hinner fram kan ta ner den med F (TAKE DOWN), och då är den borta resten av bordningen. | byggd | BACKLOG F-107 | tests/rulebook-2.test.js |
+| R-542 | En vakt som hittar en sövd eller nedtagen vakt slår larm. | byggd | BACKLOG F-107 | tests/rulebook-2.test.js |
+| R-543 | I vrak finns inget larm. Där anfaller bara den vakt som såg en. | byggd | BACKLOG F-107 | tests/rulebook-2.test.js |
+| R-544 | Flares kostar 60 krediter och ger tre per bordning. Q kastar en, och den lyser upp ungefär ett rum i 30 sekunder. | byggd | BACKLOG F-160 | tests/rulebook-2.test.js |
+| R-545 | Väggar stoppar ljus från lampa och flares. | byggd | BACKLOG F-160 och F-136 | tests/rulebook-2.test.js |
+| R-546 | Vrak är mörka inuti, och L tänder och släcker ficklampan. | byggd | BACKLOG F-159 | tests/rulebook-2.test.js |
+| R-547 | Fientliga stationer är i lockdown med mörker och röda ljus. Blir man upptäckt går larmet, och det ligger kvar tills alla har lämnat stället. | byggd | BACKLOG F-102 | tests/rulebook-2.test.js |
+| R-548 | Kameror på fientliga stationer upptäcker en efter ungefär en sekund, även i mörker, och går inte att förstöra. | byggd | BACKLOG F-108 | tests/rulebook-2.test.js |
+| R-549 | Kameror stängs av från mainframen. | byggd | BACKLOG F-108 och F-109 | tests/rulebook-2.test.js |
+| R-550 | Turrets inomhus skjuter på den som går in i deras kon, och på en station går larmet. | byggd | BACKLOG F-115 | tests/rulebook-2.test.js |
+| R-551 | Turrets på stationer går inte att förstöra, men en granat slår ut dem i 20 sekunder. I vrak går de att skjuta sönder. | byggd | BACKLOG F-115 | tests/rulebook-2.test.js |
+| R-552 | Besättningens egna turrets kan bara sättas ut när en strid pågår, och de försvinner några sekunder efter striden. | byggd | BACKLOG F-116 | tests/rulebook-2.test.js |
+| R-553 | Engineer vänder en turret genom att hålla F i två och en halv sekund, och den skjuter sedan på vakterna i 15 sekunder. | byggd | BACKLOG F-183 | tests/rulebook-2.test.js |
+| R-554 | Engineer stänger av en larmad dörr genom att hålla F i två och en halv sekund. Vrak har inga larmade dörrar. | byggd | BACKLOG F-158 | tests/rulebook-2.test.js |
+| R-555 | Vaktsorterna är väktare, soldat, tekniker, drönare och tung vakt, och vilka som finns beror på stället och farligheten. | byggd | BACKLOG F-126 | tests/rulebook-2.test.js |
+| R-556 | Drönare kan inte sövas eller tas ner, och tekniker slår på turrets som en granat har slagit ut. | byggd | BACKLOG F-126 | tests/rulebook-2.test.js |
+| R-557 | Vakter slåss från skydd, och vakter i närheten hör skott och kommer till hjälp. | byggd | BACKLOG F-125 | tests/rulebook-2.test.js |
+| R-558 | Saker i rummen går att ta skydd bakom och stänger aldrig en väg, och ungefär tre av fyra rum har något att gömma sig bakom. | byggd | BACKLOG F-152 | tests/rulebook-2.test.js |
+| R-559 | Dörrar stängs när ingen är nära och skymmer då sikt och skott, men de öppnas för den som går fram. | byggd | BACKLOG F-152 | tests/rulebook-2.test.js |
+| R-560 | Captain öppnar bordningsradarn med B när skeppet ligger dockat och någon har varit inne, och ett klick sätter en markering som bordarna ser. | byggd | BACKLOG F-140 | tests/rulebook-2.test.js |
 | R-561 | Går Captain själv in bär hen en radar som visar fiender inom åtta rutor. | byggd | BACKLOG F-140 | saknas |
-| R-562 | Granater är gratis, tre per bordning. | byggd | proposal-items.md 1; proposal-items.md fråga 2 | saknas |
+| R-562 | Granater är gratis, tre per bordning. | byggd | proposal-items.md 1; proposal-items.md fråga 2 | tests/rulebook-2.test.js |
 | R-563 | Mainframen står längst in, på översta våningen där det finns flera. | byggd | HANDOFF beslut 2026-11-14 | tests/base.test.js |
 | R-564 | Man måste alltid ta sig förbi vakterna för att nå mainframen. | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-565 | Vakter ska finnas i flera typer, lättare i början och svårare längre fram. | bestämd | HANDOFF beslut 2026-11-14 | – |
@@ -744,62 +744,62 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 
 | Nr | Regel | Status | Källa | Test |
 |---|---|---|---|---|
-| R-602 | Varje typ av mål har ett eget inbrottsspel på tid. | byggd | HANDOFF beslut | saknas |
+| R-602 | Varje typ av mål har ett eget inbrottsspel på tid. | byggd | HANDOFF beslut | tests/rulebook-2.test.js |
 | R-603 | Inbrottet i vrak ska vara lätt snarare än ha lång tid. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-604 | De lättaste vraken har lås med 15 rutor och ungefär sex vridningar. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-605 | Vrak med högre risk har större lås. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-606 | Valvdörren i ett vrak öppnas genom att hålla in F bredvid den, inte med ett eget inbrottsspel. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-607 | Misslyckas inbrottet på en station slår den tillbaka med två Fighters. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-608 | Misslyckas inbrottet på en station får låset ett nytt pussel. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-604 | De lättaste vraken har lås med 15 rutor och ungefär sex vridningar. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-2.test.js |
+| R-605 | Vrak med högre risk har större lås. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-2.test.js |
+| R-606 | Valvdörren i ett vrak öppnas genom att hålla in F bredvid den, inte med ett eget inbrottsspel. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-2.test.js |
+| R-607 | Misslyckas inbrottet på en station slår den tillbaka med två Fighters. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-2.test.js |
+| R-608 | Misslyckas inbrottet på en station får låset ett nytt pussel. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-2.test.js |
 | R-609 | Den som är ensam får växla mellan stationslåset och Engineer-posten. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-610 | Fraktcontainrar (cargo pods) har ingen insida. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-611 | När låset på en fraktcontainer är uppe tas lasten direkt ombord. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-612 | Stationens kod hackas fram av Engineer, en siffra i taget, på fyra ringar som fungerar som låset på en pod. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-613 | Stationshacket har två steg: Engineer får fram siffrorna och någon slår in dem på låset. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-614 | Stationskoden byter inte längre av sig själv. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-615 | Ett misslyckat lås på ett vrak kostar 40 sekunder av reaktortiden. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-616 | En pods lås visar tre ringar samtidigt och öppnas utifrån och in. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-617 | Visaren går medurs på den yttersta och innersta ringen och moturs på den mellersta. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-163 | saknas |
+| R-610 | Fraktcontainrar (cargo pods) har ingen insida. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-2.test.js |
+| R-611 | När låset på en fraktcontainer är uppe tas lasten direkt ombord. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-2.test.js |
+| R-612 | Stationens kod hackas fram av Engineer, en siffra i taget, på fyra ringar som fungerar som låset på en pod. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-613 | Stationshacket har två steg: Engineer får fram siffrorna och någon slår in dem på låset. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-614 | Stationskoden byter inte längre av sig själv. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-615 | Ett misslyckat lås på ett vrak kostar 40 sekunder av reaktortiden. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-616 | En pods lås visar tre ringar samtidigt och öppnas utifrån och in. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
+| R-617 | Visaren går medurs på den yttersta och innersta ringen och moturs på den mellersta. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-163 | tests/rulebook-2.test.js |
 | R-618 | Mitten av podlåset vrids ett kvarts varv när den innersta ringen är upplåst. | byggd | HANDOFF beslut 2026-11-15 | saknas |
 | R-619 | En pod blinkar grönt när den går att öppna, dubbelblinkar rött när den larmar och är släckt när den är tömd. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-162 | saknas |
-| R-620 | En tömd pod ligger kvar som ett släckt skal. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-162 | saknas |
-| R-621 | En pod larmar tills piraterna den kallade på är borta. | byggd | HANDOFF beslut 2026-11-15 | saknas |
+| R-620 | En tömd pod ligger kvar som ett släckt skal. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-162 | tests/rulebook-2.test.js |
+| R-621 | En pod larmar tills piraterna den kallade på är borta. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-2.test.js |
 | R-622 | In på en stängd station kommer man bara genom att bryta upp låset, och då är stället i lockdown. | byggd | station-boarding.md §2 | saknas |
-| R-623 | Den som öppnar en larmad dörr utlöser larmet. | byggd | station-boarding.md §4 | saknas |
-| R-624 | Det finns alltid en väg till mainframen utan larmad dörr. | byggd | station-boarding.md §4 | saknas |
+| R-623 | Den som öppnar en larmad dörr utlöser larmet. | byggd | station-boarding.md §4 | tests/rulebook-2.test.js |
+| R-624 | Det finns alltid en väg till mainframen utan larmad dörr. | byggd | station-boarding.md §4 | tests/rulebook-2.test.js |
 | R-625 | En larmad dörr syns på nära håll som en liten lampa i dörrkarmen, gul i det byggda. | byggd | station-boarding.md §4 | saknas |
 | R-626 | Radarn visar larmade dörrar på håll och genom väggar, som gula rutor. | byggd | station-boarding.md §4 | saknas |
-| R-627 | Engineer kan koppla ur en larmad dörr på plats på två och en halv sekund och står då stilla och oskyddad. | byggd | station-boarding.md §4 | saknas |
+| R-627 | Engineer kan koppla ur en larmad dörr på plats på två och en halv sekund och står då stilla och oskyddad. | byggd | station-boarding.md §4 | tests/rulebook-2.test.js |
 | R-628 | Planritningen från hack nivå 1 visar de larmade dörrarna. | byggd | station-boarding.md §4 | saknas |
-| R-629 | När larmet väl har gått spelar de larmade dörrarna ingen roll längre. | byggd | station-boarding.md §4 | saknas |
-| R-630 | Larmade dörrar finns bara där smygande gäller, alltså inte i vrak. | byggd | station-boarding.md §4 | saknas |
+| R-629 | När larmet väl har gått spelar de larmade dörrarna ingen roll längre. | byggd | station-boarding.md §4 | tests/rulebook-2.test.js |
+| R-630 | Larmade dörrar finns bara där smygande gäller, alltså inte i vrak. | byggd | station-boarding.md §4 | tests/rulebook-3.test.js |
 | R-631 | En fientlig station har tre larmade dörrar. | byggd | station-boarding.md §4 | saknas |
-| R-632 | Hos en fiende eller neutral hackas mainframen i tre nivåer som var och en tar tid och fyller en spårningsmätare. | byggd | station-boarding.md §8 | saknas |
-| R-633 | När spårningsmätaren är full går larmet. | byggd | station-boarding.md §8 | saknas |
-| R-634 | Man kan sluta efter varje hacknivå. | byggd | station-boarding.md §8 | saknas |
-| R-635 | Hack nivå 1 ger planritning med vakter och kameror och visar vad som finns i valvet. | byggd | station-boarding.md §8 | saknas |
-| R-636 | Hack nivå 2 stänger av kameror och turrets i 60 sekunder och öppnar personaldörrar och valvet. | byggd | station-boarding.md §8 | saknas |
-| R-637 | Hack nivå 3 tar över stationen, och larmet går alltid innan den är klar. | byggd | station-boarding.md §8 | saknas |
-| R-638 | Hacknivåerna tar 8, 10 och 20 sekunder och fyller spårningsmätaren med 15, 30 och 115 procent. | byggd | station-boarding.md §8 | saknas |
-| R-639 | Vrakets lås är ett rörspel med rutnätet 5 × 3, 6 × 3 eller 6 × 4 efter risk. | byggd | proposal-economy.md 3.1 | saknas |
-| R-640 | Rörspelet har 60, 50 eller 42 sekunder efter risk, och 84, 70 eller 59 med Hacking Kit. | byggd | proposal-economy.md 3.1 | saknas |
-| R-641 | Ett enstaka misstag i rörspelet kostar ingenting utom tiden. | byggd | proposal-economy.md 3.1 och 3.4 | saknas |
-| R-642 | Ett misslyckat vraklås kostar 40 sekunder av reaktortiden och ger ett nytt pussel, utan skada på skeppet. | byggd | proposal-economy.md 3.4 och 3.5, BACKLOG D-172 | saknas |
-| R-643 | Det tredje misslyckandet på samma vrak spränger det. | byggd | proposal-economy.md 3.5, BACKLOG D-172 | saknas |
-| R-644 | Stationens kod är fyra siffror mellan 1 och 6, och man har 50 sekunder, eller 70 med Hacking Kit. | byggd | proposal-economy.md 3.1 | saknas |
-| R-645 | Fel kod rensar allt och drar av 6 sekunder, utan att säga vilken siffra som var fel. | byggd | proposal-economy.md 3.1 | saknas |
-| R-646 | Går tiden ut på stationens lås skickar stationen ut två Fighters, och låset får ny kod och full tid. | byggd | proposal-economy.md 3.1 och 3.4 (två Fighters bestämt) | saknas |
-| R-647 | Engineer hackar fram koden en siffra i taget genom att stoppa en visare i en markering på fyra ringar, och koden byts inte av sig själv. | byggd | BACKLOG F-171, proposal-economy.md 3.5 | saknas |
-| R-648 | En miss i Engineers hack kostar 6 sekunder. | byggd | BACKLOG F-171 | saknas |
-| R-649 | Koden syns bara hos Engineer, och någon slår sedan in den på låset. | byggd | BACKLOG F-171 | saknas |
-| R-650 | Podens lås har tre ringar som öppnas utifrån och in, med markeringar på 54, 42 och 33 grader. | byggd | proposal-economy.md 3.1, BACKLOG F-163 | saknas |
-| R-651 | Podens lås har 25 sekunder, eller 35 med Hacking Kit. | byggd | proposal-economy.md 3.1 | saknas |
-| R-652 | En miss på poden förbrukar ett av tre försök för hela låset, och ringar som är upplåsta förblir upplåsta. | byggd | proposal-economy.md 3.1 | saknas |
-| R-653 | Tre missar eller slut på tiden gör att poden larmar och nästa piratvåg kommer direkt. Låset börjar om, och lasten är kvar. | byggd | proposal-economy.md 3.1 | saknas |
-| R-654 | En pod larmar i minst 20 sekunder och så länge det finns pirater kvar. | byggd | BACKLOG F-162, proposal-economy.md 3.1 | saknas |
-| R-655 | Klockan startar när låset öppnas på skärmen, och raden om straffet står i samma ruta. | byggd | proposal-economy.md 3.1 | saknas |
-| R-656 | Klockan går vidare om man stänger rutan och även om skeppet lägger ut. | byggd | proposal-economy.md 3.1 | saknas |
-| R-657 | Innan låset öppnas står bara att målet är låst, och med Target Scanner står också risken. | byggd | proposal-economy.md 3.1 | saknas |
+| R-632 | Hos en fiende eller neutral hackas mainframen i tre nivåer som var och en tar tid och fyller en spårningsmätare. | byggd | station-boarding.md §8 | tests/rulebook-3.test.js |
+| R-633 | När spårningsmätaren är full går larmet. | byggd | station-boarding.md §8 | tests/rulebook-3.test.js |
+| R-634 | Man kan sluta efter varje hacknivå. | byggd | station-boarding.md §8 | tests/rulebook-3.test.js |
+| R-635 | Hack nivå 1 ger planritning med vakter och kameror och visar vad som finns i valvet. | byggd | station-boarding.md §8 | tests/rulebook-3.test.js |
+| R-636 | Hack nivå 2 stänger av kameror och turrets i 60 sekunder och öppnar personaldörrar och valvet. | byggd | station-boarding.md §8 | tests/rulebook-3.test.js |
+| R-637 | Hack nivå 3 tar över stationen, och larmet går alltid innan den är klar. | byggd | station-boarding.md §8 | tests/rulebook-3.test.js |
+| R-638 | Hacknivåerna tar 8, 10 och 20 sekunder och fyller spårningsmätaren med 15, 30 och 115 procent. | byggd | station-boarding.md §8 | tests/rulebook-3.test.js |
+| R-639 | Vrakets lås är ett rörspel med rutnätet 5 × 3, 6 × 3 eller 6 × 4 efter risk. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-640 | Rörspelet har 60, 50 eller 42 sekunder efter risk, och 84, 70 eller 59 med Hacking Kit. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-641 | Ett enstaka misstag i rörspelet kostar ingenting utom tiden. | byggd | proposal-economy.md 3.1 och 3.4 | tests/rulebook-3.test.js |
+| R-642 | Ett misslyckat vraklås kostar 40 sekunder av reaktortiden och ger ett nytt pussel, utan skada på skeppet. | byggd | proposal-economy.md 3.4 och 3.5, BACKLOG D-172 | tests/rulebook-3.test.js |
+| R-643 | Det tredje misslyckandet på samma vrak spränger det. | byggd | proposal-economy.md 3.5, BACKLOG D-172 | tests/rulebook-3.test.js |
+| R-644 | Stationens kod är fyra siffror mellan 1 och 6, och man har 50 sekunder, eller 70 med Hacking Kit. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-645 | Fel kod rensar allt och drar av 6 sekunder, utan att säga vilken siffra som var fel. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-646 | Går tiden ut på stationens lås skickar stationen ut två Fighters, och låset får ny kod och full tid. | byggd | proposal-economy.md 3.1 och 3.4 (två Fighters bestämt) | tests/rulebook-3.test.js |
+| R-647 | Engineer hackar fram koden en siffra i taget genom att stoppa en visare i en markering på fyra ringar, och koden byts inte av sig själv. | byggd | BACKLOG F-171, proposal-economy.md 3.5 | tests/rulebook-3.test.js |
+| R-648 | En miss i Engineers hack kostar 6 sekunder. | byggd | BACKLOG F-171 | tests/rulebook-3.test.js |
+| R-649 | Koden syns bara hos Engineer, och någon slår sedan in den på låset. | byggd | BACKLOG F-171 | tests/rulebook-3.test.js |
+| R-650 | Podens lås har tre ringar som öppnas utifrån och in, med markeringar på 54, 42 och 33 grader. | byggd | proposal-economy.md 3.1, BACKLOG F-163 | tests/rulebook-3.test.js |
+| R-651 | Podens lås har 25 sekunder, eller 35 med Hacking Kit. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-652 | En miss på poden förbrukar ett av tre försök för hela låset, och ringar som är upplåsta förblir upplåsta. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-653 | Tre missar eller slut på tiden gör att poden larmar och nästa piratvåg kommer direkt. Låset börjar om, och lasten är kvar. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-654 | En pod larmar i minst 20 sekunder och så länge det finns pirater kvar. | byggd | BACKLOG F-162, proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-655 | Klockan startar när låset öppnas på skärmen, och raden om straffet står i samma ruta. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-656 | Klockan går vidare om man stänger rutan och även om skeppet lägger ut. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
+| R-657 | Innan låset öppnas står bara att målet är låst, och med Target Scanner står också risken. | byggd | proposal-economy.md 3.1 | tests/rulebook-3.test.js |
 | R-658 | Larmade dörrar sitter på genvägar och på sidorum med loot. | bestämd | station-boarding.md §4 | – |
 | R-659 | Vakter går igenom larmade dörrar utan att larmet går. | bestämd | station-boarding.md §4 | – |
 | R-660 | En fel siffra förbrukar ett av tre försök, en rätt siffra låses fast, och tredje felet ger två Fighters och ny kod. | förslag | proposal-economy.md 3.4 och steg 7 | – |
@@ -817,67 +817,67 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 
 | Nr | Regel | Status | Källa | Test |
 |---|---|---|---|---|
-| R-670 | Den tunga lasern skjuter rakt fram längs skeppet, så Captain siktar med skeppet och Gunner laddar och avfyrar. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-671 | Gunboats kommer från andra sektorn. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-672 | Pirater tål mer i senare sektorer. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-673 | Point defense stoppar ungefär en tredjedel av skotten som kommer nära. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-674 | Pirater har inga raketer än. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-675 | Vapnen går inte att använda inne på en handelsstation. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-676 | Piratvågorna kommer glesare ju färre som är ombord, så att en ensam spelare hinner lämna skeppet. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-677 | För en ensam spelare är det drygt en minut mellan piratvågorna. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-670 | Den tunga lasern skjuter rakt fram längs skeppet, så Captain siktar med skeppet och Gunner laddar och avfyrar. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-671 | Gunboats kommer från andra sektorn. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-672 | Pirater tål mer i senare sektorer. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-673 | Point defense stoppar ungefär en tredjedel av skotten som kommer nära. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-674 | Pirater har inga raketer än. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-675 | Vapnen går inte att använda inne på en handelsstation. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-676 | Piratvågorna kommer glesare ju färre som är ombord, så att en ensam spelare hinner lämna skeppet. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-677 | För en ensam spelare är det drygt en minut mellan piratvågorna. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
 | R-678 | Den som stannar vid vapnen ska klara sig, och ett obevakat skepp går förlorat på drygt två minuter (provat med simulerad spelare). | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-679 | Besättningens skott går förbi en station eller ett skepp som själv har fiender nära, så snedskott mitt i en strid räknas inte. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-680 | I lugn och ro träffar besättningens skott, och det räknas som ett anfall. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-681 | Andras skott träffar bara deras egna fiender. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-682 | Bara besättningens egna nedskjutningar ger belöning, räknas som kills och höjer anseendet. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-683 | Ett piratanfall på en station är fyra skepp, fler i senare sektorer. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-684 | Från andra sektorn är ett av skeppen i ett piratanfall en Gunboat. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-679 | Besättningens skott går förbi en station eller ett skepp som själv har fiender nära, så snedskott mitt i en strid räknas inte. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-680 | I lugn och ro träffar besättningens skott, och det räknas som ett anfall. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-681 | Andras skott träffar bara deras egna fiender. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-682 | Bara besättningens egna nedskjutningar ger belöning, räknas som kills och höjer anseendet. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-683 | Ett piratanfall på en station är fyra skepp, fler i senare sektorer. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-684 | Från andra sektorn är ett av skeppen i ett piratanfall en Gunboat. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
 | R-685 | Utan hjälp håller stationen nästan alltid i första sektorn, faller i ungefär fyra fall av tio i andra och nästan alltid i fjärde (provat i simulering). | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-686 | Pirater jagar närmaste fiende inom sikt och annars fregatten. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-687 | Darts skjuter bara på fiender. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-688 | Asteroider går att skjuta sönder, och Gunner skjuter bort dem. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-689 | Darts är den minsta skeppsklassen. | byggd | HANDOFF beslut | saknas |
-| R-690 | Skeppsklasserna är Dart, Fighter, Interceptor, Gunboat, Frigate och Cruiser (Interceptor hittas bara i assets.js, inte i sim/). | byggd | HANDOFF beslut | saknas |
-| R-691 | Freighter är en ny skeppsklass, lite större och långsam. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-692 | Vapen är hölstrade i lugnt läge och tillåtna i lockdown och vid larm. | byggd | station-boarding.md §1 | saknas |
-| R-693 | Skott från vanliga vapen hörs och utlöser larmet. | byggd | station-boarding.md §4 | saknas |
-| R-694 | Tranq gun är tyst. | byggd | station-boarding.md §4 | saknas |
-| R-695 | En tranq gun köps i armory och söver vakter. | byggd | station-boarding.md §5 | saknas |
-| R-696 | En sövd vakt vaknar efter 30 sekunder. | byggd | station-boarding.md §5 | saknas |
-| R-697 | Den som går fram till en sövd vakt innan den vaknar kan oskadliggöra den med knappen TAKE DOWN. | byggd | station-boarding.md §5 | saknas |
-| R-698 | En vakt som fått TAKE DOWN är borta resten av bordningen, men kroppen ligger kvar och kan hittas av en annan vakt. | byggd | station-boarding.md §5 | saknas |
-| R-699 | Tranq gun har sex pilar per bordning. | byggd | station-boarding.md §5 | saknas |
-| R-700 | Man växlar mellan tranq gun och gevär med en tangent. | byggd | station-boarding.md §5 | saknas |
+| R-686 | Pirater jagar närmaste fiende inom sikt och annars fregatten. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-687 | Darts skjuter bara på fiender. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-688 | Asteroider går att skjuta sönder, och Gunner skjuter bort dem. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-689 | Darts är den minsta skeppsklassen. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-690 | Skeppsklasserna är Dart, Fighter, Interceptor, Gunboat, Frigate och Cruiser (Interceptor hittas bara i assets.js, inte i sim/). | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-691 | Freighter är en ny skeppsklass, lite större och långsam. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-692 | Vapen är hölstrade i lugnt läge och tillåtna i lockdown och vid larm. | byggd | station-boarding.md §1 | tests/rulebook-3.test.js |
+| R-693 | Skott från vanliga vapen hörs och utlöser larmet. | byggd | station-boarding.md §4 | tests/rulebook-3.test.js |
+| R-694 | Tranq gun är tyst. | byggd | station-boarding.md §4 | tests/rulebook-3.test.js |
+| R-695 | En tranq gun köps i armory och söver vakter. | byggd | station-boarding.md §5 | tests/rulebook-3.test.js |
+| R-696 | En sövd vakt vaknar efter 30 sekunder. | byggd | station-boarding.md §5 | tests/rulebook-3.test.js |
+| R-697 | Den som går fram till en sövd vakt innan den vaknar kan oskadliggöra den med knappen TAKE DOWN. | byggd | station-boarding.md §5 | tests/rulebook-3.test.js |
+| R-698 | En vakt som fått TAKE DOWN är borta resten av bordningen, men kroppen ligger kvar och kan hittas av en annan vakt. | byggd | station-boarding.md §5 | tests/rulebook-3.test.js |
+| R-699 | Tranq gun har sex pilar per bordning. | byggd | station-boarding.md §5 | tests/rulebook-3.test.js |
+| R-700 | Man växlar mellan tranq gun och gevär med en tangent. | byggd | station-boarding.md §5 | tests/rulebook-3.test.js |
 | R-701 | Stationens egna turrets inomhus är något man smyger förbi och är placerade så att det går att komma runt dem. | byggd | station-boarding.md §6 | saknas |
-| R-702 | Stationens turrets är bara aggressiva mot fiender. | byggd | station-boarding.md §6 | saknas |
-| R-703 | Stationens turrets går inte att förstöra. | byggd | station-boarding.md §6, §13; station-boarding.md §6 | saknas |
-| R-704 | Stationens turrets går att slå ut i 20 sekunder med en granat. | byggd | station-boarding.md §6 | saknas |
-| R-705 | En turret ser i en smal kon rakt fram, och den som går in i konen blir beskjuten och larmet går. | byggd | station-boarding.md §6 | saknas |
-| R-706 | Turretens kon står still medan den vaktar, och efter att någon gått in i den eller larmet gått följer den målet inom en begränsad vinkel. | byggd | station-boarding.md §6 | saknas |
-| R-707 | En turret som tappat målet en stund går tillbaka till sitt läge. | byggd | station-boarding.md §6 | saknas |
-| R-708 | Engineer kan vända en turret till besättningens sida en stund (F-183). | byggd | station-boarding.md §6 | saknas |
-| R-709 | Spelarnas egna turrets är engångssaker som försvinner när striden är över. | byggd | station-boarding.md §6, §13 | saknas |
+| R-702 | Stationens turrets är bara aggressiva mot fiender. | byggd | station-boarding.md §6 | tests/rulebook-3.test.js |
+| R-703 | Stationens turrets går inte att förstöra. | byggd | station-boarding.md §6, §13; station-boarding.md §6 | tests/rulebook-3.test.js |
+| R-704 | Stationens turrets går att slå ut i 20 sekunder med en granat. | byggd | station-boarding.md §6 | tests/rulebook-3.test.js |
+| R-705 | En turret ser i en smal kon rakt fram, och den som går in i konen blir beskjuten och larmet går. | byggd | station-boarding.md §6 | tests/rulebook-3.test.js |
+| R-706 | Turretens kon står still medan den vaktar, och efter att någon gått in i den eller larmet gått följer den målet inom en begränsad vinkel. | byggd | station-boarding.md §6 | tests/rulebook-3.test.js |
+| R-707 | En turret som tappat målet en stund går tillbaka till sitt läge. | byggd | station-boarding.md §6 | tests/rulebook-3.test.js |
+| R-708 | Engineer kan vända en turret till besättningens sida en stund (F-183). | byggd | station-boarding.md §6 | tests/rulebook-3.test.js |
+| R-709 | Spelarnas egna turrets är engångssaker som försvinner när striden är över. | byggd | station-boarding.md §6, §13 | tests/rulebook-3.test.js |
 | R-710 | Efter ungefär en minut hoppar en grupp bounty hunters in och anfaller det dockade skeppet. | ersatt av: R-1191 | station-boarding.md §9 (ersatt av krock 7) | saknas |
 | R-1191 | Medan besättningen är inne anfalls det dockade skeppet aldrig när en spelar, med mycket låg risk när två spelar och låg risk när tre spelar. Det gäller alla fiender: bounty hunters, förstärkningsskeppet och andra. Det räknas på hur många spelare som är anslutna till omgången, oavsett vem som sitter i skeppet. Bounty hunters hoppar in efter ungefär en minut som förut. | bestämd | Användaren 2026-11-16 (krock 7, K3) | – |
 | R-711 | En grupp bounty hunters är två Fighters och en Gunboat, och de slåss bara mot besättningen. | byggd | station-boarding.md §9 | saknas |
-| R-712 | Det kommer aldrig mer än en grupp bounty hunters åt gången, med tre till fyra minuter mellan grupperna. | byggd | station-boarding.md §9 | saknas |
-| R-713 | Pirater anfaller som en lös grupp på fyra till sex skepp med en Gunboat som bordningsskepp. | byggd | station-boarding.md §14 | saknas |
-| R-714 | En faktion anfaller med fler skepp, alltid minst en Gunboat (senare Juggernaut) och eget bordningsskepp, och går rakt på det yttre försvaret. | byggd | station-boarding.md §14 | saknas |
-| R-715 | Bara besättningens egna nedskjutningar ger krediter. | byggd | proposal-economy.md 1.1 (bestämt) | saknas |
-| R-716 | Bärgningsgods blir liggande oavsett vem som sköt och försvinner efter 90 sekunder. | byggd | proposal-economy.md 1.1 och 2.3 | saknas |
-| R-717 | Grundvapnet behöver ingen ammunition. | byggd | proposal-world.md "Aldrig låsa sig", BACKLOG D-100 | saknas |
-| R-718 | Skott träffar stationer och skepp, och Gunner skjuter bort asteroider som är i vägen. | byggd | proposal-world.md steg 1, BACKLOG F-200 | saknas |
-| R-719 | Gunner märker ett skepp med T så att Captain får det utpekat. | byggd | BACKLOG F-141 | saknas |
-| R-720 | Captain märker ett skepp med T, och besättningens skott träffar det 15 procent hårdare. | byggd | BACKLOG F-141 | saknas |
-| R-721 | Märkena ligger kvar när man byter post. | byggd | BACKLOG F-141 | saknas |
-| R-722 | Överladdningen av vapen och sköld är borttagen. | byggd | proposal-world.md steg 2, BACKLOG F-198 | saknas |
-| R-723 | Kanontornen på vingarna vrider sig var för sig mot det Gunner siktar på. | byggd | BACKLOG B-166 | saknas |
-| R-724 | Rocket Pods har 8 raketer per laddning, och raketer kostar 2 styck hos vänliga och 4 hos neutrala. | byggd | proposal-items.md 1, proposal-economy.md 1.2 | saknas |
-| R-725 | Piratvågor har 1 till 4 skepp, och för en ensam spelare kommer de var 60:e till 85:e sekund. | byggd | proposal-economy.md 1.1 | saknas |
-| R-726 | Piratvågorna kommer mer än dubbelt så glest för en ensam spelare, och drygt dubbelt så ofta för tre. | byggd | proposal-computer.md (Läget i dag), proposal-economy.md 1.4 punkt 11 | saknas |
-| R-727 | Gunboats kommer från andra sektorn, ungefär var tredje våg där och varannan i de sista sektorerna. | byggd | proposal-economy.md 1.1 | saknas |
-| R-728 | Pirater tål 15 procent mer per sektornivå. | byggd | proposal-economy.md 1.4 punkt 3 | saknas |
-| R-729 | En egen Dart som förstörs ersätts av en ny efter 40 sekunder. | byggd | proposal-economy.md 2.1 | saknas |
+| R-712 | Det kommer aldrig mer än en grupp bounty hunters åt gången, med tre till fyra minuter mellan grupperna. | byggd | station-boarding.md §9 | tests/rulebook-3.test.js |
+| R-713 | Pirater anfaller som en lös grupp på fyra till sex skepp med en Gunboat som bordningsskepp. | byggd | station-boarding.md §14 | tests/rulebook-3.test.js |
+| R-714 | En faktion anfaller med fler skepp, alltid minst en Gunboat (senare Juggernaut) och eget bordningsskepp, och går rakt på det yttre försvaret. | byggd | station-boarding.md §14 | tests/rulebook-3.test.js |
+| R-715 | Bara besättningens egna nedskjutningar ger krediter. | byggd | proposal-economy.md 1.1 (bestämt) | tests/rulebook-3.test.js |
+| R-716 | Bärgningsgods blir liggande oavsett vem som sköt och försvinner efter 90 sekunder. | byggd | proposal-economy.md 1.1 och 2.3 | tests/rulebook-3.test.js |
+| R-717 | Grundvapnet behöver ingen ammunition. | byggd | proposal-world.md "Aldrig låsa sig", BACKLOG D-100 | tests/rulebook-3.test.js |
+| R-718 | Skott träffar stationer och skepp, och Gunner skjuter bort asteroider som är i vägen. | byggd | proposal-world.md steg 1, BACKLOG F-200 | tests/rulebook-3.test.js |
+| R-719 | Gunner märker ett skepp med T så att Captain får det utpekat. | byggd | BACKLOG F-141 | tests/rulebook-3.test.js |
+| R-720 | Captain märker ett skepp med T, och besättningens skott träffar det 15 procent hårdare. | byggd | BACKLOG F-141 | tests/rulebook-3.test.js |
+| R-721 | Märkena ligger kvar när man byter post. | byggd | BACKLOG F-141 | tests/rulebook-3.test.js |
+| R-722 | Överladdningen av vapen och sköld är borttagen. | byggd | proposal-world.md steg 2, BACKLOG F-198 | tests/rulebook-3.test.js |
+| R-723 | Kanontornen på vingarna vrider sig var för sig mot det Gunner siktar på. | byggd | BACKLOG B-166 | tests/rulebook-3.test.js |
+| R-724 | Rocket Pods har 8 raketer per laddning, och raketer kostar 2 styck hos vänliga och 4 hos neutrala. | byggd | proposal-items.md 1, proposal-economy.md 1.2 | tests/rulebook-3.test.js |
+| R-725 | Piratvågor har 1 till 4 skepp, och för en ensam spelare kommer de var 60:e till 85:e sekund. | byggd | proposal-economy.md 1.1 | tests/rulebook-3.test.js |
+| R-726 | Piratvågorna kommer mer än dubbelt så glest för en ensam spelare, och drygt dubbelt så ofta för tre. | byggd | proposal-computer.md (Läget i dag), proposal-economy.md 1.4 punkt 11 | tests/rulebook-3.test.js |
+| R-727 | Gunboats kommer från andra sektorn, ungefär var tredje våg där och varannan i de sista sektorerna. | byggd | proposal-economy.md 1.1 | tests/rulebook-3.test.js |
+| R-728 | Pirater tål 15 procent mer per sektornivå. | byggd | proposal-economy.md 1.4 punkt 3 | tests/rulebook-3.test.js |
+| R-729 | En egen Dart som förstörs ersätts av en ny efter 40 sekunder. | byggd | proposal-economy.md 2.1 | tests/rulebook-3.test.js |
 | R-730 | Juggernaut är en ny, ovanlig skeppsklass: ett långsamt och tungt bestyckat krigsskepp, mindre än Cruisern. | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-731 | Vapen riktade rakt fram kan inte skjuta medan skeppet ligger dockat. | bestämd | HANDOFF beslut 2026-11-16; proposal-bases.md §4 | – |
 | R-732 | Försvar medan skeppet ligger dockat kräver kanontorn, som köps. | bestämd | HANDOFF beslut 2026-11-16 | – |
@@ -914,59 +914,59 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1112 | Om datorn får sköta roller, och vilka, bestäms när omgången startar och gäller hela omgången. Datorn slås på i vyn för en roll där det är tillåtet. | byggd | Användaren 2026-11-16 (D-189, D-186); F-034 byggd 2026-11-21 | tests/computer.test.js |
 | R-1113 | Varje roll köper utrustningen till sin egen bordare ur sin egen kassa. I dag betalar den som köper, men utrustningen gäller alla bordare (F-235). | byggd | Användaren 2026-11-16 (D-189); F-235 byggd 2026-11-21 | tests/purses.test.js |
 | R-1114 | Engineer köper det som rör skeppets skydd och energi, Gunner vapnen, och Captain motorer, bränsle och sensorer. | byggd | Användaren 2026-11-16 (F-188, agentens förslag godkänt) | tests/purses.test.js |
-| R-753 | Uppgraderingar går inte sönder var för sig tills vidare, och frågan tas upp igen med värmen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-754 | Engineer ser rymden som de andra, med energi och skadevarningar i en smal remsa, och börjar i det läget. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-755 | V eller en knapp öppnar Engineers panel och fäller undan den. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-756 | I rymdvyn byter Engineer system med vänster och höger och ändrar energin med upp och ner. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-757 | På Engineers panel är tangenterna tvärtom, eftersom systemen där ligger i en kolumn. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-758 | Det finns tre poster: Captain, Gunner och Engineer. | byggd | HANDOFF beslut | saknas |
-| R-759 | Captain flyger, dockar och avgör när skeppet lägger ut och hoppar. | byggd | HANDOFF beslut | saknas |
-| R-760 | Gunner sköter alla vapen. | byggd | HANDOFF beslut | saknas |
-| R-761 | Engineer fördelar energi mellan vapen, sköld, motorer och reparation. | byggd | HANDOFF beslut | saknas |
-| R-762 | Engineer flyttar en reparationssymbol mellan skadepunkter på en bild av skeppet. | byggd | HANDOFF beslut | saknas |
-| R-763 | Den som går in för att loota lämnar sin post ledig för någon annan och får tillbaka den när hen är ombord igen. | byggd | HANDOFF beslut | saknas |
+| R-753 | Uppgraderingar går inte sönder var för sig tills vidare, och frågan tas upp igen med värmen. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-754 | Engineer ser rymden som de andra, med energi och skadevarningar i en smal remsa, och börjar i det läget. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-755 | V eller en knapp öppnar Engineers panel och fäller undan den. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-756 | I rymdvyn byter Engineer system med vänster och höger och ändrar energin med upp och ner. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-757 | På Engineers panel är tangenterna tvärtom, eftersom systemen där ligger i en kolumn. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-758 | Det finns tre poster: Captain, Gunner och Engineer. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-759 | Captain flyger, dockar och avgör när skeppet lägger ut och hoppar. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-760 | Gunner sköter alla vapen. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-761 | Engineer fördelar energi mellan vapen, sköld, motorer och reparation. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-762 | Engineer flyttar en reparationssymbol mellan skadepunkter på en bild av skeppet. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-763 | Den som går in för att loota lämnar sin post ledig för någon annan och får tillbaka den när hen är ombord igen. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
 | R-764 | Alla tre posterna finns från första versionen, och man byter fritt mellan dem. | ersatt av: R-1108, R-1109 och R-1110; fortfarande byggt | HANDOFF beslut | – |
-| R-765 | En post som lämnas fortsätter som den ställdes in. | byggd | HANDOFF beslut | saknas |
-| R-766 | Gasen ligger kvar när Captain lämnar sin post, så att en ensam spelare kan flyga och skjuta. | byggd | HANDOFF beslut | saknas |
-| R-767 | En post kan bara hållas av en spelare i taget. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-768 | Två spelare byter post genom att be om varandras poster inom några sekunder. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-769 | Den som kommer tillbaka från en bordning får sin gamla post om den är ledig, annars en annan ledig post. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-770 | Skeppet har fem delar: WEAPONS, STEERING, REACTOR, SHIELD EMITTER och ENGINES. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-177 | saknas |
-| R-771 | Captain och Gunner ser sina egna delar i procent, med lagningens läge. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-772 | Engineers märkning av en skada är borttagen. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-773 | Captain och Gunner har T för att märka ett skepp åt varandra. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-774 | Captain har C för kurs och B för bordningsradarn. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-775 | Gunner har en mållista. | byggd | HANDOFF beslut 2026-11-15 | saknas |
+| R-765 | En post som lämnas fortsätter som den ställdes in. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-766 | Gasen ligger kvar när Captain lämnar sin post, så att en ensam spelare kan flyga och skjuta. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-767 | En post kan bara hållas av en spelare i taget. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-768 | Två spelare byter post genom att be om varandras poster inom några sekunder. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-3.test.js |
+| R-769 | Den som kommer tillbaka från en bordning får sin gamla post om den är ledig, annars en annan ledig post. | ersatt av: R-1118 | HANDOFF beslut 2026-11-14; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-770 | Skeppet har fem delar: WEAPONS, STEERING, REACTOR, SHIELD EMITTER och ENGINES. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-177 | tests/rulebook-3.test.js |
+| R-771 | Captain och Gunner ser sina egna delar i procent, med lagningens läge. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-772 | Engineers märkning av en skada är borttagen. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-773 | Captain och Gunner har T för att märka ett skepp åt varandra. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-774 | Captain har C för kurs och B för bordningsradarn. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-775 | Gunner har en mållista. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
 | R-776 | Captains kurs sparas inte, men märken och överladdning sparas i spelets tillstånd. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-777 | Bordningsradarn kan bara öppnas av Captain och bara när någon har varit inne. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-778 | Ett system som Engineer inte ger någon energi fungerar inte alls. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-779 | Utan energi till motorerna kan skeppet varken gasa eller svänga. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-780 | En sköld utan energi faller på två sekunder i stället för direkt. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-169 | saknas |
-| R-781 | Captain och Gunner ser bara energin till sitt eget system, och bara Engineer ser alla. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-782 | Spelarskeppet är alltid samma fregatt. | byggd | HANDOFF beslut; BACKLOG F-076 | saknas |
-| R-783 | Uppgraderingar syns på skrovet. | byggd | HANDOFF beslut | saknas |
-| R-784 | Det finns två sorters slots: hardpoints och system slots. | byggd | HANDOFF beslut; proposal-economy.md 2.1 och fråga 7 | saknas |
-| R-785 | Fighter bay är en uppgradering. | byggd | HANDOFF beslut | saknas |
-| R-786 | Rollen inne är den post man lämnade när man gick in, och alla tre roller har en liten bonus. | byggd | station-boarding.md §7 | saknas |
-| R-787 | Gunner gör 25 procent mer skada med gevär. | byggd | station-boarding.md §7 | saknas |
-| R-788 | Engineer hackar och arbetar med lås en och en halv gång så snabbt. | byggd | station-boarding.md §8 | saknas |
-| R-789 | Bara Engineer kan göra hack nivå 2. | byggd | station-boarding.md §7, §8 | saknas |
+| R-777 | Bordningsradarn kan bara öppnas av Captain och bara när någon har varit inne. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-778 | Ett system som Engineer inte ger någon energi fungerar inte alls. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-779 | Utan energi till motorerna kan skeppet varken gasa eller svänga. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-780 | En sköld utan energi faller på två sekunder i stället för direkt. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-169 | tests/rulebook-3.test.js |
+| R-781 | Captain och Gunner ser bara energin till sitt eget system, och bara Engineer ser alla. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-3.test.js |
+| R-782 | Spelarskeppet är alltid samma fregatt. | byggd | HANDOFF beslut; BACKLOG F-076 | tests/rulebook-3.test.js |
+| R-783 | Uppgraderingar syns på skrovet. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-784 | Det finns två sorters slots: hardpoints och system slots. | byggd | HANDOFF beslut; proposal-economy.md 2.1 och fråga 7 | tests/rulebook-3.test.js |
+| R-785 | Fighter bay är en uppgradering. | byggd | HANDOFF beslut | tests/rulebook-3.test.js |
+| R-786 | Rollen inne är den post man lämnade när man gick in, och alla tre roller har en liten bonus. | byggd | station-boarding.md §7 | tests/rulebook-3.test.js |
+| R-787 | Gunner gör 25 procent mer skada med gevär. | byggd | station-boarding.md §7 | tests/rulebook-3.test.js |
+| R-788 | Engineer hackar och arbetar med lås en och en halv gång så snabbt. | byggd | station-boarding.md §8 | tests/rulebook-3.test.js |
+| R-789 | Bara Engineer kan göra hack nivå 2. | byggd | station-boarding.md §7, §8 | tests/rulebook-3.test.js |
 | R-790 | Captain ser vakter och kameror åtta rutor bort genom väggar, och hela gruppen får se det. | ersatt av: R-447 och R-561 | station-boarding.md §7 (ersatt av krock 6) | saknas |
-| R-791 | Man börjar med 0 krediter, 60 av 100 i bränsle, två hardpoints och två system slots. | byggd | proposal-economy.md 1.1 | saknas |
-| R-792 | En ensam spelare byter fritt mellan posterna, och det som ställts in på en post fortsätter när man lämnar den. | byggd | proposal-computer.md (Läget i dag) | saknas |
-| R-793 | Ingen post gör något av sig själv, så en Gunner-post som ingen sitter vid skjuter inte. | byggd | proposal-computer.md (Läget i dag) | saknas |
-| R-794 | Motorer utan energi ger varken dragkraft eller sväng, och Captain får raden ENGINES OFFLINE · NO POWER. | byggd | BACKLOG F-169 | saknas |
-| R-795 | Captain ser bara motorernas energi och Gunner bara vapnens. Engineer ser all energi i sin egen panel. | byggd | BACKLOG F-170 | saknas |
-| R-796 | Captain ser hur STEERING och ENGINES mår i procent, och Gunner ser WEAPONS, och en kritisk del blinkar. | byggd | BACKLOG F-176 | saknas |
-| R-797 | Engineers skärm visar monterade uppgraderingar och vad en skada gör, till exempel GUNS AT 70%. | byggd | BACKLOG F-153 | saknas |
-| R-798 | Uppgraderingar går inte sönder var för sig. | byggd | BACKLOG F-153 | saknas |
-| R-799 | Gunner har en mållista med de farligaste fienderna först. | byggd | BACKLOG F-138 | saknas |
-| R-800 | Captain sätter kurs mot en plats på kartan med C och ser avstånd, tid dit och åt vilket håll hen ska svänga. | byggd | BACKLOG F-138 | saknas |
-| R-801 | Engineer lagar skeppet utan att det kostar pengar. | byggd | proposal-world.md "Aldrig låsa sig" | saknas |
-| R-802 | En reparation på station lagar allt på en gång för 0,25 krediter per skadepoäng hos vänliga och 0,50 hos neutrala. | byggd | proposal-economy.md 1.2 | saknas |
-| R-803 | Att skeppet går förlorat kostar inga krediter, och senaste sparningen laddas om. | byggd | proposal-economy.md 1.2 | saknas |
-| R-804 | Man kan köpa högst två Extra Hardpoint och två Extra System Slot. | byggd | proposal-economy.md 1.4 punkt 9 | saknas |
-| R-805 | Ett valv har 20 procents chans på en slot och en pod 15 procent, utan tak för hittade slots. | byggd | proposal-economy.md 1.1 och 2.1 | saknas |
+| R-791 | Man börjar med 0 krediter, 60 av 100 i bränsle, två hardpoints och två system slots. | ersatt av: R-1125 och R-1137 | proposal-economy.md 1.1; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-792 | En ensam spelare byter fritt mellan posterna, och det som ställts in på en post fortsätter när man lämnar den. | byggd | proposal-computer.md (Läget i dag) | tests/rulebook-3.test.js |
+| R-793 | Ingen post gör något av sig själv, så en Gunner-post som ingen sitter vid skjuter inte. | byggd | proposal-computer.md (Läget i dag) | tests/rulebook-3.test.js |
+| R-794 | Motorer utan energi ger varken dragkraft eller sväng, och Captain får raden ENGINES OFFLINE · NO POWER. | byggd | BACKLOG F-169 | tests/rulebook-3.test.js |
+| R-795 | Captain ser bara motorernas energi och Gunner bara vapnens. Engineer ser all energi i sin egen panel. | byggd | BACKLOG F-170 | tests/rulebook-3.test.js |
+| R-796 | Captain ser hur STEERING och ENGINES mår i procent, och Gunner ser WEAPONS, och en kritisk del blinkar. | byggd | BACKLOG F-176 | tests/rulebook-3.test.js |
+| R-797 | Engineers skärm visar monterade uppgraderingar och vad en skada gör, till exempel GUNS AT 70%. | byggd | BACKLOG F-153 | tests/rulebook-3.test.js |
+| R-798 | Uppgraderingar går inte sönder var för sig. | byggd | BACKLOG F-153 | tests/rulebook-3.test.js |
+| R-799 | Gunner har en mållista med de farligaste fienderna först. | byggd | BACKLOG F-138 | tests/rulebook-3.test.js |
+| R-800 | Captain sätter kurs mot en plats på kartan med C och ser avstånd, tid dit och åt vilket håll hen ska svänga. | byggd | BACKLOG F-138 | tests/rulebook-3.test.js |
+| R-801 | Engineer lagar skeppet utan att det kostar pengar. | byggd | proposal-world.md "Aldrig låsa sig" | tests/rulebook-3.test.js |
+| R-802 | En reparation på station lagar allt på en gång för 0,25 krediter per skadepoäng hos vänliga och 0,50 hos neutrala. | byggd | proposal-economy.md 1.2 | tests/rulebook-3.test.js |
+| R-803 | Att skeppet går förlorat kostar inga krediter, och senaste sparningen laddas om. | byggd | proposal-economy.md 1.2 | tests/rulebook-3.test.js |
+| R-804 | Man kan köpa högst två Extra Hardpoint och två Extra System Slot. | byggd | proposal-economy.md 1.4 punkt 9 | tests/rulebook-4.test.js |
+| R-805 | Ett valv har 20 procents chans på en slot och en pod 15 procent, utan tak för hittade slots. | ersatt av: R-1175 och R-1180 | proposal-economy.md 1.1 och 2.1; D-326 2026-12-22: spelet följer den nyare regeln | – |
 | R-806 | Engineers skärm ska visa allt som sitter på skeppet och säga tydligt vad som är skadat och vad skadan gör. | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-807 | Värme blir en andra resurs bredvid energi, med uppgraderingar som kyler bättre. | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-808 | Allt samspel mellan posterna ska fungera för den som spelar ensam. | bestämd | HANDOFF beslut 2026-11-14 | – |
@@ -976,14 +976,14 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-812 | När skrovet nästan är slut, ingen är kvar och datorn sköter Captain, backar skeppet till en säker plats och kommer tillbaka när någon kallar från luftslussen. | bestämd | proposal-bases.md §4 | – |
 | R-813 | Datorn gör aldrig något stort på egen hand, utom att backa ut skeppet när den sköter Captain. | bestämd | proposal-bases.md §4 | – |
 | R-814 | När skrovet nästan är slut, ingen är kvar och datorn inte sköter Captain, ligger skeppet kvar och skyddas av basens dockningssköld. | bestämd | proposal-bases.md §4 | – |
-| R-815 | Det ska synas när skeppets dator sköter något. | byggd | proposal-computer.md (Det som är bestämt), BACKLOG D-186; AUTO på fliken, F-034 byggd 2026-11-21 | saknas |
+| R-815 | Det ska synas när skeppets dator sköter något. | byggd | proposal-computer.md (Det som är bestämt), BACKLOG D-186; AUTO på fliken, F-034 byggd 2026-11-21 | tests/rulebook-4.test.js |
 | R-816 | Vid start väljer man vilka roller datorn får sköta, och som standard är det ingen. | byggd | proposal-computer.md (Det som är bestämt), BACKLOG D-186; F-034 byggd 2026-11-21 | tests/computer.test.js |
 | R-817 | En roll som datorn sköter är öppen för alla spelare att handla åt i butiken. | bestämd | proposal-computer.md (Det som är bestämt), BACKLOG D-186 och D-189 | – |
 | R-818 | Uppgraderingarna sorteras efter kategori och roll. | bestämd | BACKLOG F-188 | – |
 | R-819 | Ekonomin delas mellan rollerna, så att varje roll bestämmer över sina egna förbättringar. | bestämd | BACKLOG D-189 | – |
 | R-820 | Startkanonen tar ingen plats, Captain siktar med skeppet och Gunner skjuter. | förslag | proposal-bases.md §6 | – |
 | R-821 | Skeppets delar (vapen, pansar, sköld och energi) får nivå 2 och 3 i stället för att köpas en gång. | förslag | proposal-items.md 2.1 och fråga 3 | – |
-| R-822 | En post som datorn sköter visar AUTO på sin flik, och den som tar posten tar över direkt. | byggd | proposal-computer.md; Användaren 2026-11-21 (SO7) | saknas |
+| R-822 | En post som datorn sköter visar AUTO på sin flik, och den som tar posten tar över direkt. | byggd | proposal-computer.md; Användaren 2026-11-21 (SO7) | tests/rulebook-4.test.js |
 | R-823 | Datorn tar en ikryssad post av sig själv när ingen sitter där. | ersatt av: R-1257 | proposal-computer.md fråga 1; Användaren 2026-11-21 (SO7) | – |
 | R-824 | Valet av datorposter kan ändras från menyn under omgången, men bara när alla spelare är överens. | ersatt av: R-1112 | proposal-computer.md fråga 2; valet gäller hela omgången | – |
 | R-825 | Datorn följer det som är utpekat och gör aldrig något stort på egen hand, som att docka eller hoppa. | ersatt av: R-813 | proposal-computer.md fråga 3 (ersatt av krock 10) | – |
@@ -1054,43 +1054,43 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1180 | En plats blir aktiv direkt, både när den köps och när den hittas och bärs hem. En hittad plats hör till en bestämd roll och sort, och hamnar hos den rollen. | byggd | Användaren 2026-11-16 (D-243, O4) | tests/sim.test.js |
 | R-1181 | I spelet heter platserna HULL SLOT och SYSTEM SLOT. Ordet hardpoint används inte. | byggd | Agenten 2026-11-16, efter användarens fråga om ordet | tests/shop.test.js |
 | R-1187 | Gunner skickar ut dartsen och kallar hem dem (R på tangentbordet). En dart som kommer hem går in i fighter bay och kommer ut hel nästa gång. | byggd | Användaren 2026-11-16 | tests/sim.test.js |
-| R-834 | Neutrala shipyards är alltid öppna mot betalning. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-835 | Neutrala shipyards har samma priser som vänliga så länge spelet testas. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-834 | Neutrala shipyards är alltid öppna mot betalning. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-835 | Neutrala shipyards har samma priser som vänliga så länge spelet testas. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
 | R-836 | Stationer säljer kartan till nästa sektor. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-837 | Pirater ger en liten belöning i krediter. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-838 | Reparation vid station lagar allt på en gång. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-839 | Bordarnas utrustning säljs i en egen flik, Armory, hos alla stationer som handlar. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-840 | Bordarnas utrustning kräver inget shipyard och tar inga slots. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-841 | Pirater lämnar ibland bärgningsgods som plockas upp genom att flyga över det. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-842 | Tractor beam drar in bärgningsgods på avstånd. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-837 | Pirater ger en liten belöning i krediter. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-838 | Reparation vid station lagar allt på en gång. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-839 | Bordarnas utrustning säljs i en egen flik, Armory, hos alla stationer som handlar. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-840 | Bordarnas utrustning kräver inget shipyard och tar inga slots. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-841 | Pirater lämnar ibland bärgningsgods som plockas upp genom att flyga över det. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-842 | Tractor beam drar in bärgningsgods på avstånd. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
 | R-843 | Butiken finns bara inne på stationen, vid tre diskar: Services nära luftslussen, och Shipyard och Armory i var sitt rum. | byggd | HANDOFF beslut 2026-11-14 | saknas |
 | R-844 | F vid en disk öppnar butikspanelen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-845 | Docking Field kostar 150 krediter och tar en system slot. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-846 | Flares köps en gång i Armory och ger tre per bordning. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-847 | Sprängladdningen köps och förbrukas när den används. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-848 | Det man bryter ur asteroider ger bränsle och kan säljas. | byggd | HANDOFF beslut 2026-11-15 | saknas |
+| R-845 | Docking Field kostar 150 krediter och tar en system slot. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-846 | Flares köps en gång i Armory och ger tre per bordning. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-4.test.js |
+| R-847 | Sprängladdningen köps och förbrukas när den används. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-4.test.js |
+| R-848 | Det man bryter ur asteroider ger bränsle och kan säljas. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-4.test.js |
 | R-849 | Diskarna på en handelsstation står i de tre största rummen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-850 | Båda sorters slots kan köpas eller hittas som loot. | byggd | HANDOFF beslut | saknas |
-| R-851 | Försvaret på en ägd station köps för krediter i tre nivåer för sköld, kanoner och säkerhet inuti. | byggd | station-boarding.md §8 | saknas |
-| R-852 | Den som tar över en bas utan faktion får en prissumma på 300 krediter på sig. | byggd | station-boarding.md §9, §16 | saknas |
-| R-853 | Prissumman betalas på valfri station som handlar med besättningen, eller försvinner när tre grupper är besegrade. | byggd | station-boarding.md §9 | saknas |
-| R-854 | En prissumma går alltid att bli av med, även utan pengar. | byggd | station-boarding.md §11 | saknas |
-| R-855 | Priset på en uppgradering stiger med hälften för varje nivå man redan har. | byggd | proposal-economy.md 1.2 | saknas |
+| R-850 | Båda sorters slots kan köpas eller hittas som loot. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
+| R-851 | Försvaret på en ägd station köps för krediter i tre nivåer för sköld, kanoner och säkerhet inuti. | byggd | station-boarding.md §8 | tests/rulebook-4.test.js |
+| R-852 | Den som tar över en bas utan faktion får en prissumma på 300 krediter på sig. | byggd | station-boarding.md §9, §16 | tests/rulebook-4.test.js |
+| R-853 | Prissumman betalas på valfri station som handlar med besättningen, eller försvinner när tre grupper är besegrade. | byggd | station-boarding.md §9 | tests/rulebook-4.test.js |
+| R-854 | En prissumma går alltid att bli av med, även utan pengar. | byggd | station-boarding.md §11 | tests/rulebook-4.test.js |
+| R-855 | Priset på en uppgradering stiger med hälften för varje nivå man redan har. | byggd | proposal-economy.md 1.2 | tests/rulebook-4.test.js |
 | R-856 | HULL kostar i dag: Twin Wing Turrets 150, Heavy Laser 220, Rocket Pods 200, Fighter Bay 320 (två hardpoints), Armor Plating 160, Point Defense 220, Fuel Tank 140, Dart Autolaunch 150 och Extra Hardpoint 250 och 375. | byggd | proposal-economy.md 1.2 | saknas |
-| R-857 | SYSTEMS kostar i dag: Shield Emitters 180, Enemy Alarm 120/180/240, Target Scanner 140, Targeting Computer 130, Power Core 240, Afterburner 160, Jump Coils 180, Tractor Beam 150, Repair Drones 200, Docking Field 150, Extra System Slot 200 och 300 och Solar Cells 200. | byggd | proposal-economy.md 1.2, BACKLOG F-194 | saknas |
-| R-858 | ARMORY kostar i dag: Rifle Upgrade 120 och 180, Cargo Pack 140, Suit Armor 160, Flares 60, Deployable Turret 180, Hacking Kit 150, Teleporter Coils 150, Tranq Gun 120 och sprängladdning 50. | byggd | proposal-economy.md 1.2, proposal-items.md 1, BACKLOG F-107 och F-191 | saknas |
-| R-859 | Uppgraderingar kostar lika mycket hos vänliga och neutrala stationer så länge spelet testas. | byggd | proposal-economy.md 1.2 (bestämt i D-044) | saknas |
-| R-860 | En avvaktande station tar 1,5 gånger priset på allt. | byggd | proposal-economy.md 1.2 och 1.5 regel 5 | saknas |
-| R-861 | En Fighter ger 5 krediter och 35 procents chans på ett bärgningsgods värt 10 till 25. | byggd | proposal-economy.md 1.1 och 2.1 | saknas |
-| R-862 | En Gunboat ger 25 krediter, alltid två gods à 20 till 40, och ett vrak om sektorn har färre än fem. | byggd | proposal-economy.md 1.1 och 2.1 | saknas |
-| R-863 | En faktions Fighter eller Gunboat lämnar samma gods som piraternas men inga prispengar. | byggd | proposal-economy.md 2.1 | saknas |
-| R-864 | Ett fraktskepp lämnar alltid tre gods à 15 till 35 och ett vrak. | byggd | proposal-economy.md 2.1 | saknas |
-| R-865 | Cruisern ger 500 krediter och sex gods à 20 till 80, men inget vrak. | byggd | proposal-economy.md 1.1 och 2.1 | saknas |
+| R-857 | SYSTEMS kostar i dag: Shield Emitters 180, Enemy Alarm 120/180/240, Target Scanner 140, Targeting Computer 130, Power Core 240, Afterburner 160, Jump Coils 180, Tractor Beam 150, Repair Drones 200, Docking Field 150, Extra System Slot 200 och 300 och Solar Cells 200. | byggd | proposal-economy.md 1.2, BACKLOG F-194 | tests/rulebook-4.test.js |
+| R-858 | ARMORY kostar i dag: Rifle Upgrade 120 och 180, Cargo Pack 140, Suit Armor 160, Flares 60, Deployable Turret 180, Hacking Kit 150, Teleporter Coils 150, Tranq Gun 120 och sprängladdning 50. | ersatt av: R-1268 | proposal-economy.md 1.2, proposal-items.md 1, BACKLOG F-107 och F-191; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-859 | Uppgraderingar kostar lika mycket hos vänliga och neutrala stationer så länge spelet testas. | byggd | proposal-economy.md 1.2 (bestämt i D-044) | tests/rulebook-4.test.js |
+| R-860 | En avvaktande station tar 1,5 gånger priset på allt. | byggd | proposal-economy.md 1.2 och 1.5 regel 5 | tests/rulebook-4.test.js |
+| R-861 | En Fighter ger 5 krediter och 35 procents chans på ett bärgningsgods värt 10 till 25. | byggd | proposal-economy.md 1.1 och 2.1 | tests/rulebook-4.test.js |
+| R-862 | En Gunboat ger 25 krediter, alltid två gods à 20 till 40, och ett vrak om sektorn har färre än fem. | ersatt av: R-1102 | proposal-economy.md 1.1 och 2.1; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-863 | En faktions Fighter eller Gunboat lämnar samma gods som piraternas men inga prispengar. | byggd | proposal-economy.md 2.1 | tests/rulebook-4.test.js |
+| R-864 | Ett fraktskepp lämnar alltid tre gods à 15 till 35 och ett vrak. | ersatt av: R-1102 | proposal-economy.md 2.1; D-326 2026-12-22: spelet följer den nyare regeln | – |
+| R-865 | Cruisern ger 500 krediter och sex gods à 20 till 80, men inget vrak. | byggd | proposal-economy.md 1.1 och 2.1 | tests/rulebook-4.test.js |
 | R-866 | Ett vrak med risk 1 har 3 lådor à 30 till 70, 2 lådor i valvet à 90 till 160 och 4 bränsleceller. | ersatt av: R-1086 | proposal-economy.md 1.1 | – |
 | R-867 | Risk 2 ger en låda och en bränslecell till, och risk 3 ytterligare en av varje. | ersatt av: R-1086 | proposal-economy.md 1.1 | – |
 | R-868 | En fientlig station har innehåll som ett vrak med risk 3, och alltid kartan om den saknas. | byggd | proposal-economy.md 1.1 och 2.1 | saknas |
-| R-869 | En pod ger 60 till 140 krediter och 50 procents chans på 25 bränsle. | byggd | proposal-economy.md 1.1 | saknas |
-| R-870 | Vakter och turrets inne lämnar inget. | byggd | proposal-economy.md 2.1 | saknas |
+| R-869 | En pod ger 60 till 140 krediter och 50 procents chans på 25 bränsle. | byggd | proposal-economy.md 1.1 | tests/rulebook-4.test.js |
+| R-870 | Vakter och turrets inne lämnar inget. | byggd | proposal-economy.md 2.1 | tests/rulebook-4.test.js |
 | R-871 | Varor (goods) köps och säljs mellan stationer bara för att tjäna pengar, och spelaren kan inte använda dem själv. | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-872 | Scannerpuls, sonder och radarbojar ska enligt designen köpas. | byggd | HANDOFF beslut 2026-11-14 | tests/stores.test.js |
 | R-873 | Kanontorn köps. | byggd | HANDOFF beslut 2026-11-16 | tests/stores.test.js |
@@ -1131,10 +1131,10 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 
 | Nr | Regel | Status | Källa | Test |
 |---|---|---|---|---|
-| R-906 | Spelet är vunnet när Cruisern i The Maw är förstörd. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-907 | Det går att flyga vidare efter att spelet är vunnet. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-906 | Spelet är vunnet när Cruisern i The Maw är förstörd. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-907 | Det går att flyga vidare efter att spelet är vunnet. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
 | R-908 | Det första nödanropet kommer två till tre minuter efter att man kommit till en ny sektor, och nästa två och en halv till fyra minuter efter att det förra är över. | byggd | proposal-economy.md 1.1 | saknas |
-| R-909 | Ett besvarat nödanrop ger 100 krediter hos en vänlig station, eller 40 procent rabatt på allt i tre minuter hos en neutral, men bara om besättningen själv träffat en angripare. | byggd | proposal-economy.md 1.1 och 1.2 | saknas |
+| R-909 | Ett besvarat nödanrop ger 100 krediter hos en vänlig station, eller 40 procent rabatt på allt i tre minuter hos en neutral, men bara om besättningen själv träffat en angripare. | byggd | proposal-economy.md 1.1 och 1.2 | tests/rulebook-4.test.js |
 | R-910 | Spelet går ut på utforskning och äventyr som binder ihop systemen. | bestämd | HANDOFF beslut 2026-11-15; proposal-world.md "Riktningen", BACKLOG D-052 | – |
 | R-911 | Slutet är ett anfall på en svår piratbas. | bestämd | HANDOFF beslut 2026-11-15; proposal-world.md steg 4, BACKLOG D-052 | – |
 | R-912 | Cruisern blir en del av ett mystiskt uppdrag. | bestämd | HANDOFF beslut 2026-11-15; proposal-world.md steg 4, BACKLOG D-052 | – |
@@ -1196,8 +1196,8 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1233 | Critical behåller sin pixelstil utan detaljerade ytor. Ljus, skuggor och effekter ska bli mer genomarbetade. | bestämd | Användaren 2026-11-17 (F-283) | – |
 | R-1234 | Spelets bild ritas med högst fyra skärmpunkter per spelpunkt, och ett steg mindre så länge bilderna kommer för långsamt. | byggd | Agentens mätning 2026-11-17 (B-282): sex gånger blev 4K-stort på en retinaskärm | tests/scale.test.js |
 | R-1235 | Stjärnkartan visar områdena ALPHA, BETA, GAMMA, DELTA och på den stora kartan EPSILON, med gränser ut från fristaden, och säger i vilket område ett system ligger. Varje område har ungefär lika många system. | byggd | Användaren 2026-11-17 (OM1, OM4, F-278); byggt 2026-11-18 | tests/story.test.js |
-| R-1236 | Spelet försöker starta ljudet vid varje tangent, när en tangent släpps, vid klick och när ett finger lyfts, och startskärmen visar PRESS ANY KEY FOR SOUND så länge ljudet inte har startat. | byggd | Användaren 2026-11-17 (B-281, Brave på macOS) | saknas |
-| R-1237 | Provspelslistan är en egen sida bredvid spelet med det som är byggt men inte provspelat, en länk per sak som startar rätt situation, och vad användaren ska säga. Synpunkter lämnas i chatten med sakens ID. I testläget kallar tangenten 6 in ett anfall på den egna basen. | byggd | Användaren 2026-11-16 och 2026-11-17 (F-222, PS1, PS2) | saknas |
+| R-1236 | Spelet försöker starta ljudet vid varje tangent, när en tangent släpps, vid klick och när ett finger lyfts, och startskärmen visar PRESS ANY KEY FOR SOUND så länge ljudet inte har startat. | byggd | Användaren 2026-11-17 (B-281, Brave på macOS) | tests/rulebook-4.test.js |
+| R-1237 | Provspelslistan är en egen sida bredvid spelet med det som är byggt men inte provspelat, en länk per sak som startar rätt situation, och vad användaren ska säga. Synpunkter lämnas i chatten med sakens ID. I testläget kallar tangenten 6 in ett anfall på den egna basen. | byggd | Användaren 2026-11-16 och 2026-11-17 (F-222, PS1, PS2) | tests/rulebook-4.test.js |
 | R-1238 | Huvudstoryn spelas i spelet: ett steg klaras av genom att docka vid rätt bas, leta i vraket storyn lagt ut, flyga till signalen, skjuta ner målet eller ha slutets stjärnkarta. Vid ett val väljer besättningen med 1 eller 2. Ett kort visar scenen när ett steg är klart, och loggen på L visar uppgiften, ledtrådarna och vad som hänt. Att borda skepp kommer med F-081, så ett skepp att borda skjuts ner tills vidare. | byggd | Användaren 2026-11-17 (D-052, US3, F-276); byggt 2026-11-18 | tests/questline.test.js |
 | R-1239 | Tangenterna: E använder (dörrar, saker, gå ombord, lämna paneler) överallt och för alla poster, Q dockar och avdockar för Captain och byter vapen för Gunner (och skickar skannerpuls för Engineer och kastar flare inne), F tänder och släcker ficklampan inne, och L öppnar loggen. Gunner kan också byta vapen med mushjulet. Menyn stängs med Escape eller O. Handkontrollens knappar ligger kvar. | byggd | Användaren 2026-11-18 (KB1, KB2) | tests/actions.test.js |
 | R-1240 | Spelet och sidorna bredvid det laddar inget från andra tjänster, med ett undantag: Playtest-rapporterna får skickas till network-kits adminsida, men bara när en testarlänk från adminsidan har öppnats i webbläsaren. tests/outside.mjs känner till just den adressen. Integritetstexten (F-271) tar upp det. | byggd | Ägaren 2026-11-19, via network-kit-sessionen (Q6, network-kit F-091), svar på D-288 fråga PR1; D-288 byggd 2026-11-19 | tests/playtest.test.js |
@@ -1223,18 +1223,18 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 
 | Nr | Regel | Status | Källa | Test |
 |---|---|---|---|---|
-| R-945 | Spelet går också att spela ensam. | byggd | HANDOFF beslut | saknas |
-| R-946 | Den som spelar ensam börjar som Captain. | byggd | HANDOFF beslut | saknas |
+| R-945 | Spelet går också att spela ensam. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
+| R-946 | Den som spelar ensam börjar som Captain. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
 | R-1256 | När ingen sitter på Gunner-posten siktar Captain med musen, skjuter med musknappen eller mellanslag och byter vapen med hjulet, medan skeppet styrs med tangenterna. Skölden, dartsen och märkning kräver Gunner-posten. Den som tar Gunner-posten tar över vapnen. | byggd | Användaren 2026-11-21 (SO1, SO3); F-291 | tests/players.test.js |
 | R-1263 | Fara (ett anfall på en egen station med risk HIGH och skeppets egen varning) står överst och trängs aldrig undan av annat. Fiendelarmet står inte där när fienderna är här, de syns (användaren 2026-12-22, TX34). | byggd | Användaren 2026-11-21 (MD1); D-187; D-321 2026-12-22 | tests/messages.test.js |
 | R-1264 | Läget för en post visas bara för den posten: att komma i position att docka för Captain, en överladdning för den som löser ut den, dartsen för Gunner. Dockad, hopp, fara och händelser visas för alla. | byggd | Användaren 2026-11-21 (MD5); D-187, F-255 | tests/messages.test.js |
 | R-1265 | Sensorremsan uppe till höger under minikartan visar fiendelarmet med tid kvar, nödanrop, anfall på egna stationer som inte är HIGH, och prissumman. Antalet fiender i sikte visas inte, de syns (användaren 2026-12-22, TX3). Det bortom synhåll kräver köpta sensorer, som tidigare. | byggd | Användaren 2026-11-21 (MD2, MD3); D-187; D-321 2026-12-22 | tests/messages.test.js |
-| R-1266 | Alla meddelanden sparas, de senaste 40, och visas under SHIP'S MESSAGES i loggen på L. | byggd | Användaren 2026-11-21 (MD4); D-187 | saknas |
-| R-1267 | Gunner ser hur många darts som är hela och när nästa byggs, och får ett meddelande när en dart är klar. | byggd | Användaren 2026-11-16 (F-255) | saknas |
+| R-1266 | Alla meddelanden sparas, de senaste 40, och visas under SHIP'S MESSAGES i loggen på L. | byggd | Användaren 2026-11-21 (MD4); D-187 | tests/rulebook-4.test.js |
+| R-1267 | Gunner ser hur många darts som är hela och när nästa byggs, och får ett meddelande när en dart är klar. | byggd | Användaren 2026-11-16 (F-255) | tests/rulebook-4.test.js |
 | R-1268 | Varje roll har sin egen ryggsäck i tre nivåer, som rymmer både utrustning och byte och ersätter CARGO PACK. Nivå 1, som man har från början, rymmer fyra saker, nivå 2 sex och nivå 3 åtta; varje sorts utrustning utöver granaterna tar en plats. Med last går man lika långsamt som förr på nivå 1, hälften så långsamt på nivå 2 och i vanlig fart på nivå 3. | byggd | Användaren 2026-11-21 (RO1, RO2, RG1); F-192 | tests/carry.test.js |
 | R-1269 | Inne på baser och i vrak springer man med Shift, ungefär 60 % fortare, men bara när man inte bär något. Vakter i närheten hör stegen och kommer för att titta. | byggd | Användaren 2026-11-21 (SP1); F-292 | tests/carry.test.js |
 | R-1270 | Byte plockas upp med E, en sak i taget, och inget plockas upp av sig självt. X lägger ner allt man bär där man står. | byggd | Användaren 2026-11-21 (DR1, DR2); F-293 | tests/carry.test.js |
-| R-1271 | Mushjulet byter mellan geväret och sövningspistolen för den som bordar, och ändrar kraften för det system pekaren står på hos Engineer. | byggd | Användaren 2026-11-18 (MH1); F-285 | saknas |
+| R-1271 | Mushjulet byter mellan geväret och sövningspistolen för den som bordar, och ändrar kraften för det system pekaren står på hos Engineer. | byggd | Användaren 2026-11-18 (MH1); F-285 | tests/rulebook-4.test.js |
 | R-1272 | Spelet ritas med grafikkortet (WebGL), med ljus uträknat per bildpunkt, skuggor och sken, som version C i designtestet för ljus. Insidan först; där det inte fungerar eller går för långsamt ritas det som förut, och menyn har ett val för det. | byggd | Användaren 2026-11-22 (GR3); D-261, F-294; insidan byggd 2026-11-22 (F-294, WG1–WG3); rymden byggd 2026-11-23 (F-295) | tests/light.test.js |
 | R-1273 | Ett högerklick på ett fiendeskepp markerar just det skeppet, för både Captain och Gunner, och ett högerklick till på samma skepp tar bort markeringen. Ett klick bredvid alla skepp ändrar inget. T finns kvar. | byggd | Användaren 2026-11-23 (MK1); F-297 | tests/players.test.js |
 | R-1274 | Flikarna för posterna visar vem som har varje post när besättningen är fler än en, FREE för en ledig post, AUTO när skeppets dator sköter den, och båda namnen på en post som någon har tagit medan ägaren är ombord eller borta. | byggd | Användaren 2026-11-22 (OL9); F-296 | tests/messages.test.js |
@@ -1242,7 +1242,7 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1276 | Vakten närmast valvet lämnar det inte för ett ljud, så länge minst tre vakter står upp. | byggd | Användaren 2026-11-23 (VK3); F-300 | tests/guards-noise.test.js |
 | R-1277 | Vakter som letat utan att hitta någon letar runt platsen en stund och går sedan tillbaka till sin runda, vaksammare en tid; också när basen har larm. | byggd | Användaren 2026-11-23 (VK2); F-300 | tests/guards-noise.test.js |
 | R-1278 | En bordare går långsammare åt sidan (80 %) och bakåt (60 %) än framåt, mätt mot det håll hen tittar, och springer bara framåt. | byggd | Användaren 2026-11-23 (SP2); F-299 | tests/carry.test.js |
-| R-1279 | När musen legat stilla en stund tittar bordaren åt det håll hen går, och fortsätter titta dit när hen stannar. | byggd | Ägaren 2026-11-23; B-298 | saknas |
+| R-1279 | När musen legat stilla en stund tittar bordaren åt det håll hen går, och fortsätter titta dit när hen stannar. | byggd | Ägaren 2026-11-23; B-298 | tests/rulebook-4.test.js |
 | R-1280 | På pekskärm kommer spakarna där tummen sätts ned, och spakarnas storlek och större tryckytor för knapparna väljs i menyn. | byggd | Användaren 2026-11-27 (P7); F-090 | tests/touch.test.js |
 | R-1281 | På pekskärm siktar och skjuter Gunner med höger spak; att dra på rymden eller trycka på målet kan väljas i menyn i stället. | byggd | Användaren 2026-11-27 (P6); F-090 | tests/touch.test.js |
 | R-1282 | På pekskärm flyger Captain med vänster spak, upp och ner för gasen som W och S och åt sidorna för att svänga, med knappar för boost och dockning, och skjuter med höger spak när Gunners post är ledig. | byggd | Användaren 2026-11-17 (P3); F-090 | tests/touch.test.js |
@@ -1263,11 +1263,11 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1297 | Varje sorts text har en fast plats (D-321): posterna uppe till vänster, fara och skeppets läge överst i mitten, pengar, minikarta och sensorremsa uppe till höger, kommunikationspanelen till vänster under posterna och panelerna nere. Händelser, radio och berättelsens rader hamnar i kommunikationspanelen i stället för mitt på skärmen; den fälls ihop till en flik efter åtta sekunder utan nytt och öppnar sig när något kommer, och U eller ett klick eller tryck fäller ihop och öppnar den. Panelen syns också på den andra skärmen när det finns nytt. Pilarna vid kanten stannar på spelytan och bredvid panelerna, deras ord ligger aldrig på varandra, och rummens namn döljs där något ligger över. På kartorna, panelerna och Engineers egen skärm visas händelserna som förut. | byggd | Användaren 2026-12-22 (Kör A och B rek, UI2–UI5); D-321 | tests/comms.test.js |
 | R-1298 | Rader med tangenter och texter som ägaren tagit bort visas inte (TX1, TX2, TX3, TX8, TX9, TX13, TX18, TX22, TX23, TX34, TX35); tangenterna står i hjälpen på H. | byggd | Användaren 2026-12-22; D-321, F-323 | tests/comms.test.js |
 | R-947 | Inget moment i spelet pausar spelet. | byggd | HANDOFF beslut | saknas |
-| R-948 | En pausknapp fryser världen för alla spelare. | byggd | HANDOFF beslut | saknas |
-| R-949 | Hardcore mode ger ett liv. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-950 | I hardcore sparar spelet sig bara självt, och det går inte att ladda eller exportera under en omgång. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-951 | I hardcore tas omgångens sparning bort när skeppet går förlorat. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-952 | Alla kan använda mainframen, så den som spelar ensam aldrig är utelåst. | byggd | station-boarding.md §7 | saknas |
+| R-948 | En pausknapp fryser världen för alla spelare. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
+| R-949 | Hardcore mode ger ett liv. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-950 | I hardcore sparar spelet sig bara självt, och det går inte att ladda eller exportera under en omgång. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-951 | I hardcore tas omgångens sparning bort när skeppet går förlorat. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-952 | Alla kan använda mainframen, så den som spelar ensam aldrig är utelåst. | byggd | station-boarding.md §7 | tests/rulebook-4.test.js |
 | R-953 | Upp till tre spelare kan spela tillsammans online. | bestämd | HANDOFF beslut | – |
 | R-954 | Spelet pausas automatiskt vid tappad anslutning först efter en stund, och gränsen prövas ut. | bestämd | HANDOFF beslut | – |
 | R-955 | Onlineläget ska använda användarens egen motor, som bygger på Cloudflares realtidstjänster. | bestämd | HANDOFF beslut 2026-11-14 | – |
@@ -1299,30 +1299,30 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 |---|---|---|---|---|
 | R-977 | All text i spelet är på engelska. | byggd | HANDOFF beslut | saknas |
 | R-978 | Spelet styrs med tangentbord och mus eller med handkontroll (agentens val, inte provat av användaren). | byggd | HANDOFF beslut | saknas |
-| R-979 | En knapp dyker upp när det finns något att göra, med kortkommandot för tangentbord och en lösning för touch. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-979 | En knapp dyker upp när det finns något att göra, med kortkommandot för tangentbord och en lösning för touch. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
 | R-980 | Knapparna för det man kan göra ligger nere till höger, högst två åt gången, med huvudsaken störst. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-981 | Med tangentbord visas tangenten som en ruta följd av ordet, och med handkontroll visas kontrollens knapp. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-982 | På pekskärm visas en rund knapp med symbol och ordet under. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-983 | Knapparna har alltid text. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-984 | På handkontrollen styr vänster spak skeppet eller flyttar pekaren, och höger spak siktar. | byggd | HANDOFF beslut | saknas |
-| R-985 | På handkontrollen gasar och skjuter avtryckarna. | byggd | HANDOFF beslut | saknas |
-| R-986 | På handkontrollen byter RB och LB post. | byggd | HANDOFF beslut | saknas |
-| R-987 | På handkontrollen pausar START och BACK öppnar kartan. | byggd | HANDOFF beslut | saknas |
+| R-981 | Med tangentbord visas tangenten som en ruta följd av ordet, och med handkontroll visas kontrollens knapp. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-982 | På pekskärm visas en rund knapp med symbol och ordet under. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-983 | Knapparna har alltid text. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-984 | På handkontrollen styr vänster spak skeppet eller flyttar pekaren, och höger spak siktar. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
+| R-985 | På handkontrollen gasar och skjuter avtryckarna. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
+| R-986 | På handkontrollen byter RB och LB post. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
+| R-987 | På handkontrollen pausar START och BACK öppnar kartan. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
 | R-988 | Pilarna i skärmkanten visar bara fiender inom sikt och vrak som redan hittats. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-989 | Bredvid varje knapp vid bordning visas vilka poster som kan göra momentet och vem som gör det bäst. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-990 | En förklarande rad visas de tre första gångerna, och den går inte att stänga av än. | byggd | HANDOFF beslut 2026-11-15 | saknas |
+| R-989 | Bredvid varje knapp vid bordning visas vilka poster som kan göra momentet och vem som gör det bäst. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-4.test.js |
+| R-990 | En förklarande rad visas de tre första gångerna, och den går inte att stänga av än. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-4.test.js |
 | R-991 | Den som spelar ensam ser inte bordningsradarn medan hen själv är inne, utan använder pilarna i skärmkanten. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-992 | Zoomen i rymdvyn är fast, på tre fjärdedels storlek (på prov). | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-993 | Skärmen vid bordning visar 40 gånger 22 rutor. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-992 | Zoomen i rymdvyn är fast, på tre fjärdedels storlek (på prov). | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-4.test.js |
+| R-993 | Skärmen vid bordning visar 40 gånger 22 rutor. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
 | R-994 | En liten planritning i hörnet visar hela platsen, var man är och var luftslussen är, från början. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-995 | Menyn öppnas med O, och spelet går vidare bakom den. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-995 | Menyn öppnas med O, och spelet går vidare bakom den. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
 | R-996 | Två statusrader överst visas efter en fast ordning: motorer utan energi, överladdning, hopp, dockning, skeppets varning, nödanrop, anfall på egen station och fiendelarm. | byggd | proposal-messages.md 1 | saknas |
 | R-997 | Tillfälliga meddelanden visas under statusraderna och ser likadana ut, bara färgen skiljer. | byggd | proposal-messages.md 1 | saknas |
-| R-998 | Bredvid varje knapp syns de tre posterna som märken för vem som kan och vem som gör det bäst, och en förklarande rad visas de tre första gångerna. | byggd | BACKLOG F-179 | saknas |
-| R-999 | Intill märket för den post som gör ett moment bäst står vad den vinner: QUIET, FASTER eller FINDS THE CODE. | byggd | BACKLOG F-190 | saknas |
-| R-1000 | Rymdvyn ritas i fast zoom på tre fjärdedels storlek, så att man ser en tredjedel längre åt varje håll. | byggd | BACKLOG F-165 | saknas |
+| R-998 | Bredvid varje knapp syns de tre posterna som märken för vem som kan och vem som gör det bäst, och en förklarande rad visas de tre första gångerna. | byggd | BACKLOG F-179 | tests/rulebook-4.test.js |
+| R-999 | Intill märket för den post som gör ett moment bäst står vad den vinner: QUIET, FASTER eller FINDS THE CODE. | byggd | BACKLOG F-190 | tests/rulebook-4.test.js |
+| R-1000 | Rymdvyn ritas i fast zoom på tre fjärdedels storlek, så att man ser en tredjedel längre åt varje håll. | byggd | BACKLOG F-165 | tests/rulebook-4.test.js |
 | R-1001 | Texter på kartan läggs där det är ledigt, och ingen text täcker besättningens eget skepp. | byggd | BACKLOG B-106 | saknas |
-| R-1002 | Handkontrollen har knappar för märkning, överladdning, Captains kurs och bordningsradarn. | byggd | BACKLOG B-178 | saknas |
+| R-1002 | Handkontrollen har knappar för märkning, överladdning, Captains kurs och bordningsradarn. | byggd | BACKLOG B-178 | tests/rulebook-4.test.js |
 | R-1003 | En viewer, en extra skärm som kaptenen eller alla kan skicka sin vy till, ska finnas. | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-1004 | Inget i spelet får kräva en viewer. | bestämd | HANDOFF beslut 2026-11-14 | – |
 | R-1005 | Det ska finnas en inställning som dämpar rörligt ljus. | bestämd | HANDOFF beslut 2026-11-15 | – |
@@ -1354,49 +1354,49 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 
 | Nr | Regel | Status | Källa | Test |
 |---|---|---|---|---|
-| R-1029 | Ljudet skapas i webbläsaren utan ljudfiler. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1030 | N slår av och på allt ljud. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1031 | Varje spelare ställer nivån på ljudeffekter och musik var för sig under SOUND i menyn. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1032 | Ljudvalen sparas i webbläsaren. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1033 | Det senaste musikvalet gäller tills vidare. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-048 | saknas |
+| R-1029 | Ljudet skapas i webbläsaren utan ljudfiler. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1030 | N slår av och på allt ljud. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1031 | Varje spelare ställer nivån på ljudeffekter och musik var för sig under SOUND i menyn. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1032 | Ljudvalen sparas i webbläsaren. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1033 | Det senaste musikvalet gäller tills vidare. | byggd | HANDOFF beslut 2026-11-15; BACKLOG F-048 | tests/rulebook-4.test.js |
 | R-1034 | Captain och Gunner hör ett varningsljud när en av deras delar blir kritisk. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-1035 | Musiken är station i lugnt läge, smygande i lockdown och larm vid larm. | byggd | station-boarding.md §1 | saknas |
-| R-1036 | Musiken under bordning delas i boarding för smygande och vrak, och alarm när larmet gått. | byggd | station-boarding.md §12 | saknas |
-| R-1037 | Musiken skapas med kod och har lägen för startskärm, rymden, varning för fiender, fientlig attack, lootattack och vänliga stationer. | byggd | BACKLOG F-048 | saknas |
-| R-1038 | Musiken byter från smyg till larm när stället har slagit larm, eller i ett vrak när en vakt är efter någon. | byggd | BACKLOG F-120 | saknas |
-| R-1039 | Ett varningsljud spelas en gång när en del av skeppet blir kritisk. | byggd | BACKLOG F-176 | saknas |
+| R-1035 | Musiken är station i lugnt läge, smygande i lockdown och larm vid larm. | byggd | station-boarding.md §1 | tests/rulebook-4.test.js |
+| R-1036 | Musiken under bordning delas i boarding för smygande och vrak, och alarm när larmet gått. | byggd | station-boarding.md §12 | tests/rulebook-4.test.js |
+| R-1037 | Musiken skapas med kod och har lägen för startskärm, rymden, varning för fiender, fientlig attack, lootattack och vänliga stationer. | byggd | BACKLOG F-048 | tests/rulebook-4.test.js |
+| R-1038 | Musiken byter från smyg till larm när stället har slagit larm, eller i ett vrak när en vakt är efter någon. | byggd | BACKLOG F-120 | tests/rulebook-4.test.js |
+| R-1039 | Ett varningsljud spelas en gång när en del av skeppet blir kritisk. | byggd | BACKLOG F-176 | tests/rulebook-4.test.js |
 
 ## Övrigt
 
 | Nr | Regel | Status | Källa | Test |
 |---|---|---|---|---|
-| R-1040 | Spelet heter Critical ST8. | byggd | HANDOFF beslut | saknas |
-| R-1041 | Testläget startas med T på startskärmen eller med ?test sist i adressen. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1042 | Testläget ger alla uppgraderingar, all utrustning, alla stjärnkartor och 5000 krediter. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1043 | I testläget ligger en station av varje sida, ett vrak av varje skrov och två fraktcontainrar samlade nära startpunkten. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1044 | I testläget står piratstationen längre ut, utom räckhåll för sina kanoner. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1045 | Samlingen nära starten är en testfunktion som inte ska finnas i det vanliga spelet. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1046 | I testläget är allt utmärkt på kartan från början, med dimman lyft över området. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1047 | I testläget kommer inga pirater och inga piratanfall av sig själva. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1048 | I testläget kallas pirater in med 7 (tre Fighters), 8 (Gunboat och Fighter), 9 (anfall på en station) och 0 (ta bort alla pirater). | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1049 | Sidan TEST i menyn kan också kalla in pirater, Cruisern och faktionernas trafik. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1050 | Faktionernas trafik är på i testläget tills vidare. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-1051 | Omgången ska gå att spara. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1052 | Sparningar gjorda före den senaste ändringen av spelets tillstånd går inte att läsa in (texten säger SAVE_VERSION 5). | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1053 | Vrak har egna former, en per skeppsklass som finns (Gunboat och fraktskepp, senare Juggernaut). | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-1040 | Spelet heter Critical ST8. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
+| R-1041 | Testläget startas med T på startskärmen eller med ?test sist i adressen. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1042 | Testläget ger alla uppgraderingar, all utrustning, alla stjärnkartor och 5000 krediter. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1043 | I testläget ligger en station av varje sida, ett vrak av varje skrov och två fraktcontainrar samlade nära startpunkten. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1044 | I testläget står piratstationen längre ut, utom räckhåll för sina kanoner. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1045 | Samlingen nära starten är en testfunktion som inte ska finnas i det vanliga spelet. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1046 | I testläget är allt utmärkt på kartan från början, med dimman lyft över området. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1047 | I testläget kommer inga pirater och inga piratanfall av sig själva. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1048 | I testläget kallas pirater in med 7 (tre Fighters), 8 (Gunboat och Fighter), 9 (anfall på en station) och 0 (ta bort alla pirater). | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1049 | Sidan TEST i menyn kan också kalla in pirater, Cruisern och faktionernas trafik. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1050 | Faktionernas trafik är på i testläget tills vidare. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-4.test.js |
+| R-1051 | Omgången ska gå att spara. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1052 | Sparningar gjorda före den senaste ändringen av spelets tillstånd går inte att läsa in (texten säger SAVE_VERSION 5). | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1053 | Vrak har egna former, en per skeppsklass som finns (Gunboat och fraktskepp, senare Juggernaut). | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
 | R-1054 | Stationer har färg, märken och påbyggnader per sida på dagens ringform. | byggd | HANDOFF beslut 2026-11-14 | saknas |
 | R-1055 | Ljus görs inte som halvgenomskinliga färgytor, utan bilden multipliceras med en ljuskarta så att svärtan finns kvar. | byggd | HANDOFF beslut 2026-11-14 | saknas |
 | R-1056 | Flimmer i ljuset hålls långsamt. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-1057 | Testlägets uppställning ligger en bit från stjärnan, i ett system av största storleken. | byggd | HANDOFF beslut 2026-11-15 | saknas |
+| R-1057 | Testlägets uppställning ligger en bit från stjärnan, i ett system av största storleken. | byggd | HANDOFF beslut 2026-11-15 | tests/rulebook-4.test.js |
 | R-1058 | Stjärnans ljus läggs över sakernas egen bild, och andra ljus än stjärnan har ingen riktning än. | byggd | HANDOFF beslut 2026-11-15 | saknas |
 | R-1059 | Stjärnan har levande yta, krans av strålar, eldbågar och gnistor (förslag C). | byggd | HANDOFF beslut 2026-11-15 | saknas |
 | R-1060 | Styrraketerna längst ut på vingarna tänds vid sväng och back och lyser upp vingen. | byggd | HANDOFF beslut 2026-11-15 | saknas |
-| R-1061 | Ett vrak med lägre risk är oftare ett litet skrov. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-1061 | Ett vrak med lägre risk är oftare ett litet skrov. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
 | R-1062 | Ett vrak är skeppet det var, grått och trasigt, i samma skala. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1063 | Det finns en autosparfil vid dockning och fem manuella sparplatser. | byggd | HANDOFF beslut 2026-11-14 | saknas |
+| R-1063 | Det finns en autosparfil vid dockning och fem manuella sparplatser. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
 | R-1064 | Vid död laddas senaste sparfilen om. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1065 | Sparningar från en äldre version går inte att läsa in efter att spelets tillstånd har ändrat form. | byggd | HANDOFF beslut 2026-11-14 | saknas |
-| R-1066 | Det får aldrig gå att låsa sig, till exempel utan pengar eller bränsle. | byggd | HANDOFF beslut 2026-11-14; proposal-world.md "Aldrig låsa sig", BACKLOG D-100 | saknas |
+| R-1065 | Sparningar från en äldre version går inte att läsa in efter att spelets tillstånd har ändrat form. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |
+| R-1066 | Det får aldrig gå att låsa sig, till exempel utan pengar eller bränsle. | byggd | HANDOFF beslut 2026-11-14; proposal-world.md "Aldrig låsa sig", BACKLOG D-100 | tests/rulebook-4.test.js |
 | R-1067 | Freighter ser ut som en ryggrad med containrar (förslag A). | byggd | HANDOFF beslut 2026-11-14 | saknas |
 | R-1068 | Hela spelet har en pixelstil, alltid uppifrån, med dämpade färger. | byggd | HANDOFF beslut | saknas |
 | R-1069 | Stark färg används bara för ljus, skott och loot. | byggd | HANDOFF beslut | saknas |
