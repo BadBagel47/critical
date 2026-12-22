@@ -47,6 +47,8 @@ export function knockOut(state, v) {
 // A knocked-out ship is hit. Its hull is the ship's own, and when that is gone it blows up, as the ship would have.
 export function hurtHulk(state, place, dmg, by = CREW, ion = false) {
   const ship = place.crew.ship;
+  // Blown up already this step: it is not blown up, and paid for, again (B-341).
+  if (ship.hp <= 0) return;
   ship.hp -= ion ? dmg * B.ION_HULL : dmg;
   if (ship.hp > 0) return;
   blowHulk(state, place, by);

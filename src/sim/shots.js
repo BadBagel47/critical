@@ -31,7 +31,7 @@ function boltMeetsFrigate(state, b) {
     return;
   }
   for (const d of state.darts) {
-    if (dist(b.x, b.y, d.x, d.y) >= 8) continue;
+    if (d.hp <= 0 || dist(b.x, b.y, d.x, d.y) >= 8) continue;
     b.ttl = 0;
     d.hp -= b.dmg;
     spark(state, b, 0.15);

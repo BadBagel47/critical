@@ -503,7 +503,11 @@ function stepOwned(state, dt) {
       st.purse = (st.purse || 0) + B.STATION_INCOME.station;
       earn(state, B.STATION_INCOME.crew);
     }
-    if (sector !== state.sector) st.shield = Math.min(stationShieldMax(st), st.shield + B.STATION_SHIELD_RECHARGE * dt);
+    // Not while it is under attack: a small band of attackers would never get through it, and the attack would hang
+    // for good (B-355, R-215).
+    const besieged = state.siege && state.siege.station === st.id;
+    if (sector !== state.sector && !besieged)
+      st.shield = Math.min(stationShieldMax(st), st.shield + B.STATION_SHIELD_RECHARGE * dt);
     if (st.fix === null) continue;
     if (st.fix === 'hull') {
       st.hp = Math.min(B.STATION_HP, st.hp + B.STATION_FIX_HULL * dt);

@@ -35,7 +35,6 @@ const PAD_KEYS = {
   captain: {
     A: 'KeyQ',
     X: 'KeyX',
-    Y: 'KeyR',
     L3: 'ShiftLeft',
     R3: 'KeyZ',
     UP: 'KeyT',
@@ -133,9 +132,11 @@ export function createInput(canvas) {
   window.addEventListener('pointerup', gesture);
   window.addEventListener('touchend', gesture);
   window.addEventListener('click', gesture);
+  let buttonsHeld = 0; // the mouse buttons down at the last pointer event
   window.addEventListener('blur', () => {
     input.keys.clear();
     input.mouse.down = false;
+    buttonsHeld = 0;
   });
   const place = (e) => {
     // Fingers are followed by touch.js, which works the mouse for a finger that is a tap.
@@ -149,8 +150,20 @@ export function createInput(canvas) {
     input.mouse.movedAt = performance.now();
     input.pad.used = false;
   };
-  // Pointer events cover the mouse and fingers alike, and tell which of them it was.
-  canvas.addEventListener('pointermove', place);
+  // Pointer events cover the mouse and fingers alike, and tell which of them it was. A second mouse button pressed
+  // or let go while one is held comes as a move, not as a press or a release: which buttons are down is read from
+  // `buttons` on every event, so that the trigger never stays held and a right click is never lost (B-349).
+  const buttons = (e) => {
+    const now = e.buttons || 0;
+    if (now & 1 && !(buttonsHeld & 1)) input.mouse.clicked = true;
+    if (now & 2 && !(buttonsHeld & 2)) input.mouse.rightClicked = true;
+    input.mouse.down = !!(now & 1);
+    buttonsHeld = now;
+  };
+  canvas.addEventListener('pointermove', (e) => {
+    place(e);
+    if (e.pointerType !== 'touch') buttons(e);
+  });
   canvas.addEventListener('pointerdown', (e) => {
     input.touch = e.pointerType === 'touch';
     if (input.touch) {
@@ -159,20 +172,20 @@ export function createInput(canvas) {
       return;
     }
     place(e);
-    if (e.button === 0) {
-      input.mouse.down = true;
-      input.mouse.clicked = true;
-    }
-    if (e.button === 2) input.mouse.rightClicked = true;
+    buttons(e);
     canvas.focus();
     gesture();
   });
   const release = (e) => {
     if (e.pointerType === 'touch') return;
-    if (e.button === 0) input.mouse.down = false;
+    buttons(e);
   };
   window.addEventListener('pointerup', release);
-  window.addEventListener('pointercancel', release);
+  window.addEventListener('pointercancel', (e) => {
+    if (e.pointerType === 'touch') return;
+    buttonsHeld = 0;
+    input.mouse.down = false;
+  });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener(
     'wheel',

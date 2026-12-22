@@ -49,6 +49,17 @@ export async function onlineAvailable() {
 }
 export const knownAvailable = () => roomsHere === true;
 
+// Which build of the game this page is (tools/site.mjs), so that two builds do not play together: their games would
+// step differently and never stay in step (B-352). A copy run from the folder has none, and plays with anyone.
+function buildHere() {
+  try {
+    const meta = document.querySelector('meta[name="critical-build"]');
+    return (meta && meta.getAttribute('content')) || null;
+  } catch {
+    return null;
+  }
+}
+
 // A short fingerprint of the game, to find a browser that has come out of step.
 function printOf(state) {
   const s = state.ship;
@@ -110,6 +121,8 @@ export function createOnline(game, hooks) {
     guessMs: 0, // a guest's: how long the guess took, on average
     sinceSnap: 0,
     closed: null,
+    build: buildHere(),
+    dt: 1 / 60, // the length of a step, as main.js runs them
   };
   const say = (text, color = 'warn', secs = 5) => o.lines.push({ text, color, until: performance.now() / 1000 + secs });
   const nameOf = (pid) => {
@@ -120,7 +133,8 @@ export function createOnline(game, hooks) {
   // ----------------------------------------------------------------- the host
   function sendWhole(to) {
     flush();
-    o.room.send({ t: 'full', tick: o.tick, state: packState({ ...game.state, events: [] }), table: o.table }, { to });
+    const full = { t: 'full', tick: o.tick, state: packState({ ...game.state, events: [] }), table: o.table };
+    o.room.send({ ...full, build: o.build }, { to });
   }
   function flush() {
     if (!o.pending.length) return;
@@ -237,6 +251,11 @@ export function createOnline(game, hooks) {
       return;
     }
     if (data.t === 'full') {
+      if (data.build && o.build && data.build !== o.build) {
+        say('THE HOST HAS ANOTHER VERSION OF THE GAME  ·  RELOAD THE PAGE', 'bad', 10);
+        leave();
+        return;
+      }
       o.table = data.table || o.table;
       const mine = o.table[o.room.me];
       if (mine === undefined || !data.state) {
@@ -249,11 +268,12 @@ export function createOnline(game, hooks) {
       o.confirmed = game.state;
       o.mine = [];
       o.tick = data.tick;
-      o.inbox = o.inbox.filter((e) => e.n > o.tick);
+      // Steps from an earlier host are not stepped on top of this one's game (B-357).
+      o.inbox = o.inbox.filter((e) => e.n > o.tick && e.by === from);
       o.ready = true;
       o.lines = o.lines.filter((l) => !/GETTING THE GAME/.test(l.text));
     } else if (data.t === 'steps') {
-      data.list.forEach((e, k) => o.inbox.push({ ...e, n: data.from + k }));
+      data.list.forEach((e, k) => o.inbox.push({ ...e, n: data.from + k, by: from }));
     } else if (data.t === 'vote') {
       if (!data.passed && data.yes.length === 1) {
         const what = data.paused ? 'GO ON' : 'PAUSE';
@@ -306,6 +326,8 @@ export function createOnline(game, hooks) {
     if (o.room) o.room.send({ t: 'again' });
   }
   function becomeHost() {
+    // The old host's last steps that came here are part of the game: step them first (B-357).
+    if (o.confirmed && o.ready) while (o.inbox.length) guestStep(o.inbox.shift(), o.dt);
     o.role = 'host';
     // The host plays the real game, not a guess.
     if (o.confirmed) game.state = o.confirmed;
@@ -427,6 +449,7 @@ export function createOnline(game, hooks) {
 
   // Each frame: `inputs` are this player's inputs for the steps of this frame, from main.js.
   function run(inputs, dt) {
+    o.dt = dt;
     const now = performance.now() / 1000;
     o.lines = o.lines.filter((l) => l.until > now);
     if (!o.room) return;
@@ -455,7 +478,8 @@ export function createOnline(game, hooks) {
     }
     while (o.outbox.length >= SEND_EVERY) {
       const list = o.outbox.splice(0, SEND_EVERY);
-      if (o.ready) o.room.send({ t: 'in', list });
+      // What the room would not take never reaches the host: it is not guessed as if it would (B-357).
+      if (o.ready && o.room.send({ t: 'in', list }) === false) o.mine = o.mine.filter((x) => !list.includes(x));
     }
     if (!o.ready) return;
     // The host's steps come a few at a time. Stepped at the pace of this screen, with a few kept in hand, the others

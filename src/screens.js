@@ -702,7 +702,8 @@ export function playerInput(game) {
   const mode = settle(game);
   // In the menu the keys work the menu, and the player's post keeps running as it was set.
   if (mode === 'menu') return out;
-  if (keys.hit('KeyP', 'Escape')) out.pause = true;
+  // Escape closes the table in the bar, and does not pause as well (B-350).
+  if (keys.hit('KeyP') || (keys.hit('Escape') && mode !== 'jobs')) out.pause = true;
   // A click or a tap on the pause goes on, the same as P (B-313).
   else if (state.paused && !state.over && keys.mouse.clicked) out.pause = true;
   if (state.paused || state.over) return out;
@@ -805,14 +806,16 @@ export function sentView(game, mode) {
 export function viewKeys(game, mode) {
   const { keys, state, view } = game;
   if (keys.hit('KeyH')) view.help = !view.help;
-  // A click closes the help as well (B-313).
-  if (view.help && keys.mouse.clicked) {
+  // A click closes the help as well (B-313). Once the ship is lost the help is not shown, and the click is the one
+  // that goes on (B-358).
+  if (view.help && keys.mouse.clicked && !state.over) {
     view.help = false;
     keys.mouse.clicked = false;
   }
   if (keys.hit('KeyN')) toast(view, state, toggleMute() ? 'SOUND OFF' : 'SOUND ON', COL.text, 2);
   if (mode === 'title' || mode === 'menu') return;
-  storyKeys(game);
+  // Story cards are not shown on a lost ship, and take no clicks there (B-358).
+  if (!state.over) storyKeys(game);
   // The comms panel: U, or a click or a tap on it, folds and opens it (D-321, UI4). A click on it is not a shot.
   if (commsShown(game, mode) && !game.overCard) {
     const r = commsRect(view, state.time);
@@ -847,8 +850,11 @@ export function viewKeys(game, mode) {
   const dials = myScanTurn(game);
   if (mode === 'engineer' && !dials && keys.hit('KeyV')) view.engOpen = !view.engOpen;
   // B opens the Captain's boarding radar, and closes it.
-  if (mode === 'radar' && keys.hit('KeyB', 'KeyE', 'Escape')) view.panel = null;
-  else if (mode === 'captain' && !dials && keys.hit('KeyB') && radarPlace(state)) view.panel = 'radar';
+  if (mode === 'radar' && keys.hit('KeyB', 'KeyE', 'Escape')) {
+    view.panel = null;
+    // The key that closed it does nothing more this frame: E would board, Escape pause (B-350).
+    for (const c of ['KeyB', 'KeyE', 'Escape']) keys.pressed.delete(c);
+  } else if (mode === 'captain' && !dials && keys.hit('KeyB') && radarPlace(state)) view.panel = 'radar';
   const canOpenMap = mode === 'map' || mode === 'stars' || POSTS.includes(mode) || mode === 'crew';
   if (keys.hit('KeyM') && canOpenMap) view.panel = mode === 'map' ? null : 'map';
   // I opens the stores, and closes them (R-1171).
