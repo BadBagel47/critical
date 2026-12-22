@@ -10,17 +10,35 @@ Prioriterat för: användarens egen ordning: Playtest och onlineläget först, s
 Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går att prova, sedan butiken och uppgraderingarna, och först därefter ekonomins värden, eftersom priser kan sättas först när det finns saker att köpa. Ändrat igen 2026-11-16 (användaren): butiken först, sedan uppdragen. Butiken och standardbasen är byggda, så uppdragen är nästa. Användaren 2026-11-17: först uppdragsstrukturen och en uppdragstestare, sedan uppdragen och storyn (A). Strukturen och testaren är klara 2026-11-17 (D-274, F-275), och D-274 väntar på att användaren läser storys i testaren. Frågorna under varje grupp har fasta etiketter efter projektregeln om frågeserier, så de byter inte namn när grupperna får nya bokstäver (agentregler v1.10). Priserna i butiken är preliminära tills uppdragen finns, eftersom uppdragen blir den stora inkomsten och priserna sätts efter den.
 
 
-**A** – strong model, high level – Egna röster för spelet
+**A** – strong model, high level – Regelboken mot spelet
+- D-326 – Ett test för varje byggd regel som saknar test, så att det syns var spelet inte gör som regeln säger
+
+**B** – strong model, high level – Kodgranskning av hela spelet
+- D-327 – Hela koden granskas efter fel, och varje fynd prövas innan det rapporteras
+
+**C** – strong model, high level – Ekonomin i siffror
+- D-328 – Tusentals simulerade omgångar visar hur pengar, uppgraderingar och svårighet utvecklas, som underlag för den nya ekonomin
+
+**D** – strong model, high level – Storyn i stor skala
+- D-329 – Tusentals storys prövas efter fel och upprepningar, och manuset får fler varianter
+
+**E** – strong model, high level – Skärmen i alla lägen
+- D-330 – Varje läge fotograferas i många situationer och skärmstorlekar, så att överlapp och långsamma ställen hittas
+
+**F** – strong model, high level – Nätverksspelet under press
+- D-331 – Flera spelare med dålig uppkoppling under lång tid, för att hitta när de kommer ur takt
+
+**G** – strong model, high level – Egna röster för spelet
 - D-325 – En egen röst för berättaren, varje röststil i manuset och varje faktion, gjord med ElevenLabs röstdesign, och provstoryn inspelad på nytt med dem
 - Fråga RV1: Vilka röster ska göras? Rekommendation: berättaren, kontaktens tre stilar, skurkens två, rivalens två och de fyra faktionerna, alltså tolv röster.
 - Fråga RV2: Godkänner du beskrivningarna av rösterna (de står i chatten 2026-12-22)? Röstdesignen kräver att beskrivningen är din.
 - Fråga RV3: Får rösterna läsa repliker ur spelets eget manus som provtext? Rekommendation: ja, då hörs de i sitt rätta sammanhang.
 - Besked RD1 (2026-12-22): ja, alla röster rena, och spelet lägger på radioljudet. De sju gjordes om samma dag utan radio, med tre nya förslag var.
 
-**B** – standard model, medium level – Ny kopia av network-kit – väntar på network-kit
+**H** – standard model, medium level – Ny kopia av network-kit – väntar på network-kit
 - B-320 – Hämta network-kits rättade kopia när fynden där är rättade
 
-**C** – strong model, high level – Fler skepp att möta och borda
+**I** – strong model, high level – Fler skepp att möta och borda
 - F-039 – Fler skeppsklasser som fungerar olika, för mer variation
 - F-304 – Kunna gå ombord på fler sorters skepp och platser
 - Designskiss 2026-11-28: docs/design/prototypes/ships.html, sju skepp att välja bland (D-307).
@@ -28,70 +46,70 @@ Ordning (användaren 2026-11-16): först en spelbar värld där upplägget går 
 - Fråga TK1: Vilken design får tankfartyget? Den första såg skör ut (användaren 2026-11-28). Rekommendation: B, tankarna i en tung ram.
 - Fråga SZ1: Hur slipper fregatten vara störst nästan jämt (användaren 2026-11-28)? Rekommendation: storleksklasser, där mellanklassen ritas om till fregattens storlek, gunboaten först, och stora skepp syns oftare.
 
-**D** – strong model, high level – Varierade insidor och figurer
+**J** – strong model, high level – Varierade insidor och figurer
 - F-305 – Mer varierade inomhusmiljöer
 - F-306 – Olika utseende för varje sorts vakt och för spelarnas roller
 - Besked 2026-11-30: VI1 samma figur i rollens färg med något eget som syns ovanifrån. VI2: vraken, golv och väggar, inredningen och planlösningen känns alla likadana. VI3: en designskiss först, som artefakt.
 - Designskiss 2026-11-30: docs/design/prototypes/interiors-v2.html (D-308), med rollerna, vakterna, samma rum hos olika sidor, vad som har hänt i vraken och sorters planlösning. Väntar på att användaren tittar.
 - Synpunkter 2026-12-01, rättade i skissen samma dag (D-308): tunnan i piraternas kvarter såg ut som en röd pöl, växterna hos Charter såg ut som klot, och Drifters hängmattor syntes från sidan. Tunnan har nu kant, band, lock och skugga i rost, och växterna spetsiga blad över en kruka. Drifters hängmattor var ritade från sidan och är nu ritade uppifrån, spända mellan två stolpar.
 
-**E** – strong model, high level – Sällsynta skepp
+**K** – strong model, high level – Sällsynta skepp
 - F-070 – Lägg in Juggernauten enligt vald design, som tungt och långsamt krigsskepp på patrull hos faktioner och mycket sällan som pirat
 - F-086 – Namngivna unika skepp som dyker upp ibland, till exempel en känd pirat med prissumma
 - Fråga SS1: Hur ofta dyker Juggernauten upp? Rekommendation: högst en per omgång hos varje faktion, i de farligare systemen, och som pirat bara nära slutet.
 - Fråga SS2: Vad ger en namngiven pirat? Rekommendation: en prissumma och en unik del som loot, och en eller två sådana per omgång.
 
-**F** – strong model, high level – Värme – väntar på provspel ensam, VÄ1 och VÄ2 avvaktar
+**L** – strong model, high level – Värme – väntar på provspel ensam, VÄ1 och VÄ2 avvaktar
 - Besked 2026-11-21 (VÄ5): värmen väntar tills spelet fungerar ensam, efter provspel med skeppets dator (F-034) och Captains skott (F-291).
 - F-084 – Vapen och motorer blir varma och Engineer måste kyla, med uppgraderingar som kyler bättre, så att Engineer får mer att göra
 - Fråga VÄ1 (avvaktar, användaren 2026-12-22): Vad händer när något blir för varmt? Rekommendation: det stängs av en stund, vapnen slutar skjuta och motorerna tappar fart, men skrovet tar ingen skada.
 - Fråga VÄ2 (avvaktar, användaren 2026-12-22): Hur kyler Engineer? Rekommendation: med kraft till kylning i samma panel som kraften i dag, och med uppgraderingar som kyler bättre. En skiss först.
 
-**G** – strong model, high level – Missiler och raketer
+**M** – strong model, high level – Missiler och raketer
 - F-064 – Homing missiles som nytt vapen, raketer som släpper målet om de missar, och ammunition som köps på stationer. Båda kan träffa annat som ligger i banan
 - Besked MI1 (2026-12-12): ja, två olika delar. Missiler är snabbare och målsökande, något långsammare vid start så att de accelererar. Raketer är långsammare och går bara rakt fram.
 
-**H** – strong model, high level – Kontakt med andra skepp
+**N** – strong model, high level – Kontakt med andra skepp
 - F-082 – Anropa skepp och stationer för att be om bränsle, muta eller kräva tribut, så att Captain får en ny uppgift
 - F-083 – Skepp i nöd som ber om bränsle eller reparation, så att det händer saker som inte är strid
 - D-071 – Eskorter som hyrs på stationer mot lön och tar enkla order, så att man kan få skydd
 - Besked KO1 (2026-12-22): ja, en knapp som visar det som passar för det närmaste skeppet eller stationen (be om bränsle, kräv tribut, muta), en mindre knapp bredvid med det näst bästa, och svaret i kommunikationspanelen.
 - Besked KO2 (2026-12-12): två eskorter åt gången, så ser vi om det räcker.
 
-**I** – strong model, high level – Anomalier
+**O** – strong model, high level – Anomalier
 - F-053 – Områden i rymden som påverkar skeppet, till exempel där man flyger och skjuter långsammare eller tar skada
 - Besked AN1 och AN2 (2026-12-12): enligt rekommendation, tre sorter först, och de syns på stjärnkartan när man har varit i systemet eller har systemradar.
 
-**J** – strong model, high level – En värld som förändras
+**P** – strong model, high level – En värld som förändras
 - F-087 – Händelser som ändrar världen: en station byter ägare, priser rör sig, en sektor blir farligare
 - F-119 – Faktioner i krig med varandra, så att det spelar roll vems uppdrag man tar
 - Besked VF1 (2026-12-22): enligt rekommendation, ungefär var tionde till femtonde minut, med ett meddelande.
 - Besked VF2 (2026-12-22): enligt rekommendation, ett krig per omgång, där uppdrag för den ena sänker anseendet hos den andra.
 
-**K** – strong model, high level – Ljudeffekter
+**Q** – strong model, high level – Ljudeffekter
 - F-049 – Gå igenom ljudeffekterna, lägg till de som saknas och förbättra de som finns
 - Besked LJ1 (2026-12-22): enligt rekommendation, som i dag med spelets egen ljudmotor.
 
-**L** – strong model, high level – Visuella effekter och feedback
+**R** – strong model, high level – Visuella effekter och feedback
 - F-124 – Gå igenom allt som händer i spelet och se till att skärmen svarar tydligt på det, så att spelet känns mer levande och lättare att läsa
 - F-230 – Olika stjärnor i olika system, i färg och storlek, så att varje system känns eget
 - Besked VE1 (2026-12-22): enligt rekommendation, lite mer, med ett val i menyn som stänger av skakningar och blixtar.
 
-**M** – strong model, high level – Förslag: ekonomi och belöningar
+**S** – strong model, high level – Förslag: ekonomi och belöningar
 - D-104 – Ta fram en översikt över hur belöningar, priser, händelser och anseende hänger ihop, så att världen går att balansera
 - D-097 – Ta fram en plan över vad olika skepp lämnar efter sig och hur ofta, så att lootet blir rimligt
 - Besked EK1 (2026-12-22): ja, förslaget om ekonomin skrivs om först.
 
-**N** – strong model, high level – Svårare start och uppgraderingar som lönar sig
+**T** – strong model, high level – Svårare start och uppgraderingar som lönar sig
 - F-050 – Justera nivåerna för vapen, sköld, motorer och engineering, så att början känns svår och uppgraderingar blir värda pengarna
 - Besked SV1 (2026-12-22): ja, nivåerna justeras efter ekonomin.
 
-**O** – strong model, high level – Handel
+**U** – strong model, high level – Handel
 - F-068 – Varor som köps och säljs hos stationer med olika priser, ett lastrum som går att bygga ut och en priskarta, så att man kan tjäna pengar på att frakta
 - Besked HA1 (2026-12-22): ja, en egen flik i butiken och en priskarta på stjärnkartan.
 - Besked HA2 (2026-12-22): ja, samma lastrum som malmen, som byggs ut.
 
-**P** – strong model, high level – Dialogporträtt (hör ihop med frågan VO4 om röster)
+**V** – strong model, high level – Dialogporträtt (hör ihop med frågan VO4 om röster)
 - F-301 – Porträtt av karaktärerna som byts efter taggar i manuset, så att dialogen får ansikten som reagerar på det som sägs
 - Besked DP1 (2026-11-27): samma stil som spelets grafik, provad på en karaktär först.
 - Besked DP2 (2026-12-22): ja, munnen rör sig, med en bild med öppen mun per uttryck.
@@ -115,6 +133,12 @@ Väntar på användaren: frågan VO4 (ska storyn ha röster i spelet, efter rös
 
 | ID | Vad | Status |
 |---|---|---|
+| D-326 | Regelboken mot spelet: 668 av de 898 byggda reglerna i docs/rules.md saknar test. Gå igenom dem, skriv ett test per regel som går att pröva, och rätta eller rapportera där spelet inte gör som regeln säger. Förslag av agenten 2026-12-22, när användaren hade gott om tokens | Ej påbörjad |
+| D-327 | Kodgranskning av hela spelet efter fel: simuleringen, sparningar, nätverksspelet och ritningen, med flera granskare som letar var för sig och ett andra varv som prövar varje fynd. Förslag av agenten 2026-12-22 | Ej påbörjad |
+| D-328 | Ekonomin med simulerade spelomgångar (hör till EK1 och D-104): datorstyrda besättningar spelar tusentals omgångar på olika kartor, och pengar, uppgraderingar, skador och svårighet mäts över tid, som underlag när förslaget om ekonomin skrivs om. Förslag av agenten 2026-12-22 | Ej påbörjad |
+| D-329 | Storyn i stor skala: tusentals storys av varje sort, storlek och frö skapas och prövas efter luckor, upprepningar, namn som krockar och steg som inte går att klara, och manuset får fler varianter där det upprepar sig. Förslag av agenten 2026-12-22 | Ej påbörjad |
+| D-330 | Skärmgenomgång i alla lägen: bilder av varje läge i många situationer och skärmstorlekar, med automatisk kontroll av text som ligger på text, text utanför skärmen och läsbarhet, och prestandan mätt på efterliknade telefoner. Bygger vidare på D-321. Förslag av agenten 2026-12-22 | Ej påbörjad |
+| D-331 | Nätverksspelet under press: flera klienter med fördröjning och tappade paket, värden som byts, återanslutning och långa omgångar, för att hitta lägen där spelarna kommer ur takt. Förslag av agenten 2026-12-22 | Ej påbörjad |
 | B-320 | Kodgranskningen (CodeQL, high, via trythis-infra 2026-12-07) i Critical-kopian av network-kit: "Creating biased random numbers" (rumskoder görs med `byte % alfabetets längd`, så vissa tecken blir lite vanligare) och "Resource exhaustion". Rättas i network-kit. Critical ändrar inte kopian själv utan hämtar en ny vendor-kopia när network-kit har släppt rättelsen. Väntar på network-kit | Väntar på network-kit |
 | F-039 | Fler skeppsklasser som fungerar olika, till exempel Interceptorn. Användaren 2026-11-28: fler typer av skepp för att öka variationen | Ej påbörjad |
 | F-304 | Kunna gå ombord på fler sorters skepp och platser. Användaren 2026-11-28. Hör ihop med F-039 och F-081: varje ny skeppsklass som är stor nog får en insida | Ej påbörjad |
