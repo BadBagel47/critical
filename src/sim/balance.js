@@ -506,6 +506,10 @@ export const B = {
   // hold is whole: this many times the crates of a wreck.
   DISABLE_AT: 0.25,
   DISABLED_FOR: 90,
+  // A repaired ship flies again with half its hull, and its crew mends the rest in as long again, but not while it
+  // is being hit (KG2, KG10, B-343).
+  REPAIRED_HP: 0.5,
+  MEND_PAUSE: 3,
   CREWED_LOOT: 2,
   // The ion gun (SL1): fires like the pulse gun, eats shields twice as fast, hurts a hull little, and burns
   // through a ship's systems: when they have taken this share of its full hull, it is knocked out.

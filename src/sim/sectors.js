@@ -13,6 +13,7 @@ import { huntAfterJump } from './bounty.js';
 import { jumpCharge, jumpFuel } from './upgrades.js';
 import { createWorld, hopsFrom } from './world.js';
 import { learn } from './intel.js';
+import { jumpedFromScan } from './scan.js';
 import { rand, randRange, TAU, dist } from './util.js';
 
 // What the state keeps for each system. `saved` holds a system the crew has left. `intel` is what the crew
@@ -264,6 +265,7 @@ export function arrive(state, to) {
   const at = state.jump && state.jump.at;
   // What the crew saw of the system is kept, as it was when they left.
   learn(state, from.id);
+  jumpedFromScan(state);
   // Ships come and go, but the one that has to be destroyed to win stays where it was left.
   const bosses = state.vessels.filter((v) => SHIPS[v.kind].boss);
   from.saved = {

@@ -598,3 +598,34 @@ test('R-1116 F-088: a station of the crew’s brings in an income every minute, 
   assert.equal(st.purse, 3 * B.STATION_INCOME.station, 'also while the crew is elsewhere');
   for (const role of ['captain', 'gunner', 'engineer']) assert.equal(s.purses[role], 3 * own * B.STATION_INCOME.crew);
 });
+
+test('R-1301: a station that makes peace while the crew is inside sends them home with what they carry', async () => {
+  const { tryBoard } = await import('../src/sim/boarding.js');
+  const { gatherForTesting } = await import('../src/sim/sectors.js');
+  const { changeStanding } = await import('../src/sim/sides.js');
+  const { oldShip } = await import('./helpers.js');
+  const { step } = await import('../src/sim/step.js');
+  const { thingsOf } = await import('../src/sim/things.js');
+  const DT = 1 / 20;
+  const s = createState(1);
+  oldShip(s);
+  gatherForTesting(s);
+  s.spawn.timer = s.raidTimer = s.traffic.timer = s.siegeTimer = 1e9;
+  const st = thingsOf(s, 'station').find((x) => !x.home && !x.sanctuary && !['pirate', 'crew'].includes(x.side));
+  s.standing[st.side] = 0;
+  step(s, {}, DT);
+  Object.assign(s.ship, { docked: st.id, vx: 0, vy: 0 });
+  for (let i = 0; i < 200 && !tryBoard(s, 0); i++) step(s, {}, DT);
+  assert.equal(s.players[0].inside, st.id, 'aboard');
+  const av = st.interior.avatars[0];
+  av.carry = [{ type: 'crate', value: 40 }];
+  changeStanding(s, st.side, -200);
+  step(s, {}, DT);
+  assert.equal(st.align, 'hostile');
+  const money = Object.values(s.purses).reduce((a, b) => a + b, 0);
+  changeStanding(s, st.side, 20.5);
+  step(s, {}, DT);
+  assert.notEqual(st.align, 'hostile', 'peace');
+  assert.equal(s.players[0].inside, null, 'home, not left in an inside that is gone');
+  assert.ok(Object.values(s.purses).reduce((a, b) => a + b, 0) > money, 'with what was carried');
+});

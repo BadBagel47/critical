@@ -361,7 +361,16 @@ export function blockedReason(state, id, discount = 1, own = 'captain') {
 export const offered = (ship, id) => owned(ship, id) < levelsOf(id);
 
 // What a level does when it starts to work: a full load of rockets, more Darts, and the hull or shield it adds.
+// A part taken out keeps what it held, the rockets in their pods and the Darts in their bay, and gets them back when
+// it is put in again. Only a level new to the ship gives what it gives: hull, shield, a full load (KG3, B-344).
 function takesEffect(ship, id) {
+  const kept = ship.kept && ship.kept[id];
+  if (kept) {
+    if (level(ship, id) === 1 && id === 'rockets') ship.rockets = kept.n;
+    if (level(ship, id) === 1 && id === 'bay') ship.dartStock = kept.n;
+    if (level(ship, id) >= kept.levels) delete ship.kept[id];
+    return;
+  }
   if (id === 'rockets' && level(ship, id) === 1) ship.rockets = B.ROCKET_LOAD;
   if (id === 'bay') ship.dartStock++;
   if (id === 'armor') ship.hull += 80;
@@ -445,6 +454,11 @@ export function removePart(state, id) {
   const ship = state.ship;
   if (kindOf(id) !== 'part' || !has(ship, id)) return false;
   ship.owned[id] = owned(ship, id);
+  // Put in again, it gives nothing new, only what it held (KG3).
+  (ship.kept ||= {})[id] = {
+    n: id === 'rockets' ? ship.rockets : id === 'bay' ? ship.dartStock : 0,
+    levels: level(ship, id),
+  };
   ship.mods[id] = 0;
   ship.hull = Math.min(ship.hull, hullMax(ship));
   ship.shield = Math.min(ship.shield, shieldMax(ship));
@@ -473,6 +487,7 @@ export function sellPart(state, id, role, own = false) {
   }
   const back = sellPrice(ship, id, own);
   ship.owned[id] = owned(ship, id) - 1;
+  if (ship.kept && ship.kept[id]) delete ship.kept[id]; // a part sold takes what it held with it
   if (kindOf(id) === 'gear') ship.mods[id] = Math.min(level(ship, id), ship.owned[id]);
   state.purses[role] += back;
   state.events.push({ type: 'sold', item: id, name: CATALOG[id].name, credits: back });

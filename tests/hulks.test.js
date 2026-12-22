@@ -76,6 +76,25 @@ test('R-1288: left alone, the crew has the ship flying again, but not while the 
   );
 });
 
+test('R-1299: a repaired ship flies with half its hull, so one more shot does not knock it out, and mends to whole', () => {
+  const { s, v } = fight();
+  hurtVessel(s, v, v.hpMax * 0.8);
+  for (let t = 0; t < B.DISABLED_FOR + 2; t += DT * 10) step(s, {}, DT * 10);
+  const back = s.vessels.find((o) => o.id === v.id);
+  assert.ok(back, 'it flies again');
+  assert.ok(back.hp >= back.hpMax * 0.5 - 1, `half its hull (${back.hp} of ${back.hpMax})`);
+  hurtVessel(s, back, 1);
+  assert.ok(s.vessels.includes(back), 'one more small hit does not knock it out');
+  const hp = back.hp;
+  step(s, {}, DT);
+  assert.equal(back.hp, hp, 'no mending while it is being hit');
+  for (let t = 0; t < B.DISABLED_FOR + B.MEND_PAUSE + 2; t += DT * 10) {
+    back.x = back.y = 9e5; // far from anyone, so that it is not in a fight
+    step(s, {}, DT * 10);
+  }
+  assert.equal(back.hp, back.hpMax, 'whole again after about as long again');
+});
+
 test('R-590 R-1289: aboard, the crew is alive, the power on and the place on its guard, with more in its hold', () => {
   const { s, v } = fight();
   hurtVessel(s, v, v.hpMax * 0.8);

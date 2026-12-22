@@ -37,7 +37,7 @@ import {
 } from './render/engineer.js';
 import { drawActions, actionButtons } from './render/actions.js';
 import { drawTouch } from './render/touch.js';
-import { drawScan, myScanTurn, scanButtons } from './render/scan.js';
+import { drawScan, myScanTurn, scanButtons, scanRect } from './render/scan.js';
 import { pursesLine } from './sim/purses.js';
 
 // What is kept about the screen. None of it is part of the game: two players look at the same game differently.
@@ -889,8 +889,9 @@ export function drawScreen(game, mode, t) {
     ? []
     : mode === 'away'
       ? [{ x: VIEW_W - 112, y: 40, w: 112, h: 112 }]
-      : statusKeepOut(state, font);
-  setKeepOut([...(comms ? [comms] : []), ...status]);
+      : statusKeepOut(state, font, game.me && game.me.post);
+  const scan = scanRect(state);
+  setKeepOut([...(comms ? [comms] : []), ...status, ...(scan ? [scan] : [])]);
   screen.draw(game, t);
   if (mode === 'title') {
     if (view.help) drawHelp(ctx, font, 126);
