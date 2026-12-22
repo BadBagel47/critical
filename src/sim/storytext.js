@@ -15,7 +15,20 @@ export const PREMISES = {
   convoy: {
     name: 'Konvojen',
     full: true,
-    items: ['THE CONVOY CODES', 'A LEDGER', 'A SEALED CRATE', 'A PAY CHIT', 'A SIGNET RING', 'A ROUTE CARD'],
+    items: [
+      'THE CONVOY CODES',
+      'A LEDGER',
+      'A SEALED CRATE',
+      'A PAY CHIT',
+      'A SIGNET RING',
+      'A ROUTE CARD',
+      "A PILOT'S LOGBOOK",
+      'A DOCK PASS',
+      'A JUMP TABLE',
+      'A BILL OF LADING',
+      'A SEALED LETTER',
+      'AN ESCORT ROSTER',
+    ],
     hooks: [
       'Eleven ships left port together as the {thing} convoy. None of them arrived. ' +
         '{contact} lost {loss} on the third ship, and has been asking questions ever since. ' +
@@ -23,6 +36,9 @@ export const PREMISES = {
       'The {thing} convoy was taken whole: eleven ships, no wrecks, no distress call. ' +
         '{contact} has the only survivor\'s account, and it does not add up. "They knew our codes. ' +
         'They hailed us by name before they opened fire."',
+      'Eleven ships, one jump, no survivors. The {thing} convoy is the worst loss the lanes have seen in years. ' +
+        '{contact} lost {loss} on it, and does not believe the official story. ' +
+        '"Pirates don\'t get that lucky. Somebody told them where to wait."',
     ],
     culprits: {
       quartermaster: {
@@ -76,11 +92,28 @@ export const PREMISES = {
   cruiser: {
     name: 'Den försvunna kryssaren',
     full: false,
-    items: ['THE FLIGHT RECORDER', 'A NAV CORE', 'A CIPHER KEY', 'THE CREW MANIFEST', 'A HULL TAG'],
+    items: [
+      'THE FLIGHT RECORDER',
+      'A NAV CORE',
+      'A CIPHER KEY',
+      'THE CREW MANIFEST',
+      'A HULL TAG',
+      'A BRIDGE KEY',
+      "AN OFFICER'S SIDEARM",
+      'A REPAIR LOG',
+      "THE SHIP'S BELL",
+      'A PATROL ORDER',
+    ],
     hooks: [
       'The Warden cruiser {thing} vanished with all hands, and now her parts are turning up for sale. ' +
         '{contact} served aboard her once. "Ships like that don\'t just disappear. ' +
         'Somebody made her disappear."',
+      'Pieces of the Warden cruiser {thing} keep turning up in scrap yards, and nobody can say how she was lost. ' +
+        '{contact} had friends among her crew. "The Wardens closed the file in a week. ' +
+        'That is not how you lose a cruiser."',
+      'The {thing} was the newest cruiser the Wardens had, until she missed a routine check-in and was never ' +
+        'heard from again. {contact} has her last message, and it is not routine. ' +
+        '"She was being followed. Nobody wants to hear that."',
     ],
     culprits: {
       captain: {
@@ -107,17 +140,42 @@ export const PREMISES = {
       },
     },
     color: {
-      investigation: ['A Warden recruiting poster in the bar still shows the {thing}. Nobody has taken it down.'],
-      escalation: ['Warden patrols stop every ship that carries salvage now. They are looking for the {thing}.'],
+      investigation: [
+        'A Warden recruiting poster in the bar still shows the {thing}. Nobody has taken it down.',
+        'A dock hand at the bar wears a patch from the {thing}. He bought it off a scrapper last week.',
+        'Two Warden officers at the next table argue about the {thing} in low voices, and stop when the crew sits down.',
+        'Somebody is selling bolts from the {thing} as lucky charms. Business is good.',
+      ],
+      escalation: [
+        'Warden patrols stop every ship that carries salvage now. They are looking for the {thing}.',
+        'The Wardens pay for any part of the {thing}. Scrappers dump them out the airlock rather than be caught with one.',
+        'Somebody has painted the name {thing} on the wall outside the docks, with a line through it.',
+        'A Warden patrol takes apart the ship in the next berth, looking for anything from the {thing}.',
+      ],
     },
   },
   signal: {
     name: 'Signalen',
     full: false,
-    items: ['A BEACON SHARD', 'A DATA SPIKE', 'A CHART FRAGMENT', 'A RELAY CORE', 'A BLACK BOX'],
+    items: [
+      'A BEACON SHARD',
+      'A DATA SPIKE',
+      'A CHART FRAGMENT',
+      'A RELAY CORE',
+      'A BLACK BOX',
+      'A TUNING CRYSTAL',
+      'A CODE BOOK',
+      'A RECEIVER COIL',
+      'A TAPE OF THE SIGNAL',
+      'A DECODER',
+    ],
     hooks: [
       'Something out in the dark is sending, and every time it does, the pirates move. ' +
         '{contact} has heard it on an old band. "It\'s not random. It\'s orders."',
+      '{contact} has been logging a signal for months: short bursts on a dead band, always just before a pirate ' +
+        'raid. "First I thought it was chance. Then I started counting."',
+      'Every pirate raid this year came right after the same burst on the same dead band. {contact} has the ' +
+        'recordings. "Somebody is talking to them. I want to know who."',
     ],
     culprits: {
       operator: {
@@ -144,8 +202,18 @@ export const PREMISES = {
       },
     },
     color: {
-      investigation: ['Ships in the bar argue about the signal. Half of them say it is a ghost.'],
-      escalation: ['The signal comes more often now, and the pirates move faster after it.'],
+      investigation: [
+        'Ships in the bar argue about the signal. Half of them say it is a ghost.',
+        'Somebody at the bar plays a recording of the signal for anyone who buys a round. Nobody listens to it twice.',
+        'An old radio operator swears the signal used to be music, years ago.',
+        'A cargo pilot has taped over her radio. She says the signal kept her awake.',
+      ],
+      escalation: [
+        'The signal comes more often now, and the pirates move faster after it.',
+        'Ships fly with their radios off now. Nobody wants to hear the signal, or to be heard by it.',
+        'The last raid came eleven minutes after the signal. The bar has started timing them.',
+        'Every dock in the region keeps a radio tuned to the dead band now, and someone always listening.',
+      ],
     },
   },
 };
@@ -172,7 +240,17 @@ const NAME_CLUES = [
   'The money went through {culpritBase}, and it was signed with one name: {culprit}.',
   'One name keeps coming up, and it is always whispered: {culprit}.',
 ];
-export const LOSSES = ['a brother', 'a sister', 'everything they owned', 'an old friend', 'a daughter'];
+export const LOSSES = [
+  'a brother',
+  'a sister',
+  'everything they owned',
+  'an old friend',
+  'a daughter',
+  'a son',
+  'a wife',
+  'a husband',
+  'a cousin',
+];
 
 // The voices. Each line is in quotes in the radio, and `{case}` is what the story is about.
 export const VOICES = {
@@ -225,6 +303,10 @@ const SNUBBED = [
 const COOLED = [
   'The {short} dock officer at {base} knows what the crew did with {lost}, and makes them wait.',
   'Nobody from {side} at {base} will look the crew in the eye. Word of {lost} has got here first.',
+  'At {base}, the {short} clerks find a dozen reasons to keep the crew waiting. The real one is {lost}.',
+  'A {short} officer stops the crew at the dock of {base}. "You\'re the ones who gave away {lost}."',
+  'Nobody at {base} says it out loud, but {side} will not forget {lost}.',
+  'The {short} guards at {base} search the crew twice. Nobody says why, but everybody knows: {lost}.',
 ];
 
 // How a step opens, for each sort, and for each twist.
@@ -233,95 +315,204 @@ const OPENERS = {
     '{intro} keeps a corner table at {base}, back to the wall.',
     'It takes two drinks and a long wait before {intro} sits down across from the crew.',
     '{intro} meets them by the cargo lifts at {base}, where the noise covers everything.',
+    '{intro} is mending a pressure suit in a back room of {base}, and does not look up at first.',
+    'Someone at the bar of {base} points the crew to a booth. {intro} is already there, and has ordered for them.',
+    '{intro} talks to the crew on the move, down the long ring corridor of {base}, and never quite stops walking.',
   ],
   acquire: [
     '{item} sits behind the counter at {base}, under a cloth. The trader knows exactly what it is.',
     'The trader at {base} has {item} in the back, and makes a show of not wanting to sell.',
+    '{item} is in a locked case at {base}. The trader opens it only after closing the shutters.',
+    'A crate at the back of {base} holds {item}, packed in foam. The trader wants it gone before anyone asks where it came from.',
+    'The trader at {base} has been told to expect the crew, and has {item} ready on the counter.',
   ],
   search: [
     '{wreck} hangs dark and cold, her emergency lights still blinking.',
     '{wreck} has been picked over by scavengers, but not well.',
+    '{wreck} tumbles slowly, venting the last of her air in thin white threads.',
+    'Half of {wreck} is missing. The half that is left still has power in the aft decks.',
+    '{wreck} drifts with her hatches open, as if her crew left in a hurry and meant to come back.',
   ],
   scan: [
     'The sensors sweep {system} twice before they find {signal}, near the edge, where the haze begins.',
     '{signal} cuts in and out on the scanner, but it is there.',
+    'It takes a slow pass through {system} before {signal} climbs out of the noise.',
+    '{signal} is weak, and it moves. Whatever is sending it does not want to be found.',
+    'The scanner picks up {signal} the moment the jump ends, as clear as a voice in the next room.',
   ],
   fight: [
     '{target} turns to fight instead of running.',
     '{target} has been waiting for someone to come asking, and is not alone.',
+    '{target} sees the crew coming and swings around, guns hot.',
+    '{target} hails once, to tell the crew to leave. Then the shooting starts.',
+    'There is no warning and no hail. {target} simply opens fire.',
   ],
   board: [
     'With her engines out, {targetLong} drifts. Someone aboard is still shooting.',
     'The crew of {target} seals the doors and waits for the boarders.',
+    '{targetLong} limps on one engine, her hatches sealed and her running lights off.',
+    'The airlock of {target} is welded shut from the inside. The boarders cut their own way in.',
+    '{targetLong} has been running for two jumps. With her drive gone, she has nowhere left to run.',
   ],
   deliver: [
     '{intro} takes {carries} without a word, turns it over twice, and finally looks up.',
     '{intro} has been waiting for {carries} a long time, and it shows.',
+    '{intro} locks the door before taking {carries}, and checks the corridor once more afterwards.',
+    '{intro} holds {carries} up to the light for a long time, as if it might change.',
+    '"You came," {who} says at {base}, and takes {carries} with both hands.',
   ],
   choose: [
     '{sideA} and {sideB} both want {carries}, and both have sent someone to {base} to say so. ' +
       'Whoever gets it will owe the crew. The other will remember.',
+    'Word that the crew has {carries} reaches {base} before they do. {sideA} and {sideB} are both waiting at ' +
+      'the dock, and neither means to leave without it.',
+    'At {base}, {sideA} and {sideB} have taken tables at opposite ends of the bar. Each wants {carries}, and ' +
+      'each makes it clear what saying no will cost.',
+    'At {base}, {sideA} and {sideB} each send someone over to the crew, and each asks for {carries}. ' +
+      'Only one of them will leave happy.',
   ],
-  raid: ['The vault of {base} lies behind three decks of pirates, and every one of them knows the crew is coming.'],
+  raid: [
+    'The vault of {base} lies behind three decks of pirates, and every one of them knows the crew is coming.',
+    'The pirates of {base} have doubled the guards on the vault. Somebody told them the crew was coming.',
+    '{base} looks quiet from the outside. Inside, every deck between the dock and the vault is held.',
+  ],
 };
 const TWIST_OPENERS = {
-  dead:
+  dead: [
     '{who} will not be talking. The bartender at {base} says it was an accident. ' +
-    'Nobody believes the bartender. In a locker there is a note, written in a hurry.',
-  betrayed:
+      'Nobody believes the bartender. In a locker there is a note, written in a hurry.',
+    '{who} is not at {base}. The room is taped off, and the dock crew will not say a word about it. ' +
+      'Under the bunk there is a note, written in a hurry.',
+  ],
+  betrayed: [
     '{who} is waiting, but not alone. The doors seal behind the crew, and it takes a fight to get out. The money for it came from {next}.',
-  fake: '{intro} turns {carries} over once and laughs, without any joy. "It\'s a copy. A good one. The real one never left {next}."',
-  ambush: '{item} is barely aboard when {rivalShip} drops out of the dark beside the dock and opens fire.',
-  trap: '{wreck} is bait. The moment the boarders are inside, pirate ships come out of the dust around it.',
+    '{who} smiles too much, and the crew notices too late. The guards at {base} were paid to close the doors. ' +
+      'The money came from {next}.',
+  ],
+  fake: [
+    '{intro} turns {carries} over once and laughs, without any joy. "It\'s a copy. A good one. The real one never left {next}."',
+    '{intro} needs one look at {carries}. "Where did you get this? It\'s fake. The real one is still with {next}."',
+  ],
+  ambush: [
+    '{item} is barely aboard when {rivalShip} drops out of the dark beside the dock and opens fire.',
+    'The crew has hardly left {base} with {item} when {rivalShip} cuts across the dock lanes, guns already firing.',
+  ],
+  trap: [
+    '{wreck} is bait. The moment the boarders are inside, pirate ships come out of the dust around it.',
+    '{wreck} was too easy to find. By the time the boarders reach her hold, pirate ships are closing in from every side.',
+  ],
 };
 // How a clue is found, for each sort.
 const CLUE_WRAPS = {
-  talk: ['{who} leans closer. "{clue}"', '"{clue}" {who} says it quietly, and does not say it again.'],
-  deliver: ['"Fair\'s fair," {who} says. "{clue}"', 'In return, {who} tells them what they came for. "{clue}"'],
+  talk: [
+    '{who} leans closer. "{clue}"',
+    '"{clue}" {who} says it quietly, and does not say it again.',
+    '{who} writes it on a napkin and slides it across: "{clue}"',
+    '"Listen," {who} says. "{clue}"',
+  ],
+  deliver: [
+    '"Fair\'s fair," {who} says. "{clue}"',
+    'In return, {who} tells them what they came for. "{clue}"',
+    '{who} keeps the bargain. "{clue}"',
+    'Before the crew leaves, {who} adds one thing: "{clue}"',
+  ],
   acquire: [
     'The trader talks while wrapping it up. "{clue}"',
     'There is a note folded inside the wrapping. It says: "{clue}"',
+    'The trader lowers their voice. "One more thing. {clue}"',
+    'Scratched into the side of the case is a message: "{clue}"',
   ],
   search: [
     'One entry in the ship\'s log was never erased: "{clue}"',
     'Taped under the captain\'s bunk is a message: "{clue}"',
+    'The ship\'s computer still holds one unsent message: "{clue}"',
+    'In the mess, someone has written on the wall: "{clue}"',
   ],
   scan: [
     'Under the static, a recorded voice repeats the same thing: "{clue}"',
     'Decoded, the signal is a single message: "{clue}"',
+    'Slowed down and cleaned up, the signal says: "{clue}"',
+    'Between the bursts there is a voice, tired and calm: "{clue}"',
   ],
   fight: [
     'The pilot\'s last words come over the open channel: "{clue}"',
     'In the debris, a black box is still recording. The last thing on it: "{clue}"',
+    'A datapad tumbles out of the wreckage, its screen still lit: "{clue}"',
+    'A survivor in an escape pod has only one thing to say: "{clue}"',
   ],
   board: [
     'In the captain\'s cabin there is a letter that was never sent: "{clue}"',
     'The prisoner they find in the hold has one thing to say: "{clue}"',
+    'The ship\'s log has one entry the crew never had time to wipe: "{clue}"',
+    'Stuck to a bulkhead on the bridge is a note: "{clue}"',
   ],
 };
 // Where a step leads: the thing it gives, told so that the next step can be found.
 const LEADS = {
-  person: ['Ask for {who} at {base} in {system}.', 'There is one more name: {who}, at {base} in {system}.'],
+  person: [
+    'Ask for {who} at {base} in {system}.',
+    'There is one more name: {who}, at {base} in {system}.',
+    '{who} at {base} in {system} knows more.',
+    'The next one to ask is {who}. Try {base}, in {system}.',
+    'Find {who}. {base} in {system}, most nights.',
+    'The name that keeps coming up is {who}, at {base} in {system}.',
+  ],
   shop: [
     '{base} in {system} has {item} for sale, but only for as long as this lasts.',
     'Someone is selling {item} at {base} in {system}. It will not be there long.',
+    'A trader at {base} in {system} has {item}, and has not yet worked out what it is worth.',
+    '{item} is for sale at {base} in {system}, for now.',
   ],
   wreck: [
     '{wreck} went down in {system}. What the crew wants is still aboard.',
     'The trail ends at a wreck: {wreck}, in {system}.',
+    'Whatever is left is aboard {wreck}, a wreck in {system}.',
+    '{wreck} never made it home. She lies in {system}, and nobody has been aboard since.',
+    'Salvagers in {system} talk about {wreck}, and about why none of them will go near her.',
   ],
   signal: [
     'Something is sending from {system}. Scan for it.',
     'Whatever this is, it is being broadcast from {system}.',
+    'There is a signal out in {system} that nobody can explain.',
+    'At the same time every shift, something in {system} starts sending.',
   ],
-  target: ['{targetLong} is out in {system}.', '{targetLong} was last seen in {system}.'],
-  item: ['The crew now has {carries}. {who} at {base} in {system} is waiting for it.'],
-  itemChoice: ['The crew now has {carries}, and more than one side wants it.'],
+  target: [
+    '{targetLong} is out in {system}.',
+    '{targetLong} was last seen in {system}.',
+    '{targetLong} has been seen in {system}, more than once.',
+    '{targetLong} is hiding in {system}, waiting for something.',
+    'Ships coming out of {system} all say the same: {targetLong} is there.',
+    '{targetLong} is lying low in {system}.',
+    'The trail ends in {system}. {targetLong} has not left it.',
+    'A dock crew in {system} swears that {targetLong} took on fuel there, and has not jumped out since.',
+    '{targetLong} has gone to ground in {system}, and the crew is not the only one looking.',
+  ],
+  item: [
+    'The crew now has {carries}. {who} at {base} in {system} is waiting for it.',
+    '{carries} is aboard. It goes to {who}, at {base} in {system}.',
+    'With {carries} in the hold, the crew sets course for {base} in {system}, where {who} is waiting.',
+    '{who} at {base} in {system} has been asking for {carries}, and now the crew has it.',
+    'Now {carries} has to reach {who}, at {base} in {system}.',
+  ],
+  itemChoice: [
+    'The crew now has {carries}, and more than one side wants it.',
+    '{carries} is in the hold now, and the word is already out.',
+    'Now the crew has {carries}, and everyone seems to know it.',
+    '{carries} is aboard, and it is not going to stay a secret.',
+  ],
   vault: [
     'The star map that opens the way to the end lies in the vault of {base} in {system}.',
     'Everything points to the vault of {base}, in {system}. The star map is there.',
+    'The star map is in the vault of {base} in {system}. The pirates there know it.',
   ],
 };
+// How the clue for a step without a mark ends: the crew is not told the system (R-1229).
+const UNNAMED = [
+  'Nobody will say which system.',
+  'Which system, nobody knows.',
+  'The name of the system is not on any record.',
+  'Where exactly, the crew will have to find out.',
+];
 // The task, as the log shows it.
 const GOALS = {
   talk: 'Talk to {who} at {base} in {system}.',
@@ -347,6 +538,9 @@ export const FALLBACKS = {
   choose: 'Either choice leads on to the end.',
   raid: 'The star map cannot be destroyed. If the crew loses, it is still in the vault for the next try.',
 };
+
+// Every list of lines, for the story checker (tools/storycheck.mjs), which measures how many of them come out.
+export const TEMPLATES = { OPENERS, TWIST_OPENERS, CLUE_WRAPS, LEADS, UNNAMED, GOALS, NAME_CLUES, SNUBBED, COOLED };
 
 const vary = (list, k) => list[k % list.length];
 // A ship to board with its owner, if it has one.
@@ -403,6 +597,14 @@ export function writeTexts(story, sectors) {
     if (kind === 'side') return fill(premise.culprits[truth.culprit].hint, common);
     return fill(vary(NAME_CLUES, story.seed), common);
   };
+  // The lines of a list are taken in turn, from a place the seed picks, so that no line comes twice in a story
+  // before every line of its list has come once (D-329).
+  const turns = new Map();
+  const take = (list) => {
+    const k = turns.has(list) ? turns.get(list) : story.seed;
+    turns.set(list, k + 1);
+    return list[k % list.length];
+  };
   const clueAt = placeClues(story);
   story.clues = Object.entries(clueAt).map(([i, kind]) => ({ index: Number(i), kind, text: clueText(kind) }));
   const contactVoice = VOICES.contact[cast.contact.voice];
@@ -427,7 +629,7 @@ export function writeTexts(story, sectors) {
     const n = story.steps[i + 1];
     return n ? (n.branches ? n.branches[branch] : n) : null;
   };
-  const lead = (token, n, k) => {
+  const lead = (token, n) => {
     if (n.hidden) {
       const where = riddle(n);
       const v = valuesOf(n);
@@ -439,10 +641,10 @@ export function writeTexts(story, sectors) {
         target: `${v.targetLong} was last seen in ${where}.`,
         item: `${v.who} is waiting for ${v.carries} at a base in ${where}.`,
       }[token];
-      return `${clue || `The trail goes on to ${where}.`} Nobody will say which system.`;
+      return `${clue || `The trail goes on to ${where}.`} ${take(UNNAMED)}`;
     }
     const list = token === 'item' && n.sort === 'choose' ? LEADS.itemChoice : LEADS[token];
-    return fill(vary(list, k), valuesOf(n));
+    return fill(take(list), valuesOf(n));
   };
   // The latest choice: the side that was left out of it is cool to the crew at its bases from then on.
   let lastChoice = null;
@@ -464,7 +666,6 @@ export function writeTexts(story, sectors) {
       values.sideA = side(st.sides[0]);
       values.sideB = side(st.sides[1]);
     }
-    const k = story.seed + i;
     const scene = [];
     const radio = [];
     const n = nextOf(i, branch);
@@ -474,8 +675,8 @@ export function writeTexts(story, sectors) {
       scene.push(`"${contactVoice.ask}"`);
     } else if (st.twist) {
       values.next = n ? n.owner || n.target || n.who || n.base || '' : '';
-      scene.push(fill(TWIST_OPENERS[st.twist], values));
-    } else scene.push(fill(vary(OPENERS[st.sort], k), values));
+      scene.push(fill(take(TWIST_OPENERS[st.twist]), values));
+    } else scene.push(fill(take(OPENERS[st.sort]), values));
     // Shown only if the crew did not give the item to the side that holds this base (R-1224).
     const holder = lastChoice && st.base ? sideOfBase(st.system, st.base) : null;
     st.cooled =
@@ -483,7 +684,7 @@ export function writeTexts(story, sectors) {
         ? {
             choice: lastChoice.index,
             side: holder,
-            text: fill(vary(COOLED, k), {
+            text: fill(take(COOLED), {
               ...values,
               side: side(holder),
               short: FACTIONS[holder].short,
@@ -491,7 +692,7 @@ export function writeTexts(story, sectors) {
             }),
           }
         : null;
-    if (clueAt[i]) scene.push(fill(vary(CLUE_WRAPS[st.sort], k), { ...values, clue: clueText(clueAt[i]) }));
+    if (clueAt[i]) scene.push(fill(take(CLUE_WRAPS[st.sort]), { ...values, clue: clueText(clueAt[i]) }));
     else {
       const line = colorFor(st.act);
       if (line) scene.push(fill(line, values));
@@ -511,19 +712,21 @@ export function writeTexts(story, sectors) {
           side: f,
           text:
             `Give it to ${side(f)}: +${story.standing.gain} with them, ` +
-            `-${story.standing.loss} with ${side(st.sides[1 - j])}. ${lead(st.gives[j], b, k)}`,
+            `-${story.standing.loss} with ${side(st.sides[1 - j])}. ${lead(st.gives[j], b)}`,
           radio: [
             ...(story.contactOut > i
               ? [{ from: cast.contact.name, text: `"${vary(mine ? contactVoice.good : contactVoice.bad, choices)}"` }]
               : []),
             {
               from: side(st.sides[1 - j]),
-              text: `"${fill(SNUBBED[(choices + (choices ? 1 : 0)) % SNUBBED.length], { side: side(st.sides[1 - j]) })}"`,
+              // The first choice has one of the first two lines, and the second the last line (D-329: the second
+              // line never came before).
+              text: `"${fill(SNUBBED[choices ? 2 : story.seed % 2], { side: side(st.sides[1 - j]) })}"`,
             },
           ],
         };
       });
-    } else if (n) scene.push(lead(st.gives, n, k));
+    } else if (n) scene.push(lead(st.gives, n));
     // The radio after the step.
     if (st.twist === 'betrayed' && st.isContact) radio.push({ from: cast.contact.name, text: contactVoice.betray });
     if (i === firstTwist && !villainSpoke) {

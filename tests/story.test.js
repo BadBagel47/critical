@@ -216,3 +216,98 @@ test('a system is named only by its whole name', () => {
   assert.ok(namesSystem('out in LOW WAKE, DELTA.', 'LOW WAKE'));
   assert.ok(!namesSystem('2 jumps from HOLLOW WAKE, GAMMA.', 'LOW WAKE'));
 });
+
+// ---------- found by the story checker (D-329, tools/storycheck.mjs) ----------
+const premisesOf = (seed, size) => {
+  const sectors = sectorsFor(seed, size);
+  return Object.keys(PREMISES).map((premise) => ({ story: createStory(sectors, seed, size, { premise }), sectors }));
+};
+const everyStep = (story) => story.steps.flatMap((st) => st.branches || [st]);
+
+test('D-329: two people of a story never share a first or a last name, and a pirate is nobody else under a byname', () => {
+  for (const size of SIZES)
+    for (const seed of SEEDS)
+      for (const { story } of premisesOf(seed, size)) {
+        const c = story.cast;
+        const people = new Set([c.contact.name, c.rival.name, c.villain.name, story.truth.name]);
+        for (const st of everyStep(story)) {
+          if (st.who) people.add(st.who);
+          if (st.owner) people.add(st.owner);
+          if (st.sort === 'fight' && st.target.includes("'")) people.add(st.target);
+        }
+        const parts = [...people].map((n) => n.replace(/ '[^']*'/, '').split(' '));
+        const given = parts.map((p) => p[0]);
+        const family = parts.map((p) => p.slice(1).join(' '));
+        assert.equal(new Set(given).size, given.length, `${size} ${seed} ${story.premise}: ${[...people]}`);
+        assert.equal(new Set(family).size, family.length, `${size} ${seed} ${story.premise}: ${[...people]}`);
+      }
+});
+
+test("D-329: the convoy's or the cruiser's name is never also a ship or a wreck of the story", () => {
+  for (const size of SIZES)
+    for (const seed of SEEDS)
+      for (const { story } of premisesOf(seed, size)) {
+        const ships = [story.cast.rival.ship, ...everyStep(story).flatMap((st) => [st.target, st.wreck])];
+        assert.ok(!ships.includes(`THE ${story.thing}`), `${size} ${seed} ${story.premise}: ${story.thing}`);
+      }
+});
+
+test('D-329: two different things in a story never have the same name', () => {
+  for (const seed of SEEDS)
+    for (const { story } of premisesOf(seed, 'long')) {
+      // Each step that gets a new item, by its index: both ways after a choice get the same one.
+      const made = new Map();
+      for (const st of everyStep(story))
+        if (st.item && (st.sort === 'acquire' || st.item !== st.carries)) made.set(st.index, st.item);
+      const names = [...made.values()];
+      assert.equal(new Set(names).size, names.length, `${seed} ${story.premise}: ${names}`);
+    }
+});
+
+test('D-329: a gang is never named with a word of a system on its map', () => {
+  for (const size of SIZES)
+    for (const seed of SEEDS)
+      for (const { story, sectors } of premisesOf(seed, size)) {
+        const words = new Set(sectors.flatMap((x) => [x.name, ...x.plan.map((p) => p[3])].join(' ').split(' ')));
+        for (const st of everyStep(story))
+          if (st.sort === 'fight' && /^THE /.test(st.target) && st.target !== story.cast.rival.ship)
+            assert.ok(!words.has(st.target.split(' ')[1]), `${size} ${seed}: ${st.target}`);
+      }
+});
+
+test('D-329: a step without a mark is only in a region where a bar can tell the way', () => {
+  for (const size of SIZES)
+    for (const seed of Array.from({ length: 120 }, (_, i) => i + 1)) {
+      const { story, sectors } = storyOf(seed, size);
+      const lay = regionLayout(sectors, size);
+      for (const st of story.steps.filter((x) => x.hidden))
+        assert.ok(
+          sectors.some(
+            (x) => !x.boss && lay.nameOf(x.id) === st.hidden.region && x.plan.some(([side]) => side !== 'pirate'),
+          ),
+          `${size} ${seed}: step ${st.index + 1} in ${st.hidden.region}`,
+        );
+    }
+});
+
+test('D-329: no sentence of a scene comes twice on one way through a story', () => {
+  for (const size of SIZES)
+    for (const seed of SEEDS)
+      for (const { story } of premisesOf(seed, size))
+        for (const path of pathsOf(story)) {
+          const said = path
+            .flatMap((st) => st.scene)
+            .flatMap((t) => t.split(/(?<=[.!?]"?)\s+(?=["A-Z])/))
+            .filter((t) => t.length > 12);
+          const twice = said.filter((t, k) => said.indexOf(t) !== k);
+          assert.deepEqual(twice, [], `${size} ${seed} ${story.premise}`);
+        }
+});
+
+test('D-329: every line that the side left out of a choice can say comes out in some story', () => {
+  const heard = new Set();
+  for (const seed of SEEDS)
+    for (const st of storyOf(seed, 'medium').story.steps)
+      for (const o of st.options || []) heard.add(o.radio[o.radio.length - 1].text.replace(/THE \w+/g, '{side}'));
+  assert.equal(heard.size, 3, [...heard].join(' / '));
+});
