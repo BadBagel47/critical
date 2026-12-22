@@ -399,7 +399,7 @@ test('R-043 R-049 R-044: the Captain picks the base to arrive at, a friendly one
   gatherForTesting(s);
   const by = (name) => thingsOf(s, 'station').find((st) => st.name === name);
   const near = (spot, st) => Math.abs(dist(spot.x, spot.y, st.x, st.y) - B.ARRIVE_GAP) < 1;
-  assert.ok(near(arrival(s), by('KESTREL YARD')), 'without a choice, by the friendly base');
+  assert.ok(near(arrival(s), by('BRAMBLE YARD')), 'without a choice, by the friendly base');
   assert.ok(near(arrival(s, 'DRIFTERS TEST DOCK'), by('DRIFTERS TEST DOCK')), 'or by the one picked');
   const open = arrival(s, 'open');
   assert.ok(

@@ -116,3 +116,15 @@ från andra spel (R-1082).
    (R-1082).
 8. **Kryssaren och signalen är fortfarande utkast**: tre skyldiga och två sätt var, mot fyra och tre för
    konvojen. _Förslag:_ skriv dem fullt ut som konvojen när storyn provspelas.
+
+## Efter genomgången (2026-12-22)
+
+Det som behövde beslut är byggt efter besked ST1–ST3:
+- B-362: replikerna vid andra valet påstår inte längre att det är "andra gången", och den lämnade sidans repliker behöver inget verb som ska stämma med Wardens och Drifters.
+- B-363: storyns logg visar de klara stegen som får plats, och SIDE MISSIONS ligger alltid inne i rutan. Kontrollen räknar inte längre loggen som för lång.
+- B-364: systemens ord innehåller inte PIER eller HAVEN, så ingen bas heter som ett system. Det ändrar nya kartor.
+- B-366: storyns skepp SPARROW och KESTREL heter nu LAPWING och BRAMBLE, och testvarvet BRAMBLE YARD (R-1082).
+- D-365: reservtexterna säger det spelet gör, och R-1214 är omskriven efter det.
+- D-367: kryssaren och signalen har nu fyra skyldiga och tre sätt var, som konvojen, och fem rader stämning per akt.
+
+En ny körning med 3 600 storys och 600 vägar i spelet hittade inget.

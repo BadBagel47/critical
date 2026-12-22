@@ -334,7 +334,7 @@ test('R-850 both kinds of slot can be bought, and both can be found as loot', ()
 // The crew's own base at the test start, with player 0 standing at its mainframe.
 function atOwnMainframe() {
   const s = yards();
-  const st = stationNamed(s, 'KESTREL YARD');
+  const st = stationNamed(s, 'BRAMBLE YARD');
   s.players[0].inside = st.id;
   st.interior = { avatars: [{ player: 0, x: 0, y: 0, role: 'captain' }], mainframe: { x: 0, y: 0 } };
   return { s, st };
@@ -380,7 +380,7 @@ function beatGroup(s) {
 }
 
 test('R-853 a bounty is paid at any station that trades with the crew, or is gone when three groups are beaten', () => {
-  for (const name of ['CHARTER TEST DOCK', 'FREE TEST POST', 'KESTREL YARD']) {
+  for (const name of ['CHARTER TEST DOCK', 'FREE TEST POST', 'BRAMBLE YARD']) {
     const s = yards();
     s.bounty = { amount: B.BOUNTY, beaten: 0, from: 'X' };
     dockAt(s, stationNamed(s, name));
@@ -798,9 +798,9 @@ test('R-1044 in test mode the pirate station stands further out, out of reach of
 test('R-1045 the gathering at the start is only in test mode, never in an ordinary game', () => {
   for (const seed of [1, 2, 3]) {
     const names = thingsOf(createState(seed), 'station').map((st) => st.name);
-    assert.ok(!names.some((n) => / TEST |KESTREL YARD/.test(n)), names.join());
+    assert.ok(!names.some((n) => / TEST |BRAMBLE YARD/.test(n)), names.join());
   }
-  assert.ok(thingsOf(createState(1, { test: true }), 'station').some((st) => st.name === 'KESTREL YARD'));
+  assert.ok(thingsOf(createState(1, { test: true }), 'station').some((st) => st.name === 'BRAMBLE YARD'));
 });
 
 test('R-1046 in test mode everything is on the map from the start', () => {

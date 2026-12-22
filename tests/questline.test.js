@@ -115,3 +115,37 @@ test("B-336: a choice in the story comes in with a player's input, so that it is
   assert.equal(s.story.picks[st.index], 1, 'the second side was chosen');
   assert.ok(!s.story.choosing);
 });
+
+test('R-1214: at a base closed to the crew docking is enough, and a target that gets away comes back where it was', () => {
+  const s = quiet(createState(7, { size: 'short' }));
+  let guard = 0;
+  while (currentStep(s).sort !== 'talk' && guard++ < 40) doStep(s);
+  let st = currentStep(s);
+  if (s.sector !== st.system) {
+    arrive(s, st.system);
+    quiet(s);
+  }
+  const base = thingsOf(s, 'station').find((x) => x.name === st.base);
+  base.closed = true;
+  s.ship.docked = base.id;
+  const at = s.story.at;
+  tick(s);
+  assert.equal(s.story.at, at + 1, 'the talk is done at a closed base');
+  guard = 0;
+  while (!['fight', 'board'].includes(currentStep(s).sort) && guard++ < 40) doStep(s);
+  st = currentStep(s);
+  assert.ok(st && ['fight', 'board'].includes(st.sort), 'the story has a target to fight');
+  if (s.sector !== st.system) {
+    arrive(s, st.system);
+    quiet(s);
+  }
+  s.ship.docked = null;
+  tick(s);
+  const v = s.vessels.find((x) => x.story === st.index);
+  const spot = spotOf(s, st);
+  s.vessels = s.vessels.filter((x) => x !== v); // it got away
+  tick(s);
+  const back = s.vessels.find((x) => x.story === st.index);
+  assert.ok(back && back !== v, 'it turns up again');
+  assert.ok(Math.hypot(back.x - spot.x, back.y - spot.y) < 60, 'where it was');
+});

@@ -163,14 +163,17 @@ test('R-1224: after a choice, a base of the side left out is cool to the crew, o
   assert.ok(found > 0);
 });
 
-test('the tester can pick the premise, and the convoy is written in full', () => {
+test('D-367: the tester can pick the premise, and every premise is written in full', () => {
   const sectors = sectorsFor(4, 'medium');
   for (const premise of Object.keys(PREMISES)) {
     const story = createStory(sectors, 4, 'medium', { premise });
     assert.equal(story.premise, premise);
     assert.deepEqual(checkStory(story, sectors), []);
   }
-  assert.ok(PREMISES.convoy.full);
+  for (const p of Object.values(PREMISES)) {
+    assert.ok(p.full, p.name);
+    assert.ok(Object.keys(p.culprits).length >= 4 && Object.keys(p.methods).length >= 3, p.name);
+  }
 });
 
 test('R-1227, R-1235: the map has four regions, five on the large map, about as large as each other, and the sanctuary in none', () => {

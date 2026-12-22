@@ -40,9 +40,10 @@ export function drawStoryLog(ctx, font, state, view) {
   font.draw(ctx, 'L OR CLICK  CLOSE', BOX.x + BOX.w - 14, BOX.y + 14, COL.dim, { align: 'r' });
   const log = storyLog(state);
   let y = BOX.y + 40;
+  let limit = BOX.y + BOX.h - 14;
   const line = (text, color = COL.dim) => {
     for (const l of wrap(font, text, width)) {
-      if (y > BOX.y + BOX.h - 14) return;
+      if (y > limit) return;
       font.draw(ctx, l, left, y, color);
       y += 11;
     }
@@ -67,18 +68,34 @@ export function drawStoryLog(ctx, font, state, view) {
     if (log.step.hidden && !log.found) line(log.step.fallback, COL.faint);
   }
   y += 6;
+  // The side missions always have their room at the bottom: the clues and the steps done above them are as many as
+  // fit, the steps newest first and each whole or not at all (B-363).
+  let jobRows = 0;
+  drawJobLines(state, (text) => (jobRows += wrap(font, text, width).length));
+  const floor = BOX.y + BOX.h - 14 - 6 - 13 - jobRows * 11;
+  limit = floor - 11;
   if (log.clues.length) {
     font.draw(ctx, 'CLUES', left, y, COL.captain);
     y += 13;
     for (const c of log.clues) line('·  ' + c.text);
     y += 6;
   }
-  if (log.done.length) {
+  const done = [];
+  let at = y + 13;
+  for (const st of log.done.slice(-4).reverse()) {
+    const rows = wrap(font, '·  ' + (st.goalFound || st.goal), width).length;
+    if (at + rows * 11 > floor) break;
+    done.push(st);
+    at += rows * 11;
+  }
+  if (done.length) {
     font.draw(ctx, 'DONE', left, y, COL.captain);
     y += 13;
-    for (const st of log.done.slice(-4).reverse()) line('·  ' + (st.goalFound || st.goal), COL.faint);
+    for (const st of done) line('·  ' + (st.goalFound || st.goal), COL.faint);
     y += 6;
   }
+  y = Math.min(y, floor + 6);
+  limit = BOX.y + BOX.h - 14;
   font.draw(ctx, 'SIDE MISSIONS', left, y, COL.captain);
   y += 13;
   drawJobLines(state, line);

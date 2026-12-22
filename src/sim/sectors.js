@@ -167,7 +167,7 @@ export function gatherForTesting(s) {
   const onward = currentSector(s).links.filter((l) => l !== 0);
   // side, shipyard, where (degrees from straight ahead, and how far), name
   const stations = [
-    ['crew', true, 0, 470, 'KESTREL YARD'],
+    ['crew', true, 0, 470, 'BRAMBLE YARD'],
     [null, false, 60, 950, 'FREE TEST POST'],
     ['charter', true, 120, 950, 'CHARTER TEST DOCK'],
     ['wardens', true, 180, 950, 'WARDENS TEST DOCK'],

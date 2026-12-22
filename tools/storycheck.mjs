@@ -201,11 +201,8 @@ function logBottom(path, k, story) {
     for (const c of clues) line('·  ' + c.text);
     y += 6;
   }
-  if (done.length) {
-    y += 13;
-    for (const d of done.slice(-4)) line('·  ' + (d.goalFound || d.goal));
-    y += 6;
-  }
+  // The steps done are shown as many as fit above the side missions (B-363), so only what comes before them can
+  // push the side missions out.
   // The side missions' heading and one line under it.
   return y + 13;
 }
