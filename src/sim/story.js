@@ -222,6 +222,15 @@ const GIVEN = [
   'ZED',
   'ODO',
   'RHEA',
+  'ABEL',
+  'BETTE',
+  'DIMA',
+  'ESME',
+  'FARID',
+  'GRETA',
+  'HUGO',
+  'INES',
+  'NELL',
 ];
 const FAMILY = [
   'VOSS',
@@ -242,6 +251,18 @@ const FAMILY = [
   'DALE',
   'FARROW',
   'NYE',
+  'PELL',
+  'RENNICK',
+  'OSEI',
+  'HARROW',
+  'KOVAC',
+  'CALDER',
+  'TEMBO',
+  'ACOSTA',
+  'DUVAL',
+  'NAKATA',
+  'ORTEGA',
+  'VARGA',
 ];
 const TRADES = [
   'A DOCK CHIEF',
@@ -256,6 +277,14 @@ const TRADES = [
   'A DESERTER',
   'A MECHANIC',
   'A PREACHER',
+  'A RIGGER',
+  'A FUEL BROKER',
+  'A NAVIGATOR',
+  'A SCRAP DEALER',
+  'A COOK',
+  'A TUG PILOT',
+  'A RADIO OPERATOR',
+  'A GAMBLER',
 ];
 const EPITHETS = [
   'THE KNIFE',
@@ -268,11 +297,18 @@ const EPITHETS = [
   'GLASSJAW',
   'THE QUIET',
   'LUCKY',
+  'THE SAINT',
+  'THE WIDOW',
+  'SMILER',
+  'THE DEACON',
+  'HALFMOON',
 ];
-const GANG_WORDS = ['RUST', 'HOLLOW', 'ASH', 'GLASS', 'NINE', 'TALLOW', 'GRIN'];
-const GANG_KINDS = ['GANG', 'PACK', 'CREW', 'KNIVES'];
+// No word that systems are named with (world.js), so that a gang is not taken for a place.
+const GANG_WORDS = ['RUST', 'NINE', 'TALLOW', 'GRIN', 'CINDER', 'JACKAL', 'VELVET', 'CHALK', 'BONE', 'WIRE', 'LOCUST'];
+const GANG_KINDS = ['GANG', 'PACK', 'CREW', 'KNIVES', 'HOUNDS', 'MOB'];
+// Not MERIDIAN, which is a wreck of the side missions (jobs.js).
 const SHIP_NAMES = [
-  'MERIDIAN',
+  'PLOUGHSHARE',
   'LANTERN',
   'OXBOW',
   'SPARROW',
@@ -286,6 +322,13 @@ const SHIP_NAMES = [
   'CANDLE',
   'ORISON',
   'BARLEY',
+  'MARIGOLD',
+  'BRAMBLE',
+  'MAYFLY',
+  'PERSEVERANCE',
+  'SMALL MERCY',
+  'THISTLEDOWN',
+  'SECOND CHANCE',
 ];
 const SIGNALS = [
   'A FAINT DISTRESS BEACON',
@@ -293,7 +336,13 @@ const SIGNALS = [
   'A REPEATING BURST OF NUMBERS',
   'A VOICE READING NAMES',
   'A TRANSPONDER THAT SHOULD BE DEAD',
+  'A SLOW PULSE ON THE DISTRESS BAND',
+  'A LOOPED DOCKING REQUEST',
+  "A SHIP'S BELL RUNG OVER THE RADIO",
+  'A HUM THAT RISES AND FALLS',
 ];
+// The lists names are made from, for the story checker (tools/storycheck.mjs).
+export const NAME_POOLS = { GIVEN, FAMILY, TRADES, EPITHETS, GANG_WORDS, GANG_KINDS, SHIP_NAMES, SIGNALS };
 const pick = (s, list) => corePick(() => rand(s), list);
 function shuffle(s, list) {
   const out = [...list];
@@ -367,29 +416,50 @@ function placeStep(s, world, sort, progress, from, usedSystems, region = null) {
 
 // ---------- the story ----------
 // A new name that the story has not used.
+// `key` is what makes two names the same: a pirate is the person without the byname, and the convoy or cruiser
+// CANDLE the ship THE CANDLE.
 function namer(s) {
   const taken = new Set();
   const bynames = new Set();
-  const fresh = (make) => {
+  // The first and last names given out: a new person gets ones that nobody in the story has yet, while there are
+  // any, so that two people are not mixed up (D-329).
+  const given = new Set();
+  const family = new Set();
+  const fresh = (make, key = (n) => n) => {
     let n = make();
-    for (let k = 0; k < 40 && taken.has(n); k++) n = make();
-    taken.add(n);
+    for (let k = 0; k < 40 && taken.has(key(n)); k++) n = make();
+    taken.add(key(n));
     return n;
   };
+  const unused = (list, used) => {
+    const free = list.filter((x) => !used.has(x));
+    return free.length ? free : list;
+  };
+  const someone = (byname) => {
+    const g = pick(s, unused(GIVEN, given));
+    const f = pick(s, unused(FAMILY, family));
+    given.add(g);
+    family.add(f);
+    return byname ? `${g} '${byname}' ${f}` : `${g} ${f}`;
+  };
+  const plain = (n) => n.replace(/ '[^']*'/, '');
   return {
-    person: () => fresh(() => `${pick(s, GIVEN)} ${pick(s, FAMILY)}`),
+    person: () => fresh(() => someone(null), plain),
     // A pirate's byname is never used twice in a story, so that two pirates are not mixed up.
     pirate: () => {
-      const free = EPITHETS.filter((e) => !bynames.has(e));
-      const byname = pick(s, free.length ? free : EPITHETS);
+      const byname = pick(s, unused(EPITHETS, bynames));
       bynames.add(byname);
-      return fresh(() => `${pick(s, GIVEN)} '${byname}' ${pick(s, FAMILY)}`);
+      return fresh(() => someone(byname), plain);
     },
     gang: () => fresh(() => `THE ${pick(s, GANG_WORDS)} ${pick(s, GANG_KINDS)}`),
     ship: () => fresh(() => `THE ${pick(s, SHIP_NAMES)}`),
     signal: () => fresh(() => pick(s, SIGNALS)),
     item: (premise) => fresh(() => pick(s, PREMISES[premise].items)),
-    word: () => fresh(() => pick(s, SHIP_NAMES)),
+    word: () =>
+      fresh(
+        () => pick(s, SHIP_NAMES),
+        (n) => `THE ${n}`,
+      ),
   };
 }
 
@@ -550,8 +620,18 @@ export function createStory(sectors, seed, size = 'short', options = {}) {
   // The step or steps right before, and the system the clue counts from: after a choice, where the choice was.
   const beforeOf = (i) => (steps[i - 1].branches ? steps[i - 1].branches : [steps[i - 1]]);
   const fromOf = (i) => (steps[i - 1].branches ? steps[i - 2].system : steps[i - 1].system);
+  // Only where a bar in the step's region can tell the way: a region with a base that is not the pirates' (D-329).
+  const askable = new Set(
+    sectors.filter((x) => !x.boss && x.plan.some(([side]) => side !== PIRATE)).map((x) => world.region.of(x.id)),
+  );
   const canHide = steps.filter(
-    (st, i) => i >= 2 && !st.branches && st.sort !== 'choose' && st.sort !== 'raid' && steps[i - 1].sort !== 'choose',
+    (st, i) =>
+      i >= 2 &&
+      !st.branches &&
+      st.sort !== 'choose' &&
+      st.sort !== 'raid' &&
+      steps[i - 1].sort !== 'choose' &&
+      askable.has(world.region.of(st.system)),
   );
   // First steps that are not next to each other; if that is not enough, any that are left.
   for (const loose of [false, true])
