@@ -195,6 +195,7 @@ Testbyggen sedan 2026-11-20 (användaren, DV1–DV3, projektregel i AGENTS.md):
 
 ## Decisions
 
+- Röster (2026-12-22, RD1, D-325): alla röster är rena, utan radioljud; spelet lägger själv på radioljudet när någon talar över radion.
 - Besked 2026-12-22: KO1 en knapp som visar det som passar för det närmaste skeppet eller stationen, och en mindre knapp med det näst bästa (F-082); VF1 och VF2 enligt rekommendation (F-087, F-119); LJ1 ljuden som i dag (F-049); VE1 lite mer skakning och blixtar, med ett val i menyn som stänger av dem (F-124); DP2 munnen rör sig (F-301); EK1 förslaget om ekonomin skrivs om först (D-104); SV1 nivåerna efter ekonomin (F-050); HA1 egen flik i butiken och priskarta (F-068); HA2 samma lastrum som malmen. VÄ1 och VÄ2 avvaktar.
 - Texter på skärmen (2026-12-22, D-321, F-323): användaren tar bort TX1, TX2, TX3, TX8, TX9, TX13, TX18, TX22, TX23 och rutan ENEMY ALARM i rymden och vid bordning (TX34, TX35). Det ändrar MD2 (antalet fiender i sikte visas inte i sensorremsan, R-1265) och MD1 (fiendelarmet när fienderna är här står inte längre överst, R-1263). Övriga TX behålls tills vidare.
 - Anomalier (2026-12-12, AN1, AN2, F-053): först tre sorter, ett fält där man flyger och skjuter långsammare, strålning som skadar skölden och moln som stör sensorerna; de syns på stjärnkartan när man har varit i systemet eller har systemradar.
