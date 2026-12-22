@@ -392,7 +392,9 @@ function drawArrows(ctx, font, state, cam) {
   }
   const raided = state.raid ? state.raid.station : null;
   // The distress call first, so that its words win a place at the edge over the others.
-  const known = raided ? [...state.known].sort((a, b) => Number(b.id === raided) - Number(a.id === raided)) : state.known;
+  const known = raided
+    ? [...state.known].sort((a, b) => Number(b.id === raided) - Number(a.id === raided))
+    : state.known;
   for (const k of known) {
     const look = THING_LOOK[k.kind];
     if (!look || !look.arrow) continue;

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createState } from '../src/sim/state.js';
-import { step } from '../src/sim/step.js';
+import { step, stepPlayers } from '../src/sim/step.js';
 import { arrive } from '../src/sim/sectors.js';
 import { thingsOf } from '../src/sim/things.js';
 import { currentStep, storyMark, chooseStory, spotOf, storyLog } from '../src/sim/questline.js';
@@ -99,4 +99,19 @@ test('R-1226 R-1229: a step without a mark is not marked until its system is fou
   arrive(s, st.system);
   tick(s);
   assert.equal(storyMark(s), st.system, 'found by coming to it');
+});
+
+test("B-336: a choice in the story comes in with a player's input, so that it is the same for the whole crew", () => {
+  const s = quiet(createState(7, { size: 'short' }));
+  let guard = 0;
+  while (currentStep(s).sort !== 'choose' && guard++ < 40) doStep(s);
+  const st = currentStep(s);
+  arrive(s, st.system);
+  quiet(s);
+  s.ship.docked = thingsOf(s, 'station').find((x) => x.name === st.base).id;
+  tick(s);
+  assert.ok(s.story.choosing);
+  stepPlayers(s, { 0: { story: 1 } }, DT);
+  assert.equal(s.story.picks[st.index], 1, 'the second side was chosen');
+  assert.ok(!s.story.choosing);
 });

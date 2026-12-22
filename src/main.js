@@ -29,7 +29,6 @@ import { createState } from './sim/state.js';
 import { tryBoard } from './sim/boarding.js';
 import { step, stepPlayers } from './sim/step.js';
 import { summon } from './sim/testing.js';
-import { chooseStory } from './sim/questline.js';
 import { findThing, thingsOf } from './sim/things.js';
 import { holderOf, playerById } from './sim/players.js';
 import { resetEffects, updateEffects, updateInside } from './render/effects.js';
@@ -118,6 +117,10 @@ function play(state) {
   game.loss = null;
   const cam = { x: state.ship.x, y: state.ship.y };
   Object.assign(view, { started: true, panel: null, toasts: [], wonSeen: state.won, cam });
+  // Nothing of the game before is carried over: who the player was in a room, the story cards seen, the log, the
+  // course and the messages (B-335). Online, the room sets the player again after this.
+  Object.assign(view, { playerId: 0, storySeen: null, log: false, course: null, starPick: null, touchLock: null });
+  Object.assign(view, { messages: [], comms: undefined });
   resetEffects(view.fx);
   keys.endFrame();
 }
@@ -291,7 +294,6 @@ game.actions = {
   // The game saves itself every time the ship docks.
   autosave: () => save(AUTO),
   // The crew picks who gets the item at a choice in the story (questline.js).
-  storyChoice: (k) => chooseStory(game.state, k),
   // In a test game: call in pirates, a raid or traffic, and say what came.
   summon(what) {
     const came = summon(game.state, what);

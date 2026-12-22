@@ -61,6 +61,8 @@ export function createView(input) {
     log: false,
     storySeen: null,
     storyButtons: [],
+    // A choice in the story made on the card, sent with the next input (B-336).
+    storyPick: null,
     wonSeen: false,
     engRow: 0,
     // The Engineer's own screen is folded away from the start, so that they see space like the others.
@@ -402,7 +404,12 @@ function jobsInput(game, out) {
   if (pick >= 0) out.jobs = [{ take: rows[pick].job.id }];
 }
 // The stores, opened with I anywhere on board (R-1171). What is there is seen, but nothing is bought here.
+// E leaves it like any panel (R-1239), which is also what CLOSE on a touch screen and B on a pad send (B-337).
 function storesInput(game, out) {
+  if (game.keys.hit('KeyE')) {
+    game.view.panel = null;
+    return;
+  }
   onBoard(game, out);
   workShop(game, null, out);
 }
@@ -699,6 +706,10 @@ export function playerInput(game) {
   // A click or a tap on the pause goes on, the same as P (B-313).
   else if (state.paused && !state.over && keys.mouse.clicked) out.pause = true;
   if (state.paused || state.over) return out;
+  // A choice in the story goes into the steps like anything else the player does, so that it is the same for the
+  // whole crew online (B-336).
+  if (game.view.storyPick === 0 || game.view.storyPick === 1) out.story = game.view.storyPick;
+  game.view.storyPick = null;
   game.me = playerById(state, game.view.playerId);
   const screen = SCREENS[mode];
   if (screen.input) screen.input(game, out);
@@ -744,7 +755,7 @@ function storyKeys(game) {
     const k = keys.hit('Digit1') ? 0 : keys.hit('Digit2') ? 1 : click ? Number(click.name.slice(6)) : null;
     keys.pressed.delete('Digit1');
     keys.pressed.delete('Digit2');
-    if (k !== null) game.actions.storyChoice(k);
+    if (k !== null) view.storyPick = k;
     return;
   }
   if (keys.hit('Enter', 'NumpadEnter', 'Space') || clicked) {
