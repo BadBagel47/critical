@@ -6,8 +6,9 @@
 import { COL } from '../config.js';
 import { rect, label } from './draw.js';
 import { wrap } from './story.js';
+import { COMMS, placesNow } from './zones.js';
 
-export const COMMS = { x: 8, y: 56, w: 172, h: 136 };
+export { COMMS };
 // Seconds without news before the panel folds by itself.
 export const COMMS_QUIET = 8;
 export const COMMS_KEY = 'KeyU';
@@ -33,12 +34,13 @@ export function commsIsOpen(view, time) {
 // Where the panel is this frame: the whole panel when open, the tab when folded, or nothing before any news.
 export function commsRect(view, time, font = measure) {
   measure = font;
+  const at = placesNow().comms;
   if (commsIsOpen(view, time)) {
-    const h = Math.min(COMMS.h, panelHeight(view));
-    return { x: COMMS.x, y: COMMS.y, w: COMMS.w, h };
+    const h = Math.min(at.h, panelHeight(view));
+    return { x: at.x, y: at.y, w: at.w, h };
   }
   if (!newest(view)) return null;
-  return { x: COMMS.x, y: COMMS.y, w: 96, h: 14 };
+  return { x: at.x, y: at.y, w: 96, h: 14 };
 }
 
 // Fold or open it by hand.
@@ -60,7 +62,7 @@ function panelHeight(view) {
   let h = 22;
   for (const e of entries(view)) {
     const add = e.lines.length * ROW + 5;
-    if (h + add > COMMS.h - 4) break;
+    if (h + add > placesNow().comms.h - 4) break;
     h += add;
   }
   return h + 4;

@@ -155,20 +155,36 @@ ICON.panel = [
   '..#######..',
 ];
 
-const KEY_NAME = { KeyE: 'E', KeyF: 'F', KeyQ: 'Q', KeyC: 'C', KeyV: 'V', KeyB: 'B', KeyM: 'M', KeyJ: 'J', KeyI: 'I' };
+// What a key is called on its button: the letter of it. Every action's key is a letter, so that none is left out: one
+// without a name here stopped the whole game as its button was drawn (D-330).
+export const keyName = (code) => code.replace(/^Key/, '');
 // How the player is playing right now: 'touch', 'pad' or 'keys'.
 const styleOf = (keys) => (keys.touch ? 'touch' : keys.pad.used ? 'pad' : 'keys');
 // Where the lowest button ends: above the HUD in space and inside, and at the bottom edge beside a panel.
-const FLOOR = { lock: 354, shop: 354, jobs: 354, stores: 354, map: 358, stars: 358 };
+// The Captain and the Gunner have the state of their own parts of the ship in that corner, which the buttons lie above
+// (D-330).
+const FLOOR = {
+  captain: 306,
+  gunner: 317,
+  lock: 354,
+  shop: 354,
+  jobs: 354,
+  stores: 354,
+  radar: 354,
+  map: 358,
+  stars: 358,
+};
 // The Engineer's own screen has its free corner lower down than the view of space has.
 const floorOf = (game, mode) => (mode === 'engineer' && game.view.engOpen ? 354 : FLOOR[mode] || 322);
 
 // The buttons as boxes, the main one first. Each is { name, x, y, w, h, action }.
 export function actionButtons(game, mode) {
-  const actions = actionsOf(game, mode);
+  const style = styleOf(game.keys);
+  // The buttons at the edge of a touch screen (touch.js) already close a panel and turn to the Engineer's own screen
+  // and back. A second one here lay over what the panel is worked with, such as SELL in the shop (D-330).
+  const actions = actionsOf(game, mode).filter((a) => style !== 'touch' || !['back', 'panel'].includes(a.name));
   if (!actions.length) return [];
   const font = game.assets.font;
-  const style = styleOf(game.keys);
   const list = [...actions].sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0));
   if (style === 'touch') {
     // Round buttons where the right thumb rests: the main one in the corner, the other one beside it.
@@ -357,7 +373,7 @@ export function drawActions(ctx, game, mode, layout) {
     if (style === 'touch') drawTouchButton(ctx, font, b, over);
     else if (style === 'pad') {
       const button = padButtonFor(layout, b.action.code);
-      drawKeyButton(ctx, font, b, over, button || KEY_NAME[b.action.code], !!button);
-    } else drawKeyButton(ctx, font, b, over, KEY_NAME[b.action.code], false);
+      drawKeyButton(ctx, font, b, over, button || keyName(b.action.code), !!button);
+    } else drawKeyButton(ctx, font, b, over, keyName(b.action.code), false);
   }
 }

@@ -93,8 +93,11 @@ export function mainframeRows(state, st, av, armed) {
     { action: 'fix', part: 'hull' },
     'MEND THE HULL',
   );
+  // With all the guns a station can have, the rows are closer together, so that the last ends above the foot (D-330).
+  const step = Math.min(20, Math.floor((PH - 32 - 82) / Math.max(1, st.guns.length)));
+  const more = { h: Math.min(16, step - 1) };
   st.guns.forEach((g, i) => {
-    const y = PY + 82 + i * 20;
+    const y = PY + 82 + i * step;
     if (g.off && g.hp >= gunHpMax(st)) {
       row(
         'on.' + i,
@@ -106,6 +109,7 @@ export function mainframeRows(state, st, av, armed) {
         true,
         { action: 'switchOn', gun: i },
         'THE GUN IS MENDED. SWITCH IT ON',
+        more,
       );
       return;
     }
@@ -129,6 +133,7 @@ export function mainframeRows(state, st, av, armed) {
       need > 0 && !fixing(i),
       { action: 'fix', part: i },
       'MEND THIS GUN',
+      more,
     );
   });
   DEFENSES.forEach((what, i) => {
@@ -227,10 +232,10 @@ export function drawMainframe(ctx, font, state, st, av, armed, mouse) {
     font.draw(ctx, 'REPAIRS', PX + 12, PY + 50, COL.dim);
     font.draw(ctx, 'DEFENCE', PX + PW - 12 - COL_W, PY + 50, COL.dim);
     const sx = PX + PW - 12 - COL_W;
-    font.draw(ctx, `SHIELD  ${Math.ceil(st.shield)} / ${stationShieldMax(st)}`, sx, PY + 132, COL.text);
-    bar(ctx, sx, PY + 142, COL_W, st.shield / stationShieldMax(st), COL.ion[2]);
+    font.draw(ctx, `SHIELD  ${Math.ceil(st.shield)} / ${stationShieldMax(st)}`, sx, PY + 146, COL.text);
+    bar(ctx, sx, PY + 156, COL_W, st.shield / stationShieldMax(st), COL.ion[2]);
     const siege = state.siege && state.siege.station === st.id;
-    if (siege) font.draw(ctx, 'UNDER ATTACK', sx, PY + 156, COL.ember[2]);
+    if (siege) font.draw(ctx, 'UNDER ATTACK', sx, PY + 170, COL.ember[2]);
   }
   let hover = null;
   for (const r of mainframeRows(state, st, av, armed)) {
@@ -252,7 +257,7 @@ export function drawMainframe(ctx, font, state, st, av, armed, mouse) {
   rect(ctx, PX + 12, PY + PH - 28, PW - 24, 1, COL.line);
   font.draw(
     ctx,
-    (hover && hover.desc) || 'CLICK WHAT YOU WANT TO DO  ·  F CLOSES',
+    (hover && hover.desc) || 'CLICK WHAT YOU WANT TO DO  ·  E CLOSES',
     PX + 12,
     PY + PH - 18,
     hover ? COL.text : COL.dim,

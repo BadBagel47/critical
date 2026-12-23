@@ -12,11 +12,13 @@ import { RISK_NAMES } from '../sim/siege.js';
 import { has, hullMax, shieldMax, dockShieldMax, fuelMax, jumpCharge, fuelMarks, dartsMax } from '../sim/upgrades.js';
 import { dist } from '../sim/util.js';
 import { rect, label, bar } from './draw.js';
+import { placesNow } from './zones.js';
 import { drawMiniMap } from './map.js';
 import { drawEngineerStrip } from './engineer.js';
 import { RISK } from './looks.js';
 import { drawTargets, drawCourse, drawMarks, surgeLine, targetsRect } from './instruments.js';
 import { shownPurse, ROLE_NAME } from '../sim/purses.js';
+import { wrap } from './story.js';
 
 const fmtTime = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 // Colours for the status lines at the top: calm, a warning, an alarm, good news.
@@ -29,9 +31,10 @@ const ALARM = { color: COL.ember[2], border: COL.ember[0] };
 // What a post's tab says after its name (F-296, OL9): every tab names its holder, the own too, once there is a
 // crew; a post nobody holds says FREE, or AUTO when the ship's computer runs it (R-815, R-822); a post taken for a
 // while, while its owner is aboard or gone, names both.
-export function tabText(state, post, me) {
+// `cut` is how many letters of a name there is room for.
+export function tabText(state, post, me, cut = 8) {
   const crew = state.players.length > 1;
-  const short = (name) => name.slice(0, 8);
+  const short = (name) => name.slice(0, cut);
   const holder = holderOf(state, post);
   const owner = state.players.find((p) => p.own === post && p !== holder);
   const auto = !holder && computerOn(state, post);
@@ -45,10 +48,22 @@ export function tabText(state, post, me) {
 // Where the post tabs lie at the top left, each as { post, x, y, w, h, text, mine, auto }. A tap on one on a touch
 // screen takes that post (F-090).
 export function tabRects(state, view, font) {
+  // With every post taken for someone else the names are cut shorter, so that the last tab ends before the purse
+  // (D-330).
+  const room = state.test ? 440 : 500;
+  let tabs = [];
+  for (const cut of [8, 6, 4, 3]) {
+    tabs = tabsWith(state, view, font, cut);
+    const last = tabs[tabs.length - 1];
+    if (last.x + last.w <= room) break;
+  }
+  return tabs;
+}
+function tabsWith(state, view, font, cut) {
   const me = playerById(state, view.playerId);
   let x = 8;
   return POSTS.map((post, i) => {
-    const { who, auto } = tabText(state, post, me);
+    const { who, auto } = tabText(state, post, me, cut);
     const text = `${i + 1}  ${post.toUpperCase()}${who ? '  ' + who : ''}`;
     const w = font.width(text) + 8;
     const r = { post, x, y: 8, w, h: 14, text, mine: me.post === post, auto };
@@ -116,11 +131,19 @@ export function drawBars(ctx, font, state, x = 8, y = 314) {
   }
 }
 
-export function drawToasts(ctx, font, view, time, y = 44, x = VIEW_W / 2) {
+// The latest messages, on the maps and the panels: with their middle at `x`, no wider than `w`, from `y` down. A long
+// one goes on to a second line, and they start higher up where they would reach below the screen (D-330).
+export function drawToasts(ctx, font, view, time, y = 44, x = VIEW_W / 2, w = VIEW_W - 16) {
   view.toasts = view.toasts.filter((t) => t.until > time);
-  view.toasts.slice(-3).forEach((t, i) => {
-    label(ctx, font, x, y + i * 16, t.text, { anchor: 'c', fg: t.color || COL.text, border: COL.line });
-  });
+  const list = view.toasts.slice(-3).map((t) => ({ t, lines: wrap(font, t.text, w - 8) }));
+  const tall = list.reduce((sum, { lines }) => sum + 6 + lines.length * 10, 0);
+  let at = Math.max(4, Math.min(y, VIEW_H - tall));
+  for (const { t, lines } of list) {
+    const wide = Math.max(...lines.map((l) => font.width(l))) + 8;
+    rect(ctx, Math.round(x - wide / 2), at, wide, 4 + lines.length * 10, COL.panel, COL.line);
+    lines.forEach((l, i) => font.draw(ctx, l, x, at + 4 + i * 10, t.color || COL.text, { align: 'c' }));
+    at += 6 + lines.length * 10;
+  }
 }
 
 // What a post depends on: the system whose power the Engineer sets, and the parts of the ship that run it.
@@ -189,6 +212,27 @@ function dockedLine(state, me) {
   }
   if (me.tele > 0) return { text: `DOCKED AT ${what}  ·  TELEPORTER CHARGING  ${Math.ceil(me.tele)} S`, ...CALM };
   return { text: `DOCKED AT ${what}  ·  THE LOCK IS OPEN`, ...CALM };
+}
+
+// Where the lines at the top lie, for lines of these widths: in the middle, moved aside where the post tabs (which end
+// at `left`) or the purse (which begins at `right`) would be under them, and a row further down where there is no room
+// between those (D-330). `course` is whether the Captain's course lies under the tabs.
+export function statusPlaces(widths, left, right, course = false) {
+  const side = course ? placesNow().course.x + 172 : 8;
+  // Each row: from where to where there is room. The mini map is beside the third, and the comms panel the fourth.
+  const rows = [
+    [left + 4, right - 4],
+    [side, VIEW_W - 8],
+    [side, VIEW_W - 78],
+    [placesNow().comms.x + 176, VIEW_W - 78],
+  ];
+  let row = 0;
+  return widths.map((w) => {
+    while (row < rows.length - 1 && w > rows[row][1] - rows[row][0]) row++;
+    const [from, to] = rows[row];
+    const x = Math.round(Math.max(from, Math.min(to - w, VIEW_W / 2 - w / 2)));
+    return { x, y: 8 + 16 * row++ };
+  });
 }
 
 // The lines at the top centre (D-187, MD1, MD5): danger first, which nothing else can push away, then the state of
@@ -270,7 +314,7 @@ export function statusKeepOut(state, font, post = null) {
   const lines = sensorLines(state).slice(0, 4);
   const wide = Math.max(0, ...lines.map((l) => font.width(l.text)));
   const out = [{ x: VIEW_W - 74, y: 40, w: 74, h: 70 }];
-  if (lines.length) out.push({ x: VIEW_W - 12 - wide, y: 118, w: wide + 12, h: lines.length * 12 + 6 });
+  if (lines.length) out.push({ x: placesNow().sensors - 4 - wide, y: 118, w: wide + 12, h: lines.length * 12 + 6 });
   const targets = post === 'gunner' && targetsRect(state, targetsTop(state));
   if (targets) out.push(targets);
   return out;
@@ -278,7 +322,7 @@ export function statusKeepOut(state, font, post = null) {
 function drawSensors(ctx, font, state) {
   sensorLines(state)
     .slice(0, 4)
-    .forEach((l, i) => font.draw(ctx, l.text, VIEW_W - 8, 124 + i * 12, l.color, { align: 'r' }));
+    .forEach((l, i) => font.draw(ctx, l.text, placesNow().sensors, 124 + i * 12, l.color, { align: 'r' }));
 }
 
 function drawCaptainPanel(ctx, font, state) {
@@ -339,7 +383,7 @@ function drawGunnerPanel(ctx, font, state, view) {
     bar(ctx, x + 4, 337, 60, ship.charge, full ? COL.ion[3] : COL.ion[1], 7);
     font.draw(ctx, full ? 'RELEASE' : 'HOLD', x + 70, 338, full ? COL.ion[3] : COL.dim);
   }
-  if (offline) label(ctx, font, x + 4, 333, 'WEAPONS OFFLINE  ·  NO POWER', { fg: ALARM.color, border: ALARM.border });
+  let above = 146;
   // The Gunner sends the Darts out and calls them home (R-1187). Darts cannot leave the bay while docked.
   if (has(ship, 'bay')) {
     const out = ship.dartsOut;
@@ -351,7 +395,14 @@ function drawGunnerPanel(ctx, font, state, view) {
     const text = out
       ? `DARTS OUT  ${state.darts.length} OF ${max}  ·  R RECALL${next}`
       : `DARTS  ${ship.dartStock} OF ${max}  ·  ${launch}${next}`;
-    label(ctx, font, 150, 314, text, { fg: out ? COL.ion[2] : COL.text, border: out ? COL.ion[0] : COL.line });
+    above = label(ctx, font, 150, 314, text, { fg: out ? COL.ion[2] : COL.text, border: out ? COL.ion[0] : COL.line });
+  }
+  if (offline) {
+    // Beside the weapons, or over them where many weapons leave no room before the state of the weapon system (D-330).
+    const text = 'WEAPONS OFFLINE  ·  NO POWER';
+    const beside = x + 12 + font.width(text) < 520;
+    const look = { fg: ALARM.color, border: ALARM.border };
+    label(ctx, font, beside ? x + 4 : above + 4, beside ? 333 : 314, text, look);
   }
   const keys =
     weapons.length > 1 ? 'MOUSE AIM  ·  CLICK FIRE  ·  Q OR WHEEL WEAPON' : 'MOUSE AIM  ·  CLICK OR SPACE TO FIRE';
@@ -363,18 +414,20 @@ function drawGunnerPanel(ctx, font, state, view) {
 
 export function drawHud(ctx, state, view, assets, dock) {
   const { font } = assets;
+  const ship = state.ship;
   const me = playerById(state, view.playerId);
-  drawTabs(ctx, font, state, view);
+  const tabsEnd = drawTabs(ctx, font, state, view) - 4;
   const purse = shownPurse(state, me);
   const credits = (state.test ? 'TEST MODE   ' : '') + `${ROLE_NAME[purse.role]}  ${purse.credits} CR`;
   label(ctx, font, VIEW_W - 8, 8, credits, { anchor: 'r', fg: COL.ochre[2] });
   // The system, the kills and the clock are not shown while playing (TX1, D-321): the system is on the map and in
   // the message on arrival, and the kills and the time when the game ends.
-  statusLines(state, me, dock)
-    .slice(0, 2)
-    .forEach((l, i) =>
-      label(ctx, font, VIEW_W / 2, 8 + i * 16, l.text, { anchor: 'c', fg: l.color, border: l.border }),
-    );
+  const lines = statusLines(state, me, dock).slice(0, 2);
+  const course = me.post === 'captain' && state.known.some((k) => k.id === view.course);
+  const wide = lines.map((l) => font.width(l.text) + 8);
+  statusPlaces(wide, tabsEnd, VIEW_W - 16 - font.width(credits), course).forEach(({ x, y }, i) =>
+    label(ctx, font, x, y, lines[i].text, { fg: lines[i].color, border: lines[i].border }),
+  );
   drawBars(ctx, font, state);
   drawMarks(ctx, font, state, view.cam, me.post);
   if (me.post === 'captain') {
@@ -392,7 +445,8 @@ export function drawHud(ctx, state, view, assets, dock) {
   if (me.post && computerAllowed(state, me.post)) {
     const on = computerOn(state, me.post);
     const text = `K  SHIP'S COMPUTER ${on ? 'ON  ·  RUNS THIS POST WHEN YOU LEAVE' : 'OFF'}`;
-    font.draw(ctx, text, 8, 298, on ? COL.ion[2] : COL.faint);
+    // Above the ore in the hold, when there is some.
+    font.draw(ctx, text, 8, ship.ore > 0 ? 291 : 298, on ? COL.ion[2] : COL.faint);
   }
   drawMiniMap(ctx, state, VIEW_W - 70, 44);
   drawSensors(ctx, font, state);

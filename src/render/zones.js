@@ -11,6 +11,23 @@ import { VIEW_W } from '../config.js';
 // The play area: below the rows at the top and above the panels at the bottom.
 export const PLAY = { x: 8, y: 44, w: VIEW_W - 16, h: 238 };
 
+// Where the panels at the edges lie. On a touch screen the round buttons (touch.js) stand along the left and the right
+// edge and in a row under the post tabs, so there the panels lie beside them and not under them (D-330).
+//   comms    the comms panel at its biggest       scan     the left edge of the box for a Warden scan
+//   course   the corner of the Captain's course   sensors  where the lines of the sensor strip end
+const WITH_KEYS = { comms: { x: 8, y: 56, w: 172, h: 136 }, scan: 8, course: { x: 8, y: 26 }, sensors: VIEW_W - 8 };
+const WITH_TOUCH = {
+  comms: { x: 46, y: 74, w: 172, h: 122 },
+  scan: 46,
+  course: { x: 146, y: 26 },
+  sensors: VIEW_W - 44,
+};
+let places = WITH_KEYS;
+export const placesNow = () => places;
+// Set each frame by screens.js, before anything is worked out or drawn.
+export const setTouchPlaces = (touch) => (places = touch ? WITH_TOUCH : WITH_KEYS);
+export const COMMS = WITH_KEYS.comms;
+
 // What lies over the play area this frame, as rectangles. Set once a frame by screens.js before anything is drawn.
 let keepOut = [];
 // The words already put at the edge this frame, so that two never lie on each other.
@@ -25,7 +42,26 @@ export function claim(x, y, w, h) {
   taken.push({ x, y, w, h });
   return true;
 }
+// The middle, across, for words that would lie under one of those: beside it instead, on the side that faces the middle
+// of the screen (D-330).
+export function besidePanels(x, y, w, h) {
+  let at = x;
+  for (const r of keepOut) {
+    if (at - w / 2 >= r.x + r.w || at + w / 2 <= r.x || y >= r.y + r.h || y + h <= r.y) continue;
+    at = r.x + r.w / 2 < VIEW_W / 2 ? r.x + r.w + w / 2 + 4 : r.x - w / 2 - 4;
+  }
+  return at;
+}
 export const keptOut = () => keepOut;
+// The nearest free place for words that have to be shown, where they were meant to be or straight above or below, and
+// claims it. With nothing free near by they stay where they were meant to be (D-330). Answers the y.
+export function claimNear(x, y, w, h) {
+  for (const step of [0, -1, 1, -2, 2]) {
+    const at = y + step * (h + 2);
+    if (at >= PLAY.y && at + h <= PLAY.y + PLAY.h && claim(x, at, w, h)) return at;
+  }
+  return y;
+}
 
 const inside = (r, x, y, pad = 0) => x > r.x - pad && x < r.x + r.w + pad && y > r.y - pad && y < r.y + r.h + pad;
 
@@ -33,6 +69,24 @@ const inside = (r, x, y, pad = 0) => x > r.x - pad && x < r.x + r.w + pad && y >
 export function covered(x, y, w, h) {
   if (x < PLAY.x || x + w > PLAY.x + PLAY.w || y < PLAY.y || y + h > PLAY.y + PLAY.h) return true;
   return keepOut.some((r) => x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + h > r.y);
+}
+
+// Inside a place: the lines at the top lie above the first of these, and the boarder's health and weapons or the
+// visitor's keys below the second.
+const INSIDE = { top: 40, bottom: 318 };
+// A name inside a place, with its middle at `x`, where the place's own numbers lie on the screen as `ctx` says. It is
+// left out where something on the screen lies over it, as the names of the rooms are (R-1297, D-330).
+export function placeName(ctx, font, text, x, y, color) {
+  const w = font.width(text) + 4;
+  if (ctx.getTransform) {
+    const t = ctx.getTransform();
+    const k = ctx.canvas.width / VIEW_W;
+    const sx = (t.e + (x - w / 2) * t.a) / k;
+    const sy = (t.f + (y - 2) * t.d) / k;
+    if (sy < INSIDE.top || sy + 10 > INSIDE.bottom) return;
+    if (keepOut.some((r) => sx < r.x + r.w && sx + w > r.x && sy < r.y + r.h && sy + 10 > r.y)) return;
+  }
+  font.draw(ctx, text, x, y, color, { align: 'c' });
 }
 
 // Where to put a mark for something off the play area that lies at screen point (sx, sy): on the edge of the play

@@ -1,5 +1,5 @@
 // The space view: world, ships, shots and effects. Used by the Captain and Gunner posts.
-import { edgeSpot, inSight, claim, PLAY } from './zones.js';
+import { edgeSpot, inSight, claim, besidePanels, PLAY } from './zones.js';
 import { VIEW_W, VIEW_H, ZOOM, COL } from '../config.js';
 import { B, SHIP_GEOM, WING_MOUNTS } from '../sim/balance.js';
 import { SHIPS, BASE } from '../sim/kinds.js';
@@ -373,8 +373,9 @@ function edgeMarker(ctx, font, cam, x, y, color, text) {
   if (!text) return;
   // The words beside the arrow, on the side toward the middle, never on it.
   const w = font.width(text);
-  const tx = Math.max(PLAY.x + w / 2, Math.min(PLAY.x + PLAY.w - w / 2, ex - Math.cos(a) * (w / 2 + 10)));
+  const wanted = Math.max(PLAY.x + w / 2, Math.min(PLAY.x + PLAY.w - w / 2, ex - Math.cos(a) * (w / 2 + 10)));
   const ty = Math.max(PLAY.y + 2, Math.min(PLAY.y + PLAY.h - 8, ey - Math.sin(a) * 12 - 3));
+  const tx = besidePanels(wanted, ty, w, 6);
   // Where the words would lie on words already put at the edge, only the arrow is drawn.
   if (claim(tx - w / 2 - 2, ty - 2, w + 4, 10)) font.draw(ctx, text, tx, ty, color, { align: 'c' });
 }

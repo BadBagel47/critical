@@ -4,6 +4,7 @@ import { COL, VIEW_H, VIEW_W } from '../config.js';
 import { TILE, tileAt } from '../sim/boarding.js';
 import { FACTIONS } from '../sim/sides.js';
 import { rect } from './draw.js';
+import { placeName } from './zones.js';
 import { DECK_NAMES } from '../sim/base.js';
 import { likeOf } from '../sim/furnish.js';
 import { glow } from './inside-things.js';
@@ -373,9 +374,7 @@ export function drawLinks(ctx, font, it) {
         for (let i = -10; i < 12; i += 5) ctx.fillRect(p.x - 6, p.y + i, 12, 1);
       }
       const where = DECK_NAMES[l.decks[up ? 1 : 0]];
-      font.draw(ctx, `${LINK_NAME[l.kind]}  ${up ? 'UP' : 'DOWN'} TO ${where}`, p.x, p.y - 28, COL.ion[2], {
-        align: 'c',
-      });
+      placeName(ctx, font, `${LINK_NAME[l.kind]}  ${up ? 'UP' : 'DOWN'} TO ${where}`, p.x, p.y - 28, COL.ion[2]);
     });
   }
 }

@@ -21,7 +21,7 @@ const TEXT = {
   pipes: {
     title: 'BYPASS THE DOCKING LOCK',
     hint: 'CLICK A TILE TO TURN IT',
-    fail: 'A FAILED BYPASS COSTS REACTOR TIME  ·  THE THIRD BLOWS THE WRECK',
+    fail: 'A FAILED BYPASS COSTS REACTOR TIME, THE THIRD BLOWS IT UP',
   },
   code: {
     title: 'ENTER THE STATION CODE',

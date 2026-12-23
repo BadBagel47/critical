@@ -14,10 +14,10 @@ import { createEffects, drawFlash } from './render/effects.js';
 import { drawSpace, drawStars } from './render/space.js';
 import { drawHud, drawOverlay, drawHelp, drawToasts, tabRects, statusKeepOut } from './render/hud.js';
 import { drawComms, commsRect, toggleComms, COMMS_KEY } from './render/comms.js';
-import { setKeepOut } from './render/zones.js';
+import { setKeepOut, setTouchPlaces } from './render/zones.js';
 import { nextCourse } from './render/instruments.js';
 import { drawRadar, radarPlace, radarPoint } from './render/radar.js';
-import { drawBoarding, insideOrigin } from './render/boarding.js';
+import { drawBoarding, insideOrigin, deckBox } from './render/boarding.js';
 import { drawBreakin, breakinAction, breakinButtons } from './render/breakin.js';
 import { drawMap, mapPoint, chartClick, mapButtons } from './render/map.js';
 import { drawStarMap, starClick, starButtons } from './render/stars.js';
@@ -111,6 +111,7 @@ export function mainframeAt(game) {
 }
 // Work out the mode and forget a panel that no longer applies.
 export function settle(game) {
+  setTouchPlaces(!!(game.keys && game.keys.touch));
   const mode = modeOf(game);
   if (game.view.panel !== mode) game.view.panel = null;
   if (mode !== 'mainframe') game.view.mfArm = false;
@@ -541,7 +542,7 @@ function drawMainframeScreen(game) {
 const docked = (game) => findDock(game.state, game.state.ship.docked);
 
 // pad: which gamepad layout applies (see input.js). cursor: the left stick moves a pointer.
-// toasts: where messages go so that they do not cover what the player is working with, as [y, x].
+// toasts: where messages go so that they do not cover what the player is working with, as [y, x, how wide at most].
 // buttons: what can be clicked, as a list of { name, x, y, w, h }, for the modes that are worked with clicks.
 export const SCREENS = {
   title: { pad: 'menu', draw: drawTitleScreen, buttons: menuButtons },
@@ -553,7 +554,8 @@ export const SCREENS = {
     cursor: true,
     input: engineerInput,
     draw: drawOnBoard,
-    toasts: [44],
+    // On the Engineer's own screen, beside the panel with the power and the box with a station's lock.
+    toasts: [44, 295, 284],
     buttons: (game) => [
       ...(game.view.engOpen ? engineerButtons(game.state) : []),
       ...(hackTarget(game.state) ? [hackBox()] : []),
@@ -565,14 +567,14 @@ export const SCREENS = {
     cursor: true,
     input: radarInput,
     draw: (game) => drawRadar(game.ctx, game.state, game.view, game.assets),
-    toasts: [296, 180],
+    toasts: [296, 180, 336],
   },
   map: {
     pad: 'map',
     cursor: true,
     input: mapInput,
     draw: (game) => drawMap(game.ctx, game.state, game.view, game.assets),
-    toasts: [296, 180],
+    toasts: [296, 180, 336],
     buttons: (game) => mapButtons(game.state),
   },
   stars: {
@@ -580,7 +582,7 @@ export const SCREENS = {
     cursor: true,
     input: starsInput,
     draw: (game) => drawStarMap(game.ctx, game.state, game.view, game.assets),
-    toasts: [296, 180],
+    toasts: [296, 180, 336],
     buttons: (game) => starButtons(game.state, game.view),
   },
   stores: {
@@ -592,7 +594,7 @@ export const SCREENS = {
       game.view.shop.mode = 'stores';
       drawShop(game.ctx, game.assets.font, game.state, null, game.view.shop, game.keys.mouse, game.view.playerId);
     },
-    toasts: [232, 217],
+    toasts: [232, 217, 378],
     buttons: (game) => shopButtons(game.state, null, game.view.shop, game.view.playerId),
   },
   lock: {
@@ -608,7 +610,7 @@ export const SCREENS = {
     cursor: true,
     input: shopInput,
     draw: drawShopScreen,
-    toasts: [232, 217],
+    toasts: [232, 217, 378],
     buttons: (game) => shopButtons(game.state, docked(game), game.view.shop, game.view.playerId),
   },
   jobs: {
@@ -885,6 +887,14 @@ function drawPointer(ctx, mouse) {
   ctx.fillRect(x - 4, y, 9, 1);
 }
 
+// Where the small plan lies while inside a place, with the name of the floor under it (inside-hud.js).
+function planKeepOut(game) {
+  const it = findDock(game.state, game.me.inside).interior;
+  const av = it.avatars.find((a) => a.player === game.me.id);
+  const w = deckBox(it, av || it.entry).w;
+  return { x: VIEW_W - 16 - w, y: 40, w: w + 16, h: it.h + 24 };
+}
+
 // Draw the current mode, and on top of it what does not depend on the mode: messages, pause, help and the end.
 export function drawScreen(game, mode, t) {
   const { ctx, state, view, keys } = game;
@@ -893,13 +903,18 @@ export function drawScreen(game, mode, t) {
   game.me = playerById(state, view.playerId);
   // What lies over the play area this frame, for the arrows at the edge and the names of the rooms (D-321).
   const comms = commsShown(game, mode) ? commsRect(view, state.time, font) : null;
-  const status = !comms
+  const status = !commsShown(game, mode)
     ? []
     : mode === 'away'
-      ? [{ x: VIEW_W - 112, y: 40, w: 112, h: 112 }]
+      ? [planKeepOut(game)]
       : statusKeepOut(state, font, game.me && game.me.post);
   const scan = scanRect(state);
-  setKeepOut([...(comms ? [comms] : []), ...status, ...(scan ? [scan] : [])]);
+  // The buttons lie over the play area as well (D-330).
+  const buttons = (PLAYING.has(mode) ? actionButtons(game, mode) : []).map(({ x, y, w, h }) => ({ x, y, w, h }));
+  if (keys.touch && keys.touchLayer && PLAYING.has(mode))
+    for (const b of keys.touchLayer.layout.buttons)
+      buttons.push({ x: b.x - b.r, y: b.y - b.r, w: b.r * 2, h: b.r * 2 + 11 });
+  setKeepOut([...(comms ? [comms] : []), ...status, ...(scan ? [scan] : []), ...buttons]);
   screen.draw(game, t);
   if (mode === 'title') {
     if (view.help) drawHelp(ctx, font, 126);
