@@ -1073,6 +1073,9 @@ await page.evaluate(() => window.localStorage.clear());
     'R after losing the ship loads the last save',
   );
   // A save file can be written and read back.
+  // The browser starts to answer for the file picker when someone first listens for it, which takes a moment. Listening
+  // from here on, it is ready when the key is pressed.
+  p.on('filechooser', () => {});
   await press('KeyO', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown');
   const [download] = await Promise.all([p.waitForEvent('download'), p.keyboard.press('Enter')]);
   const file = await download.path();

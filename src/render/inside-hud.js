@@ -221,7 +221,9 @@ export function drawBoarderHud(ctx, font, state, view, player, place, me, origin
   }
   if (it.blackout > 0) {
     const look = { anchor: 'c', fg: COL.ion[2], border: COL.ion[0] };
-    label(ctx, font, VIEW_W / 2 + 60, 40, `CAMERAS AND TURRETS OFF  ·  ${Math.ceil(it.blackout)} S`, look);
+    // Under the line of a call for help, when there is one.
+    const y = it.call || (it.pressure && it.pressure.relief) ? 56 : 40;
+    label(ctx, font, VIEW_W / 2 + 60, y, `CAMERAS AND TURRETS OFF  ·  ${Math.ceil(it.blackout)} S`, look);
   }
   if (at && at.type === 'door' && it.cutting) {
     const look = { anchor: 'c', fg: COL.ochre[2], border: COL.ochre[0] };

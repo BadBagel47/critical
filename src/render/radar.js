@@ -74,13 +74,38 @@ export function drawRadar(ctx, state, view, assets) {
       ctx.fillRect(f.x + tx * f.k, f.y + ty * f.k, f.k, f.k);
     }
   const onShown = (p) => p.x >= f.part.x0 * TILE && p.x < (f.part.x0 + f.part.w) * TILE;
-  it.rooms.forEach((r, i) => {
-    if (!onShown(r.mid)) return;
-    const p = at(r.mid);
-    font.draw(ctx, roomName(i), p.x, p.y - 3, GREEN[2], { align: 'c' });
-    // What the room is for, under its letter, where there is room for it.
-    if (it.uses && it.uses[i] && f.k >= 3) font.draw(ctx, it.uses[i], p.x, p.y + 5, GREEN[1], { align: 'c' });
+  // No name lies on another (D-330): the crew's are drawn last and have their places kept, a room's letter moves a
+  // little to one that is free, and what the room is for is left out where there is no room for it.
+  const taken = it.avatars.filter(onShown).map((a) => {
+    const w = font.width(playerById(state, a.player).name);
+    const p = at(a);
+    return { x: p.x - w / 2, y: p.y - 12, w, h: 6 };
   });
+  const free = (text, x, y) => {
+    const w = font.width(text);
+    const r = { x: x - w / 2, y, w, h: 6 };
+    if (taken.some((t) => r.x < t.x + t.w + 2 && r.x + r.w + 2 > t.x && r.y < t.y + t.h && r.y + r.h > t.y))
+      return false;
+    taken.push(r);
+    return true;
+  };
+  const rooms = it.rooms.map((r, i) => ({ i, p: at(r.mid) })).filter(({ i }) => onShown(it.rooms[i].mid));
+  for (const r of rooms) {
+    const spots = [
+      [0, -3],
+      [0, -10],
+      [0, 4],
+      [-12, -3],
+      [12, -3],
+    ];
+    const spot = spots.find(([dx, dy]) => free(roomName(r.i), r.p.x + dx, r.p.y + dy)) || spots[0];
+    r.p = { x: r.p.x + spot[0], y: r.p.y + spot[1] };
+    font.draw(ctx, roomName(r.i), r.p.x, r.p.y, GREEN[2], { align: 'c' });
+  }
+  for (const { i, p } of rooms) {
+    const use = it.uses && f.k >= 3 && it.uses[i];
+    if (use && free(use, p.x, p.y + 8)) font.draw(ctx, use, p.x, p.y + 8, GREEN[1], { align: 'c' });
+  }
   const dot = (p, r, color) => {
     ctx.fillStyle = color;
     ctx.beginPath();

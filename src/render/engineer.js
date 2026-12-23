@@ -237,7 +237,8 @@ export function drawEngineer(ctx, state, view, assets) {
       : ship.power.repair === 0
         ? 'REPAIR CREW  ·  NO POWER'
         : 'REPAIR CREW  ·  IDLE, PATCHING HULL';
-  font.draw(ctx, crewText, 8, 306, working || crew.moving ? COL.ochre[2] : COL.dim);
+  // The ore in the hold, when there is some, lies above the bars.
+  font.draw(ctx, crewText, 8, ship.ore > 0 ? 291 : 306, working || crew.moving ? COL.ochre[2] : COL.dim);
   // Power panel.
   rect(ctx, PANEL_X, 0, VIEW_W - PANEL_X, VIEW_H, COL.panel);
   rect(ctx, PANEL_X, 0, 1, VIEW_H, COL.line);
@@ -263,7 +264,7 @@ export function drawEngineer(ctx, state, view, assets) {
   font.draw(ctx, 'TOOLS', PANEL_X + 12, 244, COL.text);
   rect(ctx, PANEL_X + 12, 256, VIEW_W - PANEL_X - 24, 1, COL.line);
   drawTools(ctx, font, state, PANEL_X + 12, 266, VIEW_W - PANEL_X - 24);
-  font.draw(ctx, 'M  OPEN THE MAP TO SEND PROBES', PANEL_X + 12, 316, COL.faint);
+  font.draw(ctx, 'M  OPEN THE MAP TO SEND PROBES', PANEL_X + 12, 307, COL.faint);
   const surge = surgeNote(state);
   font.draw(ctx, surge.text, PANEL_X + 12, 230, surge.color);
   drawTabs(ctx, font, state, view);
@@ -354,7 +355,11 @@ export function drawEngineerStrip(ctx, font, state, view) {
   });
   const hurt = ship.nodes.filter((n) => nodeStatus(n.hp) !== 'ok');
   const worst = hurt.some((n) => nodeStatus(n.hp) === 'critical');
-  const text = hurt.length ? 'DAMAGED  ·  ' + hurt.map((n) => n.name).join(', ') : 'ALL SYSTEMS OK';
+  const text = !hurt.length
+    ? 'ALL SYSTEMS OK'
+    : hurt.length === ship.nodes.length
+      ? 'ALL SYSTEMS DAMAGED'
+      : 'DAMAGED  ·  ' + hurt.map((n) => n.name).join(', ');
   font.draw(ctx, text, 156, 343, hurt.length ? (worst ? COL.ember[2] : COL.ochre[2]) : COL.faint);
   // Beside it: the overcharge while it charges or cools. The keys are in the help on H (TX13, D-321).
   const surge = surgeNote(state);

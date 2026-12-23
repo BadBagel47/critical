@@ -69,13 +69,14 @@ const COLUMNS = {
     ],
     right: [btn('KeyG', 'GRENADE'), btn('KeyR', 'SWAP'), btn('KeyT', 'TURRET')],
   }),
-  // The panels are worked with taps; one button closes them.
+  // The panels are worked with taps; one button closes them. `y` is where the first button is. The shop and the stores
+  // reach the edge of the screen, and there it lies under their list (D-330).
   map: () => ({ left: [btn('KeyM', 'CLOSE')], right: [] }),
   stars: () => ({ left: [btn('KeyJ', 'CLOSE')], right: [] }),
   radar: () => ({ left: [btn('KeyE', 'CLOSE')], right: [] }),
   lock: () => ({ left: [btn('KeyE', 'CLOSE')], right: [] }),
-  shop: () => ({ left: [btn('KeyE', 'CLOSE')], right: [] }),
-  stores: () => ({ left: [btn('KeyE', 'CLOSE')], right: [] }),
+  shop: () => ({ left: [btn('KeyE', 'CLOSE')], right: [], y: 264 }),
+  stores: () => ({ left: [btn('KeyE', 'CLOSE')], right: [], y: 264 }),
   jobs: () => ({ left: [btn('KeyE', 'CLOSE')], right: [] }),
   mainframe: () => ({ left: [btn('KeyE', 'CLOSE')], right: [] }),
 };
@@ -94,6 +95,10 @@ const TOP_BUTTONS = {
 // { code, word, hold, x, y, r } with x, y its middle.
 export function touchLayout(mode, on, opt = touchOptions()) {
   const cols = COLUMNS[mode] ? COLUMNS[mode](on) : { left: [], right: [] };
+  // Under the row at the top, and with five buttons still above the bars at the bottom.
+  const leftFrom = cols.y || (TOP_BUTTONS[mode] ? 88 : 104);
+  // Inside a place the small plan stands in the corner over the buttons.
+  const rightFrom = mode === 'away' ? 150 : 120;
   const r = 15;
   // Room under each button for its word.
   const step = 44;
@@ -106,7 +111,7 @@ export function touchLayout(mode, on, opt = touchOptions()) {
     right: mode === 'away' || (mode === 'gunner' && opt.aim === 'B') || (mode === 'captain' && on.gunnerFree),
     // How the Gunner aims when it is not with the stick: 'drag' on space, or 'lock' on a target by a tap.
     aim: mode === 'gunner' && opt.aim === 'A' ? 'drag' : mode === 'gunner' && opt.aim === 'C' ? 'lock' : null,
-    buttons: [...top, ...place(cols.left, 24, 104), ...place(cols.right, VIEW_W - 24, 120)],
+    buttons: [...top, ...place(cols.left, 24, leftFrom), ...place(cols.right, VIEW_W - 24, rightFrom)],
   };
 }
 

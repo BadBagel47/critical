@@ -1,5 +1,5 @@
 // What each post has that the others do not: the Gunner's list of targets and the Captain's course.
-import { edgeSpot } from './zones.js';
+import { edgeSpot, claimNear, placesNow } from './zones.js';
 import { VIEW_W, VIEW_H, ZOOM, COL } from '../config.js';
 import { B } from '../sim/balance.js';
 import { SHIPS } from '../sim/kinds.js';
@@ -53,6 +53,13 @@ export function drawTargets(ctx, font, state, cam, top = 122) {
   if (p.x > 0 && p.x < VIEW_W && p.y > 0 && p.y < VIEW_H) brackets(ctx, p.x, p.y, 12, COL.ember[2], 5);
 }
 
+// A label at the edge of the play area, moved a little where it would lie on the words of an arrow there.
+function edgeLabel(ctx, font, at, text, color) {
+  const w = font.width(text) + 8;
+  const y = claimNear(at.x - w / 2, at.y - 7, w, 14);
+  label(ctx, font, at.x, y, text, { anchor: 'c', fg: color, border: color });
+}
+
 // ---------- the Captain: a course ----------
 // What a course can be set for: everything the map knows of, the nearest first.
 const places = (state) =>
@@ -82,11 +89,12 @@ export function drawCourse(ctx, font, state, view, cam) {
   const off = angleDiff(headingTo(k.x - ship.x, k.y - ship.y), ship.heading);
   const deg = Math.round((Math.abs(off) * 180) / Math.PI);
   const turn = deg < 6 ? 'AHEAD' : (off > 0 ? 'RIGHT ' : 'LEFT ') + deg;
-  rect(ctx, 8, 26, 168, 26, COL.panel, COL.captain);
-  font.draw(ctx, 'COURSE', 12, 30, COL.dim);
-  font.draw(ctx, name, 54, 30, COL.white);
-  font.draw(ctx, `${metres(far)}  ·  ${eta}  ·  ${turn}`, 12, 41, deg < 6 ? COL.captain : COL.text);
-  font.draw(ctx, 'C', 172, 30, COL.faint, { align: 'r' });
+  const { x, y } = placesNow().course;
+  rect(ctx, x, y, 168, 26, COL.panel, COL.captain);
+  font.draw(ctx, 'COURSE', x + 4, y + 4, COL.dim);
+  font.draw(ctx, name, x + 46, y + 4, COL.white);
+  font.draw(ctx, `${metres(far)}  ·  ${eta}  ·  ${turn}`, x + 4, y + 15, deg < 6 ? COL.captain : COL.text);
+  font.draw(ctx, 'C', x + 164, y + 4, COL.faint, { align: 'r' });
   // In space it is picked out with brackets, or with a marker at the edge of the screen when it is far off.
   const p = onScreen(cam, k.x, k.y);
   if (p.x > 0 && p.x < VIEW_W && p.y > 24 && p.y < VIEW_H - 24) {
@@ -94,7 +102,7 @@ export function drawCourse(ctx, font, state, view, cam) {
     return;
   }
   const at = edgeSpot(p.x, p.y, { w: font.width(name) / 2 + 6, h: 9 });
-  label(ctx, font, at.x, at.y - 7, name, { anchor: 'c', fg: COL.captain, border: COL.captain });
+  edgeLabel(ctx, font, at, name, COL.captain);
 }
 
 // ---------- the speed boost and the marks ----------
@@ -115,7 +123,7 @@ export function surgeNote(state) {
   const s = state.ship.surge;
   if (s.left > 0) return { text: `BOOST  ${Math.ceil(s.left)} S`, color: COL.ion[3] };
   if (s.cool > 0) return { text: `BOOST COOLING  ${Math.ceil(s.cool)} S`, color: COL.dim };
-  if (!s.sys) return { text: 'Z  CHARGE THE BOOST FOR THE CAPTAIN', color: COL.faint };
+  if (!s.sys) return { text: 'Z  CHARGE BOOST FOR THE CAPTAIN', color: COL.faint };
   if (s.charge < 1) return { text: `BOOST CHARGING  ${Math.round(s.charge * 100)}%`, color: COL.ochre[2] };
   return { text: 'BOOST READY  ·  CAPTAIN PRESSES Z', color: COL.ion[3] };
 }
@@ -128,11 +136,12 @@ export function drawMarks(ctx, font, state, cam, post) {
     const p = onScreen(cam, v.x, v.y);
     if (p.x > 0 && p.x < VIEW_W && p.y > 24 && p.y < VIEW_H - 24) {
       brackets(ctx, p.x, p.y, 15, color, 5);
-      font.draw(ctx, text, p.x, p.y - 24, color, { align: 'c' });
+      const w = font.width(text) + 4;
+      font.draw(ctx, text, p.x, claimNear(p.x - w / 2, p.y - 26, w, 10) + 2, color, { align: 'c' });
       return;
     }
     const at = edgeSpot(p.x, p.y, { w: font.width(text) / 2 + 6, h: 9 });
-    label(ctx, font, at.x, at.y - 7, text, { anchor: 'c', fg: color, border: color });
+    edgeLabel(ctx, font, at, text, color);
   };
   const m = state.marks;
   if (m.gunner !== null) draw(m.gunner, COL.gunner, post === 'gunner' ? 'YOUR MARK' : "GUNNER'S MARK");

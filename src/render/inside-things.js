@@ -5,6 +5,7 @@ import { B } from '../sim/balance.js';
 import { TILE, cameraWay } from '../sim/boarding.js';
 import { rect, sprite } from './draw.js';
 import { flareLevel, litArea } from './light.js';
+import { placeName } from './zones.js';
 import { dist, forward } from '../sim/util.js';
 import { awake } from '../sim/guards.js';
 import { drawFigure } from './figures.js';
@@ -104,7 +105,7 @@ export function drawDesk(ctx, img, font, place, desk) {
   rect(ctx, desk.x - 14, desk.y - 1, 8, 4, color);
   rect(ctx, desk.x + 6, desk.y - 1, 3, 3, COL.acid[1]);
   sprite(ctx, img.boarder, desk.x, desk.y + (up ? -12 : 12), up ? Math.PI : 0);
-  font.draw(ctx, name, desk.x, desk.y + (up ? 10 : -16), color, { align: 'c' });
+  placeName(ctx, font, name, desk.x, desk.y + (up ? 10 : -16), color);
 }
 
 // The station's mainframe: a tall cabinet with a screen, red at an enemy and green at a station that is the
@@ -250,14 +251,13 @@ export function drawWatch(ctx, font, state, it, me) {
     if (!me || dist(me.x, me.y, d.x, d.y) > reach) continue;
     const lit = d.off || state.time % 1.4 < 0.9;
     rect(ctx, d.x - 2, d.y - 2, 4, 4, d.off ? COL.acid[2] : lit ? COL.ember[2] : COL.ember[0], COL.out);
-    if (!d.off) font.draw(ctx, 'ALARMED', d.x, d.y - 12, COL.ember[2], { align: 'c' });
+    // Above the sign with the name of the room.
+    if (!d.off) placeName(ctx, font, 'ALARMED', d.x, d.y - 23, COL.ember[2]);
   }
   // The reactor of a wreck, which the Engineer can steady.
   if (it.reactor && me && dist(me.x, me.y, it.reactor.x, it.reactor.y) < 70) {
     const text = it.reactor.steadied ? 'REACTOR  ·  STEADIED' : 'REACTOR';
-    font.draw(ctx, text, it.reactor.x, it.reactor.y - 16, it.reactor.steadied ? COL.acid[2] : COL.ochre[2], {
-      align: 'c',
-    });
+    placeName(ctx, font, text, it.reactor.x, it.reactor.y - 16, it.reactor.steadied ? COL.acid[2] : COL.ochre[2]);
   }
   // A Captain who stands at the vault door sees what is behind it, before anyone decides how to open it.
   if (me && me.role === 'captain' && !it.doorOpen && !it.trade) {
@@ -276,9 +276,7 @@ export function drawWatch(ctx, font, state, it, me) {
       ]
         .filter(([n]) => n)
         .map(([n, name]) => (n > 1 ? `${n} ${name}` : name));
-      font.draw(ctx, 'IN THE VAULT  ·  ' + parts.join('  ·  '), room.door.x, room.door.y - 22, COL.captain, {
-        align: 'c',
-      });
+      placeName(ctx, font, 'IN THE VAULT  ·  ' + parts.join('  ·  '), room.door.x, room.door.y - 33, COL.captain);
     }
   }
   // Over the player: how close the guards are to being sure.
@@ -330,7 +328,7 @@ export function drawStaffDoors(ctx, font, it) {
     const d = it.rooms[i].door;
     if (!d) continue;
     for (let k = -6; k < 6; k += 4) rect(ctx, d.x + k, d.y - 1, 2, 2, COL.ochre[2]);
-    font.draw(ctx, 'STAFF', d.x, d.y - 10, COL.ochre[2], { align: 'c' });
+    placeName(ctx, font, 'STAFF', d.x, d.y - 10, COL.ochre[2]);
   }
 }
 
@@ -350,8 +348,7 @@ export function drawConsoles(ctx, font, it, time, me) {
       ctx.fillStyle = COL.ochre[3];
       ctx.fillRect(b.x + ((time * 37) % 14) - 7, b.y - 9, 1, 1);
     }
-    if (near(b))
-      font.draw(ctx, b.out ? 'SWITCHGEAR  ·  OUT' : 'SWITCHGEAR', b.x, b.y - 20, COL.ochre[2], { align: 'c' });
+    if (near(b)) placeName(ctx, font, b.out ? 'SWITCHGEAR  ·  OUT' : 'SWITCHGEAR', b.x, b.y - 20, COL.ochre[2]);
   }
   const h = it.hangar;
   if (h) {
@@ -365,8 +362,7 @@ export function drawConsoles(ctx, font, it, time, me) {
       ctx.fillStyle = COL.out;
       ctx.fillRect(h.x - 10, h.y - 2, 20, 4);
     }
-    if (near(h))
-      font.draw(ctx, h.out ? 'DRONE HANGAR  ·  WRECKED' : 'DRONE HANGAR', h.x, h.y - 26, COL.ochre[2], { align: 'c' });
+    if (near(h)) placeName(ctx, font, h.out ? 'DRONE HANGAR  ·  WRECKED' : 'DRONE HANGAR', h.x, h.y - 26, COL.ochre[2]);
   }
   const c = it.comms;
   if (c) {
@@ -375,7 +371,7 @@ export function drawConsoles(ctx, font, it, time, me) {
     rect(ctx, c.x - 7, c.y - 4, 14, 5, calling && time % 1 < 0.5 ? COL.ember[2] : COL.acid[1]);
     if (near(c) || calling) {
       const text = calling ? 'COMMS  ·  CALLING FOR HELP' : 'COMMS';
-      font.draw(ctx, text, c.x, c.y - 18, calling ? COL.ember[2] : COL.acid[2], { align: 'c' });
+      placeName(ctx, font, text, c.x, c.y - 18, calling ? COL.ember[2] : COL.acid[2]);
     }
   }
 }

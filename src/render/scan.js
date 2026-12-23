@@ -7,18 +7,33 @@ import { playerById } from '../sim/players.js';
 import { scannerOf, wavesMeet } from '../sim/scan.js';
 import { B } from '../sim/balance.js';
 import { rect } from './draw.js';
-import { COMMS } from './comms.js';
+import { COMMS, placesNow } from './zones.js';
 
 // Under the comms panel at its biggest, so that the message the scan itself sends does not cover it (KG8, B-353).
-const BOX = { x: COMMS.x, y: COMMS.y + COMMS.h + 6, w: 160, h: 92 };
-export const scanRect = (state) => (state.scan ? BOX : null);
-const WAVE = { x: BOX.x + 6, y: BOX.y + 22, w: BOX.w - 12, h: 34 };
+// `x` follows where the panels lie (zones.js), and everything else in the box follows it.
+const BOX = {
+  get x() {
+    return placesNow().scan;
+  },
+  y: COMMS.y + COMMS.h + 6,
+  w: 160,
+  h: 92,
+};
+export const scanRect = (state) => (state.scan ? { x: BOX.x, y: BOX.y, w: BOX.w, h: BOX.h } : null);
+const WAVE = {
+  get x() {
+    return BOX.x + 6;
+  },
+  y: BOX.y + 22,
+  w: BOX.w - 12,
+  h: 34,
+};
 // The dials' arrows: which key each presses, and where it is.
 const ARROWS = [
-  { name: 'scan.a-', code: 'KeyF', x: BOX.x + 6, label: 'F' },
-  { name: 'scan.a+', code: 'KeyG', x: BOX.x + 40, label: 'G' },
-  { name: 'scan.b-', code: 'KeyV', x: BOX.x + 86, label: 'V' },
-  { name: 'scan.b+', code: 'KeyB', x: BOX.x + 120, label: 'B' },
+  { name: 'scan.a-', code: 'KeyF', dx: 6, label: 'F' },
+  { name: 'scan.a+', code: 'KeyG', dx: 40, label: 'G' },
+  { name: 'scan.b-', code: 'KeyV', dx: 86, label: 'V' },
+  { name: 'scan.b+', code: 'KeyB', dx: 120, label: 'B' },
 ];
 const ARROW_Y = BOX.y + BOX.h - 22;
 
@@ -34,7 +49,7 @@ export function myScanTurn(game) {
 // The arrows on the box, for clicking, and for the browser test.
 export function scanButtons(game) {
   if (!myScanTurn(game)) return [];
-  return ARROWS.map((a) => ({ name: a.name, x: a.x, y: ARROW_Y, w: 30, h: 16, code: a.code }));
+  return ARROWS.map((a) => ({ name: a.name, x: BOX.x + a.dx, y: ARROW_Y, w: 30, h: 16, code: a.code }));
 }
 
 function wave(ctx, a, b, color) {
@@ -65,7 +80,7 @@ export function drawScan(ctx, font, game) {
   rect(ctx, BOX.x, BOX.y, BOX.w, h, COL.panel, COL.ember[1]);
   font.draw(ctx, `WARDEN SCAN  ·  ${left} S`, BOX.x + 6, BOX.y + 5, COL.ember[2]);
   if (!turn) {
-    const text = who ? `${who.name} HIDES THE GOODS` : 'NO ONE CAN HIDE THE GOODS';
+    const text = who ? `${who.name.slice(0, 8)} HIDES THE GOODS` : 'NO ONE CAN HIDE THE GOODS';
     font.draw(ctx, text, BOX.x + 6, BOX.y + 17, COL.dim);
     return;
   }
@@ -78,10 +93,11 @@ export function drawScan(ctx, font, game) {
   if (held > 0) rect(ctx, WAVE.x, WAVE.y + WAVE.h + 1, Math.round(WAVE.w * held), 2, COL.acid[2]);
   const m = game.keys.mouse;
   for (const a of ARROWS) {
-    const over = m.x >= a.x && m.x < a.x + 30 && m.y >= ARROW_Y && m.y < ARROW_Y + 16;
-    rect(ctx, a.x, ARROW_Y, 30, 16, over ? '#1c2140' : '#141420', over ? COL.ion[2] : COL.line);
+    const x = BOX.x + a.dx;
+    const over = m.x >= x && m.x < x + 30 && m.y >= ARROW_Y && m.y < ARROW_Y + 16;
+    rect(ctx, x, ARROW_Y, 30, 16, over ? '#1c2140' : '#141420', over ? COL.ion[2] : COL.line);
     const arrow = a.name.endsWith('-') ? '<' : '>';
-    font.draw(ctx, `${arrow} ${a.label}`, a.x + 15, ARROW_Y + 4, COL.text, { align: 'c' });
+    font.draw(ctx, `${arrow} ${a.label}`, x + 15, ARROW_Y + 4, COL.text, { align: 'c' });
   }
   font.draw(ctx, 'LENGTH', BOX.x + 36, ARROW_Y - 9, COL.faint, { align: 'c' });
   font.draw(ctx, 'SHIFT', BOX.x + 116, ARROW_Y - 9, COL.faint, { align: 'c' });

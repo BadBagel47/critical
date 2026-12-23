@@ -2,7 +2,7 @@
 // by subject (D-227): inside-tiles.js draws the floor, the walls, the doors and what stands in the rooms,
 // inside-things.js the people and the things that move, inside-light.js the light and the dark, and inside-hud.js
 // the lines, the small plan and the buttons' keys round the edge.
-import { covered } from './zones.js';
+import { claim, covered } from './zones.js';
 import { COL, VIEW_H, VIEW_W } from '../config.js';
 import { B } from '../sim/balance.js';
 import { TILE } from '../sim/boarding.js';
@@ -200,7 +200,9 @@ function drawFloor(ctx, state, place, me, assets, fx, origin) {
       const text = roomName(i) + (it.uses[i] ? '  ' + it.uses[i] : '');
       const w = font.width(text);
       // A name that would lie under something on the screen is left out (D-321).
-      if (covered(origin.x + r.door.x - w / 2 - 3, origin.y + r.door.y - 14, w + 6, 9)) return;
+      const at = [origin.x + r.door.x - w / 2 - 3, origin.y + r.door.y - 14, w + 6, 9];
+      // The same where it would lie on another sign (D-330).
+      if (covered(...at) || !claim(...at)) return;
       rect(ctx, Math.round(r.door.x - w / 2 - 3), r.door.y - 14, w + 6, 9, '#14141c', COL.line);
       font.draw(ctx, text, r.door.x, r.door.y - 12, COL.dim, { align: 'c' });
     });

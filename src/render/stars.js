@@ -181,7 +181,7 @@ function drawPanel(ctx, font, state, view, mouse) {
 
 // The regions (F-278): faint lines out from the sanctuary between them, and their names. Everyone knows them, so
 // they are drawn also where the crew has not been.
-function drawRegions(ctx, font, state) {
+function drawRegions(ctx, font, state, systems) {
   const layout = regionLayout(state.sectors, state.size);
   const mid = spot(state.sectors[0]);
   const reach = AREA.w;
@@ -211,6 +211,14 @@ function drawRegions(ctx, font, state) {
       x = mid.x + Math.cos(a) * r;
       y = mid.y + Math.sin(a) * r;
     }
+    // Nearer the middle where it would lie on a system (D-330).
+    const half = font.width(name) / 2 + 9;
+    const onOne = (px, py) =>
+      systems.some((sec) => Math.abs(spot(sec).x - px) < half && Math.abs(spot(sec).y - py) < 11);
+    for (let k = r; k > 40 && onOne(x, y); k -= 4) {
+      const p = { x: mid.x + Math.cos(a) * k, y: mid.y + Math.sin(a) * k };
+      if (!onOne(p.x, p.y)) ({ x, y } = p);
+    }
     font.draw(ctx, name, Math.round(x), Math.round(y) - 3, COL.faint, { align: 'c' });
   });
 }
@@ -220,8 +228,8 @@ export function drawStarMap(ctx, state, view, assets) {
   ctx.fillStyle = '#0d0d18';
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   rect(ctx, AREA.x - 1, AREA.y - 1, AREA.w + 2, AREA.h + 2, '#08080f', COL.line);
-  drawRegions(ctx, font, state);
   const { lanes, systems } = known(state);
+  drawRegions(ctx, font, state, systems);
   const picked = pickedSystem(state, view);
   ctx.lineWidth = 1;
   for (const [a, b] of lanes) {
