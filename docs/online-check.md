@@ -54,13 +54,13 @@ Ett fel som kom med rättningarna hittades av samma verktyg och är rättat: eft
 
 ## Det som är kvar
 
-Punkt 2 till 5 är frågorna NP1 till NP4 i backloggen (F-375).
+Allt nedan är byggt 2026-12-23 (B-374 och F-375, frågorna NP1 till NP4). Reglerna är R-1312 och R-1314 till R-1317.
 
-1. **Storymål som slås ut räknades inte.** Rättat 2026-12-23 (B-374, R-1312): målet räknas när det sprängs eller när besättningen är besegrad ombord, och inget nytt mål kommer så länge det utslagna finns kvar. Felet gällde även den som spelar ensam.
-2. **En fjärde person får ingen ledig plats.** Lämnar någon ett spel med tre spelare för gott, får en ny person med ett annat namn ändå THE CREW IS FULL. R-1242 säger att en ny spelare kan ta en ledig plats. Rekommendation: låt den nya ta platsen, med dess pengar, när den förra har varit borta i över en minut.
-3. **Väntan när värden försvinner.** De andra står still i 5–10 sekunder innan någon tar över (`takeoverMs` i `rooms-options.js` är 5 sekunder). Det värden gjorde ensam under tiden försvinner. Rekommendation: sänk till 3 sekunder. Lägre ger värdbyten vid små hack i nätet.
-4. **Rummets gräns för meddelanden.** Risken att slängas ut är mindre men finns kvar vid långa stopp. Rekommendation: höj `maxMessagesPerSecond` i `rooms-options.js` från 40 till 80, och låt network-kit släppa in den som slängts ut igen.
-5. **Stora sparningar.** Ett långt spel med alla 55 system besökta blir 1,3 MB att spara, trots att asteroiderna nu tar mindre plats. Webbläsaren har ofta bara omkring 5 MB. Rekommendation: spara asteroiderna lika kort som de nu skickas. Då måste `SAVE_VERSION` höjas, och gamla sparningar slutar fungera (R-1247).
+1. **Storymål som slås ut** räknas när de sprängs eller när besättningen är besegrad ombord. Felet gällde även den som spelar ensam.
+2. **En ny person på en lämnad plats:** är besättningen full får den nya platsen, med dess pengar, efter någon som har varit borta i en minut.
+3. **När värden försvinner** tar någon över efter 3 sekunder i stället för 5.
+4. **Rummets gräns för meddelanden** är 80 i sekunden i stället för 40, och den som ändå slängs ut kommer tillbaka av sig själv. Prövat med två riktiga Chromium-fönster mot en lokal kopia av rummen, både för gästen och värden.
+5. **Sparningar** har asteroiderna i kort form. Äldre sparningar med samma versionsnummer går fortfarande att läsa.
 
 ## Köra det igen
 

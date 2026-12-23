@@ -7,6 +7,7 @@ import { drawTabs, drawBars } from './hud.js';
 import { drawTools } from './map.js';
 import { powerTotal, has } from '../sim/upgrades.js';
 import { surgeNote } from './instruments.js';
+import { placesNow } from './zones.js';
 
 const BX = 150,
   BY = 72,
@@ -270,7 +271,7 @@ export function drawEngineer(ctx, state, view, assets) {
   drawTabs(ctx, font, state, view);
   if (state.time - ship.lastHit < 1.5)
     label(ctx, font, 222, 30, 'UNDER FIRE', { anchor: 'c', fg: COL.ember[2], border: COL.ember[0] });
-  drawLockCode(ctx, font, state);
+  drawLockCode(ctx, font, state, true);
   drawBars(ctx, font, state);
   font.draw(ctx, 'CLICK PIPS AND NODES  ·  SHIFT CLICK QUEUES', PANEL_X - 8, 346, COL.faint, { align: 'r' });
 }
@@ -280,21 +281,31 @@ export function drawEngineer(ctx, state, view, assets) {
 // The lock that the Engineer is hacking, or nothing: a station's code lock that someone has started on.
 export const hackTarget = (state) =>
   state.things.find((st) => st.breakin && st.breakin.kind === 'code' && st.breakin.started && st.lock !== 'open');
-const HACK = { x: 8, y: 28, w: 136, h: 162, cx: 76, cy: 98, rings: [46, 36, 26, 16] };
+// Its box lies beside the comms panel, which would cover it as soon as something was said (SG1). On the Engineer's own
+// screen (`open`) there is no such panel, and it lies at the left edge.
+const HACK = { w: 136, h: 162, rings: [46, 36, 26, 16] };
+const hackAt = (open) => {
+  const { x, y } = open ? placesNow().hackIn : placesNow().hack;
+  return { ...HACK, x, y, cx: x + 68, cy: y + 70 };
+};
 const RING_COL = [COL.ochre[2], COL.ion[1], '#a878c8', '#6ebeaa'];
 // Where a click stops the needle.
-export const hackBox = () => ({ name: 'hack', x: HACK.x, y: HACK.y, w: HACK.w, h: HACK.h });
-export function drawLockCode(ctx, font, state) {
+export function hackBox(open) {
+  const { x, y, w, h } = hackAt(open);
+  return { name: 'hack', x, y, w, h };
+}
+export function drawLockCode(ctx, font, state, open) {
   const locked = hackTarget(state);
   if (!locked) return;
   const bk = locked.breakin;
-  const { cx, cy } = HACK;
+  const box = hackAt(open);
+  const { cx, cy } = box;
   const turn = (a) => a - Math.PI / 2;
-  rect(ctx, HACK.x, HACK.y, HACK.w, HACK.h, COL.panel, COL.ochre[1]);
-  font.draw(ctx, 'STATION LOCK', HACK.x + 6, HACK.y + 6, COL.ochre[2]);
+  rect(ctx, box.x, box.y, box.w, box.h, COL.panel, COL.ochre[1]);
+  font.draw(ctx, 'STATION LOCK', box.x + 6, box.y + 6, COL.ochre[2]);
   const secs = Math.max(0, Math.ceil(bk.time));
-  font.draw(ctx, secs + ' S', HACK.x + HACK.w - 6, HACK.y + 6, secs < 10 ? COL.ember[2] : COL.dim, { align: 'r' });
-  HACK.rings.forEach((r, i) => {
+  font.draw(ctx, secs + ' S', box.x + box.w - 6, box.y + 6, secs < 10 ? COL.ember[2] : COL.dim, { align: 'r' });
+  box.rings.forEach((r, i) => {
     const ring = (color, from = 0, to = 7) => {
       ctx.strokeStyle = color;
       ctx.lineWidth = 7;
@@ -323,15 +334,15 @@ export function drawLockCode(ctx, font, state) {
   for (let i = 0; i < B.CODE_LEN; i++) {
     const got = i < bk.stage;
     const x = cx - 44 + i * 23;
-    rect(ctx, x, HACK.y + 126, 19, 18, got ? '#16281c' : '#141420', got ? COL.acid[2] : COL.line);
-    font.draw(ctx, got ? String(bk.code[i]) : '?', x + 9.5, HACK.y + 131, got ? COL.acid[2] : COL.dim, { align: 'c' });
+    rect(ctx, x, box.y + 126, 19, 18, got ? '#16281c' : '#141420', got ? COL.acid[2] : COL.line);
+    font.draw(ctx, got ? String(bk.code[i]) : '?', x + 9.5, box.y + 131, got ? COL.acid[2] : COL.dim, { align: 'c' });
   }
   const done = bk.stage >= B.CODE_LEN;
   font.draw(
     ctx,
     done ? 'ENTER IT AT THE LOCK' : 'SPACE  STOP THE NEEDLE',
     cx,
-    HACK.y + 150,
+    box.y + 150,
     done ? COL.acid[2] : COL.dim,
     { align: 'c' },
   );
@@ -366,7 +377,7 @@ export function drawEngineerStrip(ctx, font, state, view) {
   const busy = state.ship.surge.sys || state.ship.surge.cool > 0;
   if (busy && !hurt.length) font.draw(ctx, surge.text, 466, 343, surge.color, { align: 'r' });
   else if (busy) label(ctx, font, 478, 333, surge.text, { fg: surge.color });
-  drawLockCode(ctx, font, state);
+  drawLockCode(ctx, font, state, false);
 }
 
 function crewPos(ship) {

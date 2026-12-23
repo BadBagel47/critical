@@ -124,3 +124,15 @@ test('R-1247: the save version is raised whenever the game state changes shape',
   // would no longer load correctly. Raise SAVE_VERSION in src/saves.js and put the new values here.
   assert.deepEqual({ version: SAVE_VERSION, print }, { version: 38, print: '383b7cb56d76' });
 });
+
+test('R-1317: the asteroids are saved short, and a save that has them whole is still read', () => {
+  const s = createState(3);
+  const rocks = s.things.filter((t) => t.kind === 'rock').length;
+  assert.ok(rocks > 50);
+  const save = packSave(s, 1000);
+  const text = JSON.stringify(save);
+  assert.ok(text.length < 0.7 * JSON.stringify({ ...save, state: s }).length);
+  assert.deepEqual(parseSave(text).save.state, { ...s, events: [] });
+  const older = JSON.stringify({ ...save, state: { ...s, events: [] } });
+  assert.deepEqual(parseSave(older).save.state, { ...s, events: [] });
+});

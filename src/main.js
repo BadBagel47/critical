@@ -35,6 +35,7 @@ import { resetEffects, updateEffects, updateInside } from './render/effects.js';
 import { pressActions } from './render/actions.js';
 import { label } from './render/draw.js';
 import { pickScale, speedWatch } from './render/scale.js';
+import { lyingDown } from './turn.js';
 import { createOnline, onlineAvailable } from './online.js';
 import { ask, invite, tell } from './dialog.js';
 
@@ -45,9 +46,14 @@ let scale = 2;
 // The picture always fills the window, as far as its shape allows. It is drawn at a whole, even number of screen
 // pixels per game pixel, at most four, and fewer while the frames come too slowly (render/scale.js, B-282). The
 // browser then fits it to the window. When that fit is exact the pixels are left untouched, otherwise smoothed.
+// On a phone or a tablet the game always lies down (R-1320, SG5). Not every browser lets a page hold the screen that
+// way, and Safari on an iPhone never does, so when it stands up the picture is turned, and the player turns the phone.
 const speed = speedWatch();
+const fingers = window.matchMedia('(pointer: coarse)');
 function resize() {
-  const fit = Math.min(window.innerWidth / VIEW_W, window.innerHeight / VIEW_H);
+  const turned = lyingDown(window.innerWidth, window.innerHeight, fingers.matches);
+  const [w, h] = turned ? [window.innerHeight, window.innerWidth] : [window.innerWidth, window.innerHeight];
+  const fit = Math.min(w / VIEW_W, h / VIEW_H);
   const wanted = fit * (window.devicePixelRatio || 1);
   scale = pickScale(wanted, speed.limit);
   canvas.width = VIEW_W * scale;
@@ -55,6 +61,8 @@ function resize() {
   canvas.style.width = Math.floor(VIEW_W * fit) + 'px';
   canvas.style.height = Math.floor(VIEW_H * fit) + 'px';
   canvas.style.imageRendering = Math.abs(wanted - scale) < 0.01 ? 'pixelated' : 'auto';
+  canvas.style.transform = turned ? 'rotate(90deg)' : '';
+  canvas.classList.toggle('turned', turned);
 }
 window.addEventListener('resize', resize);
 resize();
@@ -216,11 +224,16 @@ async function askName() {
 function startSession() {
   game.online = createOnline(game, {
     play(state, pid) {
+      // The whole game comes again to someone who has lost some of it: what they have read is still theirs.
+      const { started, messages, comms, toasts } = game.view;
       play(state);
+      if (started) Object.assign(game.view, { messages, comms, toasts });
       game.view.playerId = pid;
     },
     stepped: followShip,
     ended(o) {
+      // Why the room is gone, before nothing is left to tell it.
+      if (game.online === o) tellOnline();
       if (game.online === o) game.online = null;
       game.view.panel = null;
     },
@@ -470,21 +483,22 @@ function drawMeter(now, dt) {
   }
 }
 
-// Online: the room and the crew at the top, and what has just happened (F-040).
+// Online: what has just happened is told in the comms panel, as all else is (R-1297, SG2). Before there is a game to
+// tell it in, as while joining, it stands on the title. Who is in the room is in the menu.
 const LINE_COL = { good: COL.acid[2], warn: COL.ochre[2], bad: COL.ember[2], info: COL.ion[2] };
-function drawOnline() {
+function tellOnline() {
   const o = game.online;
-  const font = game.assets.font;
-  if (o.code && game.view.started) {
-    const crew = o
-      .crew()
-      .map((p) => (p.away ? p.name + ' (AWAY)' : p.name))
-      .join('  ·  ');
-    // Above the bars at the bottom left, clear of the Captain's panel (found 2026-11-22).
-    font.draw(ctx, `ROOM ${o.code}  ·  ${crew}`, 8, 284, COL.dim);
+  if (!o || !game.view.started) return;
+  for (const l of o.lines) {
+    if (l.told) continue;
+    l.told = true;
+    toast(game.view, game.state, l.text, LINE_COL[l.color] || COL.text, 5);
   }
-  o.lines.slice(-3).forEach((l, i) => {
-    label(ctx, font, VIEW_W / 2, 64 + i * 16, l.text, {
+}
+function drawOnline() {
+  if (game.view.started) return;
+  game.online.lines.slice(-3).forEach((l, i) => {
+    label(ctx, game.assets.font, VIEW_W / 2, 64 + i * 16, l.text, {
       anchor: 'c',
       fg: LINE_COL[l.color] || COL.text,
       border: COL.line,
@@ -551,6 +565,7 @@ function frame(now) {
     if (game.loss && (keys.hit('KeyR') || clickGo) && mode !== 'menu') game.loss.go();
     else runGame(dt);
   } else if (inRoom()) game.online.wait();
+  tellOnline();
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.imageSmoothingEnabled = false;
   const smooth = smoothing();
@@ -562,6 +577,8 @@ function frame(now) {
   // Where the game draws a sight of its own, the pointer of the system is hidden, so that there are not two.
   const pointer = drawsPointer(game, settle(game)) ? 'none' : 'crosshair';
   if (canvas.style.cursor !== pointer) canvas.style.cursor = pointer;
+  // The button for fullscreen in the corner would lie on the purse: in the game it is in the menu instead (SG3).
+  document.body.classList.toggle('in-game', game.view.started);
   const { state, view } = game;
   const scene = sceneOf(state, view.playerId, view.started);
   const alarm = foundOutFor(state, game.view.playerId);

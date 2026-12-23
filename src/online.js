@@ -25,7 +25,7 @@
 // only when online play is used, by its address, so that the type check leaves its copy alone.
 import { packState, unpackState } from './saves.js';
 import { stepPlayers } from './sim/step.js';
-import { addPlayer, backPlayer, dropPlayer, isAway, playerById } from './sim/players.js';
+import { addPlayer, backPlayer, dropPlayer, isAway, mayBeTaken, playerById, takePlace } from './sim/players.js';
 
 const SEND_EVERY = 3; // steps to a message from the host: 20 messages a second at 60 steps
 // Steps to a message while no one is heard. A connection that stands still for some seconds lets everything through at
@@ -45,6 +45,9 @@ const BEHIND = 600; // steps a guest may be behind before it gets the whole game
 const HIDDEN_MOST = 3600; // steps kept for a page that has no frames
 const ASK_AGAIN = 5; // seconds to wait for the whole game before asking for it (again)
 const STILL_COMING = 12; // seconds the host takes a whole game it has sent to be on its way
+const BACK_AFTER = 1.5; // seconds before a page that was thrown out knocks again, at most BACK_TIMES in BACK_WITHIN
+const BACK_TIMES = 3;
+const BACK_WITHIN = 120;
 const PIECE = 100_000; // characters of the whole game in one message: the room takes 256 kB (D-331)
 
 let kit = null;
@@ -99,34 +102,9 @@ export function printOf(state) {
   return h >>> 0;
 }
 
-// The asteroids of every system the crew has been in are most of a long game: 700 kB of 800 after 25 systems. Among
-// the players, and to the room, a row of them goes as lists of numbers, about a third of that (D-331).
-const ROCK = ['id', 'x', 'y', 'heading', 'variant', 'r', 'hp'];
-const isRock = (t) => t.kind === 'rock' && Object.keys(t).length === ROCK.length + 1 && ROCK.every((k) => k in t);
-function slimThings(things) {
-  const out = [];
-  for (const t of things) {
-    const last = out[out.length - 1];
-    if (!isRock(t)) out.push(t);
-    else if (last && last.rocks) last.rocks.push(ROCK.map((k) => t[k]));
-    else out.push({ rocks: [ROCK.map((k) => t[k])] });
-  }
-  return out;
-}
-const wholeThings = (things) =>
-  things.flatMap((t) =>
-    t.rocks
-      ? t.rocks.map(([id, x, y, heading, variant, r, hp]) => ({ id, kind: 'rock', x, y, heading, variant, r, hp }))
-      : t,
-  );
-const eachList = (state, fn) => ({
-  ...state,
-  things: fn(state.things),
-  sectors: state.sectors.map((s) => (s.saved ? { ...s, saved: { ...s.saved, things: fn(s.saved.things) } } : s)),
-});
-// The game as it is sent, and made whole again.
-export const slimState = (state) => eachList(packState({ ...state, events: [] }), slimThings);
-export const wholeState = (state) => unpackState(eachList(state, wholeThings));
+// The game as it is sent, and made whole again: packed as a save is.
+export const slimState = (state) => packState({ ...state, events: [] });
+export const wholeState = unpackState;
 
 // Several inputs of one player made into one, for a host that has fallen behind with them (B-333): what is held
 // is taken from the latest, and what is pressed once is kept from any of them. Some presses are always in the input,
@@ -153,7 +131,8 @@ export function mergeInput(a, b) {
 // What joining, dropping out and coming back do, in the step they are put in.
 function applyOps(state, ops) {
   for (const op of ops || []) {
-    if (op.join) {
+    if (op.take !== undefined) takePlace(state, op.take, op.name);
+    else if (op.join) {
       const p = addPlayer(state, op.join);
       if (p && op.id !== undefined && p.id !== op.id) p.id = op.id;
     } else if (op.drop !== undefined) dropPlayer(state, op.drop);
@@ -198,6 +177,7 @@ export function createOnline(game, hooks) {
     guessMs: 0, // a guest's: how long the guess took, on average
     sinceSnap: 0,
     closed: null,
+    thrown: [], // when the room threw this page out for sending too much, see comeBack
     build: buildHere(),
     dt: 1 / 60, // the length of a step, as main.js runs them
   };
@@ -241,7 +221,7 @@ export function createOnline(game, hooks) {
     o.pending = [];
   }
   // Whether someone's place is given but they are not in the game before the next step.
-  const joining = (pid) => o.ops.some((op) => op.join !== undefined && op.id === pid);
+  const joining = (pid) => o.ops.some((op) => (op.join !== undefined && op.id === pid) || op.take === pid);
   function claim(id, name) {
     const state = game.state;
     // Someone back by the same name gets their place again (R-1246); else the first free one (ON7, ON8).
@@ -257,7 +237,22 @@ export function createOnline(game, hooks) {
       const pid = Math.max(-1, ...ids) + 1;
       o.table[id] = pid;
       o.ops.push({ join: name, id: pid });
-    } else return false;
+    } else {
+      // Full, but someone has been gone for as long as a place is kept: it goes to the one who is here (NP1). What
+      // they were called is forgotten, so that they come in as anyone new if they do come back.
+      const here = (pid) => {
+        const them = Object.keys(o.table).filter((k) => o.table[k] === pid);
+        return them.some((k) => o.room.player && (o.room.player(k) || {}).status === 'online');
+      };
+      const gone = state.players.find((p) => mayBeTaken(p) && !here(p.id) && !o.ops.some((op) => op.take === p.id));
+      if (!gone) return false;
+      for (const k of Object.keys(o.table)) if (o.table[k] === gone.id) delete o.table[k];
+      o.queues.delete(gone.id);
+      delete o.taken[gone.id];
+      delete o.spare[gone.id];
+      o.table[id] = gone.id;
+      o.ops.push({ take: gone.id, name });
+    }
     o.room.setData({ table: o.table });
     return true;
   }
@@ -308,8 +303,8 @@ export function createOnline(game, hooks) {
     o.pending.push(entry);
     // A newcomer gets the game as it is after the step that put them in.
     for (const op of ops) {
-      if (op.join === undefined && op.back === undefined) continue;
-      const pid = op.id !== undefined ? op.id : op.back;
+      const pid = op.join !== undefined ? op.id : (op.back ?? op.take);
+      if (pid === undefined) continue;
       const who = Object.keys(o.table).find((k) => o.table[k] === pid);
       if (who !== undefined && !o.tellAll) sendWhole([who]);
     }
@@ -613,17 +608,64 @@ export function createOnline(game, hooks) {
       if (s === 'reconnecting') say('THE CONNECTION IS LOST  ·  TRYING AGAIN', 'warn', 3);
     });
     room.on('closed', (e) => {
+      if (e.reason === 'too-many-messages' && comeBack()) return;
       o.closed = e.text || 'THE ROOM HAS CLOSED';
       say(o.closed.toUpperCase(), 'bad', 8);
       end();
     });
   }
 
+  // The room throws out a page that sends too much at once, as after a connection that stood still for long. The seat
+  // is kept for a while, and the page is the same, so it knocks again by itself (NP3). A guest gets the whole game; a
+  // host goes on as the host if no one has taken over meanwhile. Not again and again: something is wrong then.
+  function comeBack() {
+    const now = clock();
+    o.thrown = o.thrown.filter((t) => now - t < BACK_WITHIN);
+    if (o.thrown.length >= BACK_TIMES || !o.code) return false;
+    o.thrown.push(now);
+    say('THE CONNECTION IS LOST  ·  TRYING AGAIN', 'warn', 3);
+    o.back = o.again().catch((e) => {
+      o.closed = String((e && e.message) || 'THE ROOM HAS CLOSED');
+      say(o.closed.toUpperCase(), 'bad', 8);
+      end();
+    });
+    return true;
+  }
+  o.again = async () => {
+    await new Promise((r) => setTimeout(r, BACK_AFTER * 1000));
+    // Left meanwhile.
+    if (!o.room) return;
+    const { NetworkRoom } = await loadKit();
+    rejoin(new NetworkRoom({ code: o.code, name: o.myName, server: window.location.origin }));
+    await o.room.connect();
+    settleBack();
+  };
+  // The steps and inputs that the old connection was given may never have come through: a guest waits for the whole
+  // game, and the others see the gap in the host's steps and ask for it.
+  function rejoin(room) {
+    if (o.role === 'guest') {
+      needWhole();
+      if (o.outbox.length) hold(o.outbox.splice(0));
+    }
+    wire(room);
+  }
+  function settleBack() {
+    if (o.role === 'host' && !o.room.isHost) becomeGuest();
+    else if (o.role === 'guest' && o.room.isHost && o.confirmed) becomeHost();
+    else if (o.role === 'host') {
+      o.pending = [];
+      o.tellAll = true;
+    }
+  }
+  o.rejoin = rejoin;
+  o.settleBack = settleBack;
+
   // ----------------------------------------------------------------- what main.js calls
   async function host(name) {
     const { NetworkRoom, shareLink } = await loadKit();
     const room = await NetworkRoom.create(window.location.origin, { name });
     o.role = 'host';
+    o.myName = name;
     wire(room);
     o.code = room.code;
     o.link = shareLink(window.location.href.split('#')[0], room.code);

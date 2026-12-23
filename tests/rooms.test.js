@@ -77,3 +77,8 @@ test('R-1249 F-318: the test build answers only at critical-dev.trythis.one, not
   assert.doesNotMatch(merge, /critical-dev\.l8p1\.workers\.dev/);
   assert.match(merge, /https:\/\/critical-dev\.trythis\.one/);
 });
+
+test('R-1315 R-1316: another player takes over after three seconds without the host, and a burst is let through', () => {
+  assert.equal(options.takeoverMs, 3_000);
+  assert.equal(options.maxMessagesPerSecond, 80);
+});

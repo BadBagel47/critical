@@ -41,18 +41,44 @@ export function packSave(state, now) {
 }
 
 // The insides of the places the crew has boarded, in the system the ship is in and in those it has left, are
-// kept without their plans, which are made again from their seeds when the save is read (D-263). That keeps a
-// save small: it is also what goes to the other players online.
-function eachThing(state, fn) {
-  const list = (things) => things.map((t) => (t.interior ? { ...t, interior: fn(t.interior) } : t));
-  return {
-    ...state,
-    things: list(state.things),
-    sectors: state.sectors.map((s) => (s.saved ? { ...s, saved: { ...s.saved, things: list(s.saved.things) } } : s)),
-  };
+// kept without their plans, which are made again from their seeds when the save is read (D-263). And the asteroids of
+// every system the crew has been in are most of a long game, 700 kB of 800 after 25 systems: a row of them is kept as
+// lists of numbers, about a third of that (D-331, NP4). That keeps a save small: it is also what goes to the other
+// players online. A save from before that has its asteroids whole, and is read as it is.
+const ROCK = ['id', 'x', 'y', 'heading', 'variant', 'r', 'hp'];
+const isRock = (t) => t.kind === 'rock' && Object.keys(t).length === ROCK.length + 1 && ROCK.every((k) => k in t);
+function packThings(things) {
+  const out = [];
+  for (const t of things) {
+    const last = out[out.length - 1];
+    if (!isRock(t)) out.push(t.interior ? { ...t, interior: packInterior(t.interior) } : t);
+    else if (last && last.rocks) last.rocks.push(ROCK.map((k) => t[k]));
+    else out.push({ rocks: [ROCK.map((k) => t[k])] });
+  }
+  return out;
 }
-export const packState = (state) => eachThing(state, packInterior);
-export const unpackState = (state) => eachThing(state, unpackInterior);
+const unpackThings = (things) =>
+  things.flatMap((t) => {
+    if (t.rocks)
+      return t.rocks.map(([id, x, y, heading, variant, r, hp]) => ({
+        id,
+        kind: 'rock',
+        x,
+        y,
+        heading,
+        variant,
+        r,
+        hp,
+      }));
+    return t.interior ? { ...t, interior: unpackInterior(t.interior) } : t;
+  });
+const eachList = (state, fn) => ({
+  ...state,
+  things: fn(state.things),
+  sectors: state.sectors.map((s) => (s.saved ? { ...s, saved: { ...s.saved, things: fn(s.saved.things) } } : s)),
+});
+export const packState = (state) => eachList(state, packThings);
+export const unpackState = (state) => eachList(state, unpackThings);
 
 // Read a save from text. Gives { save } or { error } with a line for the player.
 export function parseSave(text) {

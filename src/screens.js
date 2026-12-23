@@ -12,7 +12,7 @@ import { turretMount } from './sim/weapons.js';
 import { CREW, enemies } from './sim/sides.js';
 import { createEffects, drawFlash } from './render/effects.js';
 import { drawSpace, drawStars } from './render/space.js';
-import { drawHud, drawOverlay, drawHelp, drawToasts, tabRects, statusKeepOut } from './render/hud.js';
+import { drawHud, drawOverlay, drawHelp, drawFoot, tabRects, statusKeepOut } from './render/hud.js';
 import { drawComms, commsRect, toggleComms, COMMS_KEY } from './render/comms.js';
 import { setKeepOut, setTouchPlaces } from './render/zones.js';
 import { nextCourse } from './render/instruments.js';
@@ -294,7 +294,7 @@ function engineerInput(game, out) {
   if (keys.hit(...free(less))) cmd.power.push({ sys: SYSTEM_KEYS[view.engRow], delta: -1 });
   // While a station's code lock is being worked on, Space or a click on it stops the needle of the hack.
   const m = keys.mouse;
-  const box = hackBox();
+  const box = hackBox(view.engOpen);
   const onHack = m.clicked && m.x >= box.x && m.x < box.x + box.w && m.y >= box.y && m.y < box.y + box.h;
   if (hackTarget(state) && (keys.hit('Space') || onHack)) cmd.ring = true;
   // Z builds up an overcharge for the system that is picked.
@@ -542,39 +542,43 @@ function drawMainframeScreen(game) {
 const docked = (game) => findDock(game.state, game.state.ship.docked);
 
 // pad: which gamepad layout applies (see input.js). cursor: the left stick moves a pointer.
-// toasts: where messages go so that they do not cover what the player is working with, as [y, x, how wide at most].
+// foot: the row at the bottom of a panel, a map or the menu where the latest message goes, clear of the button that
+// closes it, as { x, w }.
 // buttons: what can be clicked, as a list of { name, x, y, w, h }, for the modes that are worked with clicks.
+const FOOT = { x: 16, w: 536 };
+// On the maps it ends before the name of the other map.
+const FOOT_MAP = { x: 12, w: 476 };
 export const SCREENS = {
   title: { pad: 'menu', draw: drawTitleScreen, buttons: menuButtons },
-  menu: { pad: 'menu', draw: drawGameMenu, toasts: [20], buttons: menuButtons },
-  captain: { pad: 'captain', input: captainInput, draw: drawOnBoard, toasts: [44] },
-  gunner: { pad: 'gunner', input: gunnerInput, draw: drawOnBoard, toasts: [44] },
+  menu: { pad: 'menu', draw: drawGameMenu, foot: FOOT, buttons: menuButtons },
+  captain: { pad: 'captain', input: captainInput, draw: drawOnBoard },
+  gunner: { pad: 'gunner', input: gunnerInput, draw: drawOnBoard },
   engineer: {
     pad: 'engineer',
     cursor: true,
     input: engineerInput,
     draw: drawOnBoard,
-    // On the Engineer's own screen, beside the panel with the power and the box with a station's lock.
-    toasts: [44, 295, 284],
+    // On the Engineer's own screen, between the bars and the panel with the power.
+    foot: { x: 148, w: 288 },
     buttons: (game) => [
       ...(game.view.engOpen ? engineerButtons(game.state) : []),
-      ...(hackTarget(game.state) ? [hackBox()] : []),
+      ...(hackTarget(game.state) ? [hackBox(game.view.engOpen)] : []),
     ],
   },
-  crew: { pad: 'captain', input: onBoard, draw: drawOnBoard, toasts: [44] },
+  crew: { pad: 'captain', input: onBoard, draw: drawOnBoard },
   radar: {
     pad: 'radar',
     cursor: true,
     input: radarInput,
     draw: (game) => drawRadar(game.ctx, game.state, game.view, game.assets),
-    toasts: [296, 180, 336],
+    foot: FOOT_MAP,
   },
   map: {
     pad: 'map',
     cursor: true,
     input: mapInput,
     draw: (game) => drawMap(game.ctx, game.state, game.view, game.assets),
-    toasts: [296, 180, 336],
+    foot: FOOT_MAP,
     buttons: (game) => mapButtons(game.state),
   },
   stars: {
@@ -582,7 +586,7 @@ export const SCREENS = {
     cursor: true,
     input: starsInput,
     draw: (game) => drawStarMap(game.ctx, game.state, game.view, game.assets),
-    toasts: [296, 180, 336],
+    foot: FOOT_MAP,
     buttons: (game) => starButtons(game.state, game.view),
   },
   stores: {
@@ -594,7 +598,7 @@ export const SCREENS = {
       game.view.shop.mode = 'stores';
       drawShop(game.ctx, game.assets.font, game.state, null, game.view.shop, game.keys.mouse, game.view.playerId);
     },
-    toasts: [232, 217, 378],
+    foot: FOOT,
     buttons: (game) => shopButtons(game.state, null, game.view.shop, game.view.playerId),
   },
   lock: {
@@ -602,7 +606,7 @@ export const SCREENS = {
     cursor: true,
     input: lockInput,
     draw: drawLock,
-    toasts: [312],
+    foot: FOOT,
     buttons: (game) => breakinButtons(docked(game)),
   },
   shop: {
@@ -610,7 +614,7 @@ export const SCREENS = {
     cursor: true,
     input: shopInput,
     draw: drawShopScreen,
-    toasts: [232, 217, 378],
+    foot: FOOT,
     buttons: (game) => shopButtons(game.state, docked(game), game.view.shop, game.view.playerId),
   },
   jobs: {
@@ -618,7 +622,7 @@ export const SCREENS = {
     cursor: true,
     input: jobsInput,
     draw: drawJobsScreen,
-    toasts: [312],
+    foot: FOOT,
     buttons: (game) => {
       const st = docked(game);
       return st ? jobRows(game.state, st).map(({ name, x, y, w, h }) => ({ name, x, y, w, h })) : [];
@@ -629,13 +633,13 @@ export const SCREENS = {
     cursor: true,
     input: mainframeInput,
     draw: drawMainframeScreen,
-    toasts: [312],
+    foot: FOOT,
     buttons: (game) => {
       const at = mainframeAt(game);
       return at ? mainframeButtons(game.state, at.st, at.av, game.view.mfArm) : [];
     },
   },
-  away: { pad: 'away', input: awayInput, draw: drawAway, toasts: [42] },
+  away: { pad: 'away', input: awayInput, draw: drawAway },
 };
 // Whether the screen draws a sight of its own where the pointer is: the Gunner's, a boarder's, and the
 // Engineer's over the map. The pointer of the system is hidden then, so that there are not two of them.
@@ -925,7 +929,7 @@ export function drawScreen(game, mode, t) {
   if (comms || commsShown(game, mode)) {
     view.toasts = view.toasts.filter((x) => x.until > state.time);
     drawComms(ctx, font, view, state.time);
-  } else drawToasts(ctx, font, view, state.time, ...screen.toasts);
+  } else drawFoot(ctx, font, view, state.time, screen.foot || FOOT);
   drawFlash(ctx, view.fx);
   if (mode === 'menu') return;
   if (state.over) {
@@ -938,7 +942,10 @@ export function drawScreen(game, mode, t) {
     drawOverlay(ctx, font, 'THE MAW IS CLEAR', lines, COL.acid[2]);
   }
   if (state.paused && !state.over) {
-    drawOverlay(ctx, font, 'PAUSED', [`PAUSED BY ${state.pausedBy}`, '', 'PRESS P OR CLICK TO RESUME'], COL.text);
+    // Online, what the others ask for, such as to go on, is written here as well: this lies over the comms panel (SG2).
+    const said = game.online ? game.online.lines.slice(-2).map((l) => l.text) : [];
+    const lines = [`PAUSED BY ${state.pausedBy}`, ...said, '', 'PRESS P OR CLICK TO RESUME'];
+    drawOverlay(ctx, font, 'PAUSED', lines, COL.text);
   }
   drawActions(ctx, game, mode, screen.pad);
   if (keys.touch && keys.touchLayer) drawTouch(ctx, font, keys.touchLayer, keys);

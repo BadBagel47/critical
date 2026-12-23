@@ -13,6 +13,8 @@ import { DECK } from '../sim/base.js';
 import { rect, bar } from './draw.js';
 
 const GREEN = ['#0a2a14', '#145a28', '#2fae52', '#9cf7b0'];
+// What the names of the rooms and the explanations are written in: lighter than the walls, so that it can be read.
+const WORDS = '#23964a';
 const RED = '#ff5a48';
 const SIDE = 150;
 
@@ -104,7 +106,7 @@ export function drawRadar(ctx, state, view, assets) {
   }
   for (const { i, p } of rooms) {
     const use = it.uses && f.k >= 3 && it.uses[i];
-    if (use && free(use, p.x, p.y + 8)) font.draw(ctx, use, p.x, p.y + 8, GREEN[1], { align: 'c' });
+    if (use && free(use, p.x, p.y + 8)) font.draw(ctx, use, p.x, p.y + 8, WORDS, { align: 'c' });
   }
   const dot = (p, r, color) => {
     ctx.fillStyle = color;
@@ -154,7 +156,7 @@ export function drawRadar(ctx, state, view, assets) {
   rect(ctx, sx, 0, SIDE, VIEW_H, '#04140a');
   rect(ctx, sx, 0, 1, VIEW_H, GREEN[1]);
   font.draw(ctx, 'INSIDE', sx + 12, 14, GREEN[3]);
-  if (!it.avatars.length) font.draw(ctx, 'NOBODY', sx + 12, 30, GREEN[1]);
+  if (!it.avatars.length) font.draw(ctx, 'NOBODY', sx + 12, 30, WORDS);
   it.avatars.forEach((a, i) => {
     const p = playerById(state, a.player);
     font.draw(ctx, p.name, sx + 12, 30 + i * 22, GREEN[3]);
@@ -172,8 +174,8 @@ export function drawRadar(ctx, state, view, assets) {
     rect(ctx, sx + 12, 160 + i * 14, 5, 5, color);
     font.draw(ctx, text, sx + 22, 159 + i * 14, GREEN[2]);
   });
-  font.draw(ctx, 'ENEMIES THAT HAVE SEEN', sx + 12, 214, GREEN[1]);
-  font.draw(ctx, 'NOBODY DO NOT SHOW', sx + 12, 225, GREEN[1]);
+  font.draw(ctx, 'ENEMIES THAT HAVE SEEN', sx + 12, 214, WORDS);
+  font.draw(ctx, 'NOBODY DO NOT SHOW', sx + 12, 225, WORDS);
   font.draw(ctx, 'CLICK  SET A MARK', sx + 12, 300, GREEN[2]);
   font.draw(ctx, 'B  BACK TO THE BRIDGE', sx + 12, 314, GREEN[2]);
   // The pointer, since the mouse is hidden on the game's own screens.

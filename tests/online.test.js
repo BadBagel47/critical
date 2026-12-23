@@ -475,3 +475,56 @@ test('D-331: orders given through a long silence do not pile up past what the ro
   assert.equal(o.held.shop.length, 20);
   assert.equal(o.mine.length, 1);
 });
+
+test('R-1242 R-1314: someone new gets the place, and the purse, of a player who has been gone for a minute', () => {
+  const { game, o, room } = hosted();
+  room.player = (id) => ({ status: id === 'b' ? 'dropped' : 'online' });
+  room.emit('peer', { event: 'join', id: 'b', name: 'BO' });
+  room.emit('peer', { event: 'join', id: 'c', name: 'CY' });
+  steps(o, 1);
+  const bo = game.state.players.find((p) => p.name === 'BO');
+  const purse = (game.state.purses[bo.own] = 777);
+  room.emit('peer', { event: 'drop', id: 'b', name: 'BO' });
+  steps(o, 1);
+  // Too soon: the place is kept.
+  room.emit('peer', { event: 'join', id: 'd', name: 'DI' });
+  steps(o, 1);
+  assert.equal(o.table.d, undefined);
+  assert.ok(room.sent.some((m) => m.d.t === 'full' && m.d.state === null && m.to.includes('d')));
+  for (let i = 0; i < 61; i++) steps(o, 60);
+  room.emit('peer', { event: 'join', id: 'd', name: 'DI' });
+  steps(o, 2);
+  assert.equal(o.table.d, bo.id);
+  assert.equal(o.table.b, undefined);
+  assert.deepEqual([game.state.players.length, bo.name, bo.away, bo.post], [3, 'DI', null, 'gunner']);
+  assert.equal(game.state.purses[bo.own], purse);
+  assert.ok(room.sent.some((m) => m.d.t === 'full' && m.d.state && m.to.includes('d')));
+});
+
+test('R-1316: a page thrown out for sending too much at once comes back by itself, but not again and again', async () => {
+  const { o, room } = hosted();
+  o.code = 'ABCDEF';
+  let again = 0;
+  o.again = async () => {
+    again++;
+    const next = fakeRoom('a');
+    next.isHost = true;
+    o.rejoin(next);
+    o.settleBack();
+  };
+  room.emit('closed', { reason: 'too-many-messages', text: 'x' });
+  await o.back;
+  assert.notEqual(o.room, room);
+  assert.equal(o.role, 'host');
+  steps(o, 3);
+  assert.ok(
+    o.room.sent.some((m) => m.d.t === 'full' && m.d.state),
+    'the others get the whole game',
+  );
+  for (let i = 0; i < 3; i++) {
+    o.room.emit('closed', { reason: 'too-many-messages', text: 'x' });
+    await o.back;
+  }
+  assert.equal(again, 3);
+  assert.ok(o.closed);
+});
