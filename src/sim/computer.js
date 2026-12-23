@@ -19,6 +19,7 @@ import { POSTS, holderOf } from './players.js';
 import { enemies, CREW } from './sides.js';
 import { dist, headingTo, angleDiff, clamp } from './util.js';
 import { powerUsed, powerAvailable } from './ship.js';
+import { cos, sin } from './maths.js';
 
 export const createComputer = (allowed = {}) => ({
   allowed: Object.fromEntries(POSTS.map((p) => [p, !!allowed[p]])),
@@ -101,11 +102,11 @@ function gunner(state, c) {
   const d = dist(target.x, target.y, ship.x, ship.y);
   const lead = d / B.BOLT_SPEED;
   // It aims a little off, by an amount that swings to and fro, so that it hits less often than a person.
-  const miss = B.COMPUTER_AIM_ERROR * Math.sin(state.time * 2.3 + target.id);
+  const miss = B.COMPUTER_AIM_ERROR * sin(state.time * 2.3 + target.id);
   const h = headingTo(target.x - ship.x, target.y - ship.y);
   const aim = {
-    x: target.x + target.vx * lead + Math.cos(h) * miss,
-    y: target.y + target.vy * lead + Math.sin(h) * miss,
+    x: target.x + target.vx * lead + cos(h) * miss,
+    y: target.y + target.vy * lead + sin(h) * miss,
   };
   const ready = state.time - c.gun.since >= B.COMPUTER_DELAY;
   return { aim, fire: ready && d < GUN_RANGE * 0.9, weapon };

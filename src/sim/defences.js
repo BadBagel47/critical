@@ -3,6 +3,7 @@ import { B } from './balance.js';
 import { los } from './floor.js';
 import { awake, inStaff } from './guards.js';
 import { angleDiff, dist, forward, headingTo, turnToward } from './util.js';
+import { sin } from './maths.js';
 
 // A turret. `rest` is the way it points while it watches. `hot` is how long it still follows what it has
 // seen, `out` how long it is still knocked out, and `turned` how long it is still on the crew's side.
@@ -20,7 +21,7 @@ export const newTurret = (state, p, rest) => ({
 });
 
 // Which way a camera looks right now.
-export const cameraWay = (state, c) => c.rest + Math.sin(state.time * B.CAMERA_SPEED + c.phase) * B.CAMERA_SWEEP;
+export const cameraWay = (state, c) => c.rest + sin(state.time * B.CAMERA_SPEED + c.phase) * B.CAMERA_SWEEP;
 
 // A turret set down by a boarder. It shoots at guards and turrets it can see.
 export function stepSentry(state, it, s, dt) {

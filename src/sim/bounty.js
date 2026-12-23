@@ -8,6 +8,7 @@ import { B } from './balance.js';
 import { CREW, HUNTER, isFaction, enemies, inSanctuary } from './sides.js';
 import { makeVessel, fleeFrom } from './vessels.js';
 import { rand, randRange, TAU } from './util.js';
+import { cos, sin } from './maths.js';
 
 // The station sends for help. Its own faction comes, and a free station sends bounty hunters.
 export function callHelp(state, st) {
@@ -39,7 +40,7 @@ function sendGroup(state) {
   const ship = state.ship;
   const a = rand(state) * TAU;
   for (const kind of ['gunboat', 'fighter', 'fighter']) {
-    const v = makeVessel(state, kind, ship.x + Math.sin(a) * 950, ship.y - Math.cos(a) * 950, state.hunt.side);
+    const v = makeVessel(state, kind, ship.x + sin(a) * 950, ship.y - cos(a) * 950, state.hunt.side);
     v.hunt = true;
     state.vessels.push(v);
     state.fx.push({ type: 'warp', x: v.x, y: v.y, t: 0, dur: 0.7 });

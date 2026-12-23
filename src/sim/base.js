@@ -19,6 +19,7 @@
 // on top of that. Last come the doors, and whatever floor cannot be reached is filled in again.
 import { rand, dist } from './util.js';
 import { TILE, AROUND, pickInt, pickOf, px, makeGrid, stepsFrom } from './grid.js';
+import { hypot } from './maths.js';
 
 // The side of the square each floor is drawn in, in tiles, the space between two squares, and the middle.
 export const DECK = 80;
@@ -60,8 +61,7 @@ const TOP_ROOMS = [
 ];
 
 // Whether any part of a tile is inside a floor that reaches r tiles from the middle.
-const within = (x, y, r) =>
-  Math.hypot(Math.max(x, Math.min(MID, x + 1)) - MID, Math.max(y, Math.min(MID, y + 1)) - MID) < r;
+const within = (x, y, r) => hypot(Math.max(x, Math.min(MID, x + 1)) - MID, Math.max(y, Math.min(MID, y + 1)) - MID) < r;
 
 // One floor while it is being made. `owner` says whose each tile is: 0 nobody's, otherwise the number of a
 // space in `spaces`, which is a corridor or a room.

@@ -17,12 +17,13 @@ import { forward, clamp, dist, headingTo, randRange, toWorld } from './util.js';
 import { fireDart, fireRifle, throwFlare, throwGrenade } from './firearms.js';
 import { createInterior, makeTrade, setMood } from './interior.js';
 import { deposit, lootNear, pickUp, dropAll } from './loot.js';
+import { atan2, cos, hypot } from './maths.js';
 
 // Where a boarder stands when they have just come in: a step inside the airlock, side by side.
 function comeIn(it, k) {
   const e = it.entry;
   const side = k * 8 - 6;
-  return { x: e.x + e.nx * 14 - e.ny * side, y: e.y + e.ny * 14 + e.nx * side, heading: Math.atan2(e.nx, -e.ny) };
+  return { x: e.x + e.nx * 14 - e.ny * side, y: e.y + e.ny * 14 + e.nx * side, heading: atan2(e.nx, -e.ny) };
 }
 
 // The crew comes in through the airlock that the port the frigate is docked at leads to. At a base every port
@@ -361,7 +362,7 @@ export const openVault = (it) => {
 function walk(state, it, av, cmd, dt) {
   const mx = clamp(cmd.mx || 0, -1, 1);
   const my = clamp(cmd.my || 0, -1, 1);
-  const len = Math.hypot(mx, my);
+  const len = hypot(mx, my);
   if (len <= 0) return;
   // Carrying things slows the boarder down, less with a better backpack (R-1268). With nothing carried, Shift runs,
   // and is heard (F-292, R-1269).
@@ -370,7 +371,7 @@ function walk(state, it, av, cmd, dt) {
   const f = forward(av.heading || 0);
   const c = (mx * f.x + my * f.y) / len;
   const facing = c >= 0 ? B.SIDE_PACE + (1 - B.SIDE_PACE) * c : B.SIDE_PACE + (B.SIDE_PACE - B.BACK_PACE) * c;
-  const run = cmd.sprint && !av.carry.length && c > Math.cos(B.RUN_CONE);
+  const run = cmd.sprint && !av.carry.length && c > cos(B.RUN_CONE);
   const pace = run ? B.SPRINT : facing * (1 - carrySlow(state.ship, av.role) * av.carry.length);
   const sp = (B.CREW_SPEED_FOOT * pace * dt) / Math.max(1, len);
   if (run) footsteps(state, it, av);

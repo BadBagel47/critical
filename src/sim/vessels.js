@@ -26,7 +26,9 @@ import { addThing, thingsOf, findThing } from './things.js';
 import { currentSector, createWreck } from './sectors.js';
 import { knockedOut, knockOut, mendVessel } from './hulks.js';
 import { targetDown } from './jobs.js';
+import { storyDown } from './questline.js';
 import { forward, headingTo, angleDiff, toWorld, dist, rand, randRange, TAU, clamp } from './util.js';
+import { cos, hypot, sin } from './maths.js';
 
 export const classOf = (v) => SHIPS[v.kind];
 export const pirates = (state) => state.vessels.filter((v) => v.side === PIRATE);
@@ -141,6 +143,7 @@ export function rewardKill(state, v, by = CREW, paid = false) {
   const c = SHIPS[v.kind];
   const crew = by === CREW;
   if (crew) targetDown(state, v);
+  storyDown(state, v.id);
   state.fx.push({ type: 'boom', x: v.x, y: v.y, t: 0, dur: c.boom.dur, size: c.boom.size });
   if (crew && v.side === PIRATE) {
     // Only the crew's own kills count, and pay.
@@ -198,7 +201,7 @@ function spawnWave(state) {
     const d = randRange(state, 520, 620);
     const aa = a + i * 0.25;
     const kind = gunboat && i === 0 ? 'gunboat' : 'fighter';
-    state.vessels.push(makeVessel(state, kind, ship.x + Math.sin(aa) * d, ship.y - Math.cos(aa) * d));
+    state.vessels.push(makeVessel(state, kind, ship.x + sin(aa) * d, ship.y - cos(aa) * d));
   }
   state.events.push({ type: 'wave', count: n });
 }
@@ -298,7 +301,7 @@ function troubleFor(state, v, c) {
 function aimAt(v, target) {
   const dx = target.x - v.x;
   const dy = target.y - v.y;
-  const d = Math.hypot(dx, dy);
+  const d = hypot(dx, dy);
   const lead = Math.min(1.2, d / B.PIRATE_BOLT_SPEED) * 0.8;
   return { target, dx, dy, d, lead, at: headingTo(dx + target.vx * lead, dy + target.vy * lead) };
 }
@@ -411,7 +414,7 @@ function stepErrand(state, v, c, dt) {
   if (!leg) return { want: v.heading, speed: 0 };
   const dx = leg.x - v.x;
   const dy = leg.y - v.y;
-  const d = Math.hypot(dx, dy);
+  const d = hypot(dx, dy);
   // Slow down on the way in, so that the ship stops on the spot instead of circling it.
   if (d > 6) return { want: headingTo(dx, dy), speed: Math.min(c.speed, 10 + d * 0.9) };
   if (leg.jump) {

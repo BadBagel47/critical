@@ -6,11 +6,12 @@ import { FACTIONS, PIRATE, sectorHere } from './sides.js';
 import { thingsOf } from './things.js';
 import { makeVessel } from './vessels.js';
 import { headingTo, toWorld, rand, randRange, TAU } from './util.js';
+import { cos, hypot, sin } from './maths.js';
 
 const around = (state, centre, near, far) => {
   const a = rand(state) * TAU;
   const d = randRange(state, near, far);
-  return { x: centre.x + Math.sin(a) * d, y: centre.y - Math.cos(a) * d };
+  return { x: centre.x + sin(a) * d, y: centre.y - cos(a) * d };
 };
 const pick = (state, list) => list[Math.floor(rand(state) * list.length)];
 const warp = (state, at) => state.fx.push({ type: 'warp', x: at.x, y: at.y, t: 0, dur: 0.7 });
@@ -35,7 +36,7 @@ function pickFaction(state) {
 // (R-1153). The arm to the right is the building dock's at a base with a shipyard.
 export function armBerth(st, k, length) {
   const arm = toWorld({ x: 0, y: 0, heading: st.heading }, BASE.arms[k]);
-  const reach = Math.hypot(arm.x, arm.y);
+  const reach = hypot(arm.x, arm.y);
   const out = (reach + length / 2 + 4) / reach;
   return { x: st.x + arm.x * out, y: st.y + arm.y * out, face: headingTo(-arm.x, -arm.y) };
 }

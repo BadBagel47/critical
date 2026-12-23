@@ -2,8 +2,13 @@
 // The real rooms, with two browsers, are tried by tests/online.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
 import { createState } from '../src/sim/state.js';
-import { createOnline } from '../src/online.js';
+import { arrive } from '../src/sim/sectors.js';
+import { hurtRock } from '../src/sim/rocks.js';
+import { thingsOf } from '../src/sim/things.js';
+import { stepPlayers } from '../src/sim/step.js';
+import { createOnline, mergeInput, slimState, wholeState } from '../src/online.js';
 import { oldShip } from './helpers.js';
 
 const STEP = 1 / 60;
@@ -280,4 +285,193 @@ test('B-352: a guest on another build of the game is told to reload, and does no
   room.emit('message', { from: 'a', data: { t: 'full', tick: 1, state: null, table: { a: 0, b: 1 }, build: 'bbb' } });
   assert.ok(ended);
   assert.ok(o.lines.some((l) => /RELOAD THE PAGE/.test(l.text)));
+});
+
+// ---------- D-331: found by playing with several clients over a bad network (tools/onlinestress.mjs) ----------
+const passOn = (hostRoom, room, from = 0) => {
+  for (const m of hostRoom.sent.slice(from)) {
+    if (m.to && m.to !== 'all' && !m.to.includes(room.me)) continue;
+    room.emit('message', { from: hostRoom.me, data: structuredClone(m.d) });
+  }
+  return hostRoom.sent.length;
+};
+const text = (s) => JSON.stringify({ ...s, events: [] });
+const same = (a, b) => assert.ok(text(a) === text(b), 'the whole game is the same');
+
+test('D-331: a guest that has missed some steps does not go on without them, and gets the whole game', () => {
+  const { hostGame, host, hostRoom, o, room } = joined();
+  let at = hostRoom.sent.length;
+  steps(host, 6);
+  at = passOn(hostRoom, room, at);
+  steps(o, 8);
+  const tick = o.tick;
+  // The connection is away for a moment: what the host sends meanwhile never comes.
+  steps(host, 30, () => ({ captain: { throttle: 1, turn: 1 } }));
+  at = hostRoom.sent.length;
+  steps(host, 6);
+  at = passOn(hostRoom, room, at);
+  steps(o, 8);
+  assert.equal(o.tick, tick, 'no step out of the row');
+  assert.equal(o.ready, false);
+  // The room tells the host that BO is back, and BO gets the game with the next step.
+  hostRoom.emit('peer', { event: 'back', id: 'b', name: 'BO' });
+  // The first of these is sent at once, with the game after it, and the others three to a message.
+  steps(host, 4);
+  passOn(hostRoom, room, at);
+  steps(o, 20);
+  assert.ok(o.ready);
+  assert.equal(o.tick, host.tick);
+  same(o.confirmed, hostGame.state);
+});
+
+test('D-331: a guest without the game asks for it again until it comes', () => {
+  const { o, room } = joined();
+  room.sent.length = 0;
+  o.ready = false;
+  o.askAt = 0;
+  steps(o, 1);
+  steps(o, 1);
+  const asked = () => room.sent.filter((m) => m.d.t === 'again').length;
+  assert.equal(asked(), 1, 'asked once, and then it waits a while');
+  o.askAt = 0;
+  o.wait();
+  assert.equal(asked(), 2, 'also from a page that has no game to run yet');
+});
+
+test('D-331: a game too large for one message of the room comes in pieces', () => {
+  const { hostGame, host, hostRoom, o, room } = joined();
+  const at = hostRoom.sent.length;
+  // As after many systems: their asteroids are kept, about 30 kB for each system.
+  hostGame.state.known.push({ id: -1, kind: 'pod', x: 0, y: 0, note: 'Å"\\'.repeat(90_000) });
+  hostRoom.emit('peer', { event: 'back', id: 'b', name: 'BO' });
+  // The first of these is sent at once, with the game after it, and the others three to a message.
+  steps(host, 4);
+  for (const m of hostRoom.sent) assert.ok(Buffer.byteLength(JSON.stringify(m.d)) < 256 * 1024 * 0.95);
+  assert.ok(hostRoom.sent.some((m) => m.d.t === 'piece'));
+  passOn(hostRoom, room, at);
+  assert.ok(o.ready);
+  steps(o, 8);
+  same(o.confirmed, hostGame.state);
+});
+
+test('D-331: a new host gives a place to someone who came while there was no host', () => {
+  const { o, room, game } = joined();
+  const at = [
+    { id: 'a', name: 'ADA', status: 'away' },
+    { id: 'b', name: 'BO', status: 'online' },
+    { id: 'c', name: 'CY', status: 'online' },
+  ];
+  Object.assign(room, {
+    isHost: true,
+    room: { hostId: 'b', data: { table: { a: 0, b: 1 } } },
+    players: at,
+    player: (id) => at.find((p) => p.id === id) || null,
+  });
+  room.emit('role', { isHost: true });
+  assert.equal(o.role, 'host');
+  steps(o, 3);
+  assert.deepEqual(room.data.table, { a: 0, b: 1, c: 2 });
+  assert.deepEqual(
+    game.state.players.map((p) => [p.name, p.away !== null]),
+    [
+      ['ADA', true],
+      ['BO', false],
+      ['CY', false],
+    ],
+  );
+  const full = room.sent.filter((m) => m.d.t === 'full').at(-1);
+  assert.equal(full.d.state.players.length, 3, 'the game they get has them in it');
+});
+
+test('D-331: someone gone for good while there was no host is not put in twice', () => {
+  const { game, o, room } = hosted();
+  room.emit('peer', { event: 'join', id: 'b', name: 'BO' });
+  steps(o, 3);
+  // No word of `gone` came here, and the room lets BO in as someone new, with the same id.
+  room.emit('peer', { event: 'join', id: 'b', name: 'BO' });
+  steps(o, 3);
+  assert.deepEqual(
+    game.state.players.map((p) => p.name),
+    ['ADA', 'BO'],
+  );
+});
+
+test('D-331: a vote that comes before the game does no harm', () => {
+  const game = { state: null, view: { playerId: 0 } };
+  const o = createOnline(game, { stepped() {}, ended() {}, play() {} });
+  const room = fakeRoom('b');
+  o.attach(room, 'guest');
+  room.emit('message', { from: 'a', data: { t: 'vote', by: 0, yes: [0], passed: false, paused: false } });
+  assert.match(o.lines[0].text, /WANTS TO PAUSE/);
+});
+
+test('D-331: a key pressed is not lost when several inputs are made into one', () => {
+  const pressed = {
+    captain: { throttle: 1, dock: true, markAt: null, stop: false },
+    away: { grenade: { x: 1, y: 2 }, usePressed: true, mx: 1 },
+    shop: [{ action: 'refuel' }],
+  };
+  const after = {
+    captain: { throttle: 0, dock: false, markAt: null, stop: false },
+    away: { grenade: null, usePressed: false, mx: 0 },
+    shop: [{ action: 'repair' }],
+  };
+  const both = mergeInput(pressed, after);
+  assert.equal(both.captain.dock, true);
+  assert.equal(both.captain.throttle, 0, 'what is held is as it was last');
+  assert.equal(both.captain.stop, false);
+  assert.deepEqual(both.away, { grenade: { x: 1, y: 2 }, usePressed: true, mx: 0 });
+  assert.equal(both.shop.length, 2);
+});
+
+test('D-331: a guest knows which of its inputs the host has taken, also when the host took several in one step', () => {
+  const { host, hostRoom, o, room } = joined();
+  const at = hostRoom.sent.length;
+  steps(o, 60);
+  const sent = room.sent.filter((m) => m.d.t === 'in');
+  for (const m of sent) hostRoom.emit('message', { from: 'b', data: m.d });
+  // Sixty inputs at once: the host catches up with them.
+  steps(host, 30);
+  passOn(hostRoom, room, at);
+  for (let k = 0; k < 8; k++) steps(o, 6);
+  const left = sent.flatMap((m) => m.d.q).filter((q) => q > host.taken[1]).length;
+  assert.equal(left, host.queues.get(1).length);
+  // What is left to guess: what waits at the host, and what was made since.
+  assert.equal(o.mine.length, left + 48);
+});
+
+test('D-331 B-336: what is called in in a test game goes into a step, the same for the host and the guest', () => {
+  const { hostGame, host, hostRoom, o, room } = joined();
+  hostGame.state.test = o.confirmed.test = true;
+  const at = hostRoom.sent.length;
+  o.ask({ summon: 'fighters' });
+  steps(o, 3);
+  for (const m of room.sent) hostRoom.emit('message', { from: 'b', data: m.d });
+  steps(host, 6);
+  passOn(hostRoom, room, at);
+  steps(o, 8);
+  assert.equal(hostGame.state.vessels.length, 3);
+  same(o.confirmed, hostGame.state);
+});
+
+test('D-331: the game as it is sent is made whole again to the last digit, and stays small after many systems', () => {
+  const s = createState(3);
+  for (let k = 1; k < s.sectors.length; k++) {
+    arrive(s, k);
+    const rock = thingsOf(s, 'rock')[2];
+    if (rock) hurtRock(s, rock, 1e6);
+    stepPlayers(s, {}, STEP);
+  }
+  const sent = JSON.stringify(slimState(s));
+  same(wholeState(JSON.parse(sent)), s);
+  assert.ok(sent.length < 400_000, `${sent.length} characters after ${s.sectors.length} systems`);
+});
+
+test('D-331: orders given through a long silence do not pile up past what the room takes', () => {
+  const { o, room } = joined();
+  o.heardAt = -100;
+  for (let k = 0; k < 500; k++) steps(o, 3, () => ({ shop: [{ action: 'buy', item: 'pack' }] }));
+  assert.equal(room.sent.filter((m) => m.d.t === 'in').length, 0, 'nothing is sent into the silence');
+  assert.equal(o.held.shop.length, 20);
+  assert.equal(o.mine.length, 1);
 });

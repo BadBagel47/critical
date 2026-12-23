@@ -28,6 +28,7 @@ import { readChart } from './intel.js';
 import { earn, spend, mayBuyFor, ownPurse, ROLE_NAME } from './purses.js';
 import { turnOnCrew } from './mainframe.js';
 import { forward, headingTo, turnToward, angleDiff, toWorld, dist, rand, randRange, TAU } from './util.js';
+import { atan2, cos, sin } from './maths.js';
 
 // The guns a base has, of its ten places (R-1208): none with no defence bought, two, six and all ten. A base that
 // is not the crew's gets a level of defence from how dangerous its system is when it is made (R-1230, sectors.js).
@@ -572,7 +573,7 @@ export function ringToBridge(st, nose) {
   turn = Math.round(turn / QUARTER) * QUARTER;
   st.ringTo = (st.ring || 0) + turn;
 }
-const DIAGONALS_OF = (k) => Math.atan2(BASE.ports[k].y, BASE.ports[k].x);
+const DIAGONALS_OF = (k) => atan2(BASE.ports[k].y, BASE.ports[k].x);
 function turnRing(state, st, dt) {
   if (!ringTurning(st)) return;
   const was = st.ring;
@@ -586,8 +587,8 @@ function turnRing(state, st, dt) {
   const ship = state.ship;
   if (ship.docked !== st.id) return;
   const turn = st.ring - was;
-  const c = Math.cos(turn),
-    s = Math.sin(turn);
+  const c = cos(turn),
+    s = sin(turn);
   const dx = ship.x - st.x,
     dy = ship.y - st.y;
   ship.x = st.x + dx * c - dy * s;
@@ -619,7 +620,7 @@ export function startRaid(state) {
   const a = rand(state) * TAU;
   for (let i = 0; i < B.RAID_SIZE + Math.floor(tier / 2); i++) {
     const kind = tier >= 1 && i === 0 ? 'gunboat' : 'fighter';
-    const raider = makeVessel(state, kind, st.x + Math.sin(a + i * 0.5) * 420, st.y - Math.cos(a + i * 0.5) * 420);
+    const raider = makeVessel(state, kind, st.x + sin(a + i * 0.5) * 420, st.y - cos(a + i * 0.5) * 420);
     raider.heading = headingTo(st.x - raider.x, st.y - raider.y);
     raider.raid = state.raid.id;
     state.vessels.push(raider);

@@ -6,6 +6,7 @@ import { startRaid } from './stations.js';
 import { startSiege } from './siege.js';
 import { thingsOf } from './things.js';
 import { rand, randRange, TAU } from './util.js';
+import { cos, sin } from './maths.js';
 
 // Pirates of the given kinds jump in round the frigate, as a wave of them would.
 function pirates(state, kinds, far) {
@@ -14,7 +15,7 @@ function pirates(state, kinds, far) {
   kinds.forEach((kind, i) => {
     const d = randRange(state, far, far + 100);
     const aa = a + i * 0.25;
-    state.vessels.push(makeVessel(state, kind, ship.x + Math.sin(aa) * d, ship.y - Math.cos(aa) * d));
+    state.vessels.push(makeVessel(state, kind, ship.x + sin(aa) * d, ship.y - cos(aa) * d));
   });
   state.events.push({ type: 'wave', count: kinds.length });
 }

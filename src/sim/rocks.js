@@ -4,6 +4,7 @@
 import { B } from './balance.js';
 import { addThing, removeThing, thingsOf, dockTargets } from './things.js';
 import { rand, randRange, TAU, dist, forward } from './util.js';
+import { cos, sin, sq } from './maths.js';
 
 // Variant 0 is a middling rock, 1 a small one and 2 a large one.
 const ROCK_RADIUS = [13, 8, 19];
@@ -11,9 +12,14 @@ const ROCK_RADIUS = [13, 8, 19];
 const PIECES = [1, null, 0];
 // How much a rock counts for when the field is topped up.
 const MASS = [2, 1, 4];
-const at = (angle, d) => ({ x: Math.sin(angle) * d, y: -Math.cos(angle) * d });
+const at = (angle, d) => ({ x: sin(angle) * d, y: -cos(angle) * d });
+
+// A rock lies still, and a system has hundreds, so where it lies is kept with few digits: every system the crew has
+// been in is part of the save, and of what the players send each other (D-331).
+const short = (v, n) => Math.round(v * n) / n;
 
 export function newRock(s, x, y, variant, heading = randRange(s, 0, TAU)) {
+  [x, y, heading] = [short(x, 100), short(y, 100), short(heading, 1000)];
   return { id: s.nextId++, kind: 'rock', x, y, heading, variant, r: ROCK_RADIUS[variant], hp: B.ROCK_HP[variant] };
 }
 
@@ -67,8 +73,8 @@ export function layRocks(s, radius, dense = 1) {
   }
   const field = { belt, clusters, target: 0, timer: B.ROCK_REGROW };
   const add = (p) => place(s, p);
-  const area = Math.PI * (belt[1] ** 2 - belt[0] ** 2);
-  const inBelt = Math.min(B.BELT_MAX, Math.round(area / B.BELT_SPACING ** 2));
+  const area = Math.PI * (sq(belt[1]) - sq(belt[0]));
+  const inBelt = Math.min(B.BELT_MAX, Math.round(area / sq(B.BELT_SPACING)));
   for (let i = 0; i < inBelt; i++) add(at(rand(s) * TAU, randRange(s, belt[0], belt[1])));
   for (const c of clusters) scatter(s, c, Math.round(randRange(s, B.CLUSTER_ROCKS[0], B.CLUSTER_ROCKS[1])));
   // A few lie on their own, anywhere outside the very middle.

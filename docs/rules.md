@@ -1275,6 +1275,8 @@ Här säger reglerna en sak och spelet en annan, eftersom beslutet inte är bygg
 | R-1309 | I de lugnaste systemen kommer piraterna högst två åt gången, och högst tre är ute samtidigt. Längre ut blir vågorna större som förut. | byggd | Användaren 2026-12-22 (EN2, efter D-328) | tests/review.test.js |
 | R-1310 | Engineer slår av och på raffinaderiet med R. Avslaget blir malmen kvar i lastrummet för att säljas, också när tanken är låg. | byggd | Användaren 2026-12-22 (EN4, efter D-328) | tests/fuel.test.js |
 | R-1311 | En Fighter ger 18 krediter och en Gunboat 55, och en Fighter har 35 procents chans på ett bärgningsgods värt 10 till 25. | byggd | Användaren 2026-12-22 (EN5, efter D-328); ersätter R-861 | tests/rulebook-4.test.js |
+| R-1312 | Ett skepp som storyn vill ha stoppat räknas när det sprängs, eller när det är utslaget och dess besättning är besegrad ombord. Så länge det utslagna skeppet finns kvar kommer inget nytt mål. | byggd | B-374, funnen i D-331 2026-12-23; samma sätt som prisjakten i B-368 | tests/questline.test.js |
+| R-1313 | Spelet räknar på samma sätt i alla webbläsare, så att spelare med olika sorters webbläsare håller takten i ett nätverksspel. | byggd | D-331 2026-12-23 | tests/onlinestress.test.js |
 | R-947 | Inget moment i spelet pausar spelet. | byggd | HANDOFF beslut | saknas |
 | R-948 | En pausknapp fryser världen för alla spelare. | byggd | HANDOFF beslut | tests/rulebook-4.test.js |
 | R-949 | Hardcore mode ger ett liv. | byggd | HANDOFF beslut 2026-11-14 | tests/rulebook-4.test.js |

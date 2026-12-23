@@ -1,6 +1,7 @@
 // The floor of a place that can be boarded: what is solid, who can stand where, and what can be seen from where.
 import { TILE } from './layout.js';
 import { clamp, dist } from './util.js';
+import { sq } from './maths.js';
 
 export { TILE };
 // Walls, the locked vault door, a door that is sealed (of an airlock, or of the command room), space outside the
@@ -45,7 +46,7 @@ export function blocked(it, x, y, r) {
       if (!SOLID.has(tileAt(it, tx, ty))) continue;
       const nx = clamp(x, tx * TILE, tx * TILE + TILE),
         ny = clamp(y, ty * TILE, ty * TILE + TILE);
-      if ((x - nx) ** 2 + (y - ny) ** 2 < r * r) return true;
+      if (sq(x - nx) + sq(y - ny) < r * r) return true;
     }
   return false;
 }

@@ -24,6 +24,7 @@ import { armBerth, armsOf } from './traffic.js';
 import { newGuard, alertGuard, guardKind } from './guards.js';
 import { gearUp, spotIn, TILE, setMood } from './boarding.js';
 import { clamp, dist, rand, randRange, TAU } from './util.js';
+import { cos, sin } from './maths.js';
 
 export const RISK_NAMES = ['LOW', 'MEDIUM', 'HIGH'];
 const findStation = (state, id) => allStations(state).find((x) => x.st.id === id) || null;
@@ -108,7 +109,7 @@ function comeIn(state, st) {
   const a = rand(state) * TAU;
   s.ships.forEach((ship, i) => {
     const angle = a + (i - s.ships.length / 2) * 0.35;
-    const v = makeVessel(state, ship.kind, st.x + Math.sin(angle) * 650, st.y - Math.cos(angle) * 650, s.side);
+    const v = makeVessel(state, ship.kind, st.x + sin(angle) * 650, st.y - cos(angle) * 650, s.side);
     v.hp = ship.hp;
     v.siege = s.id;
     state.vessels.push(v);

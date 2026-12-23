@@ -19,6 +19,7 @@ import { holderOf } from './players.js';
 import { dist, rand } from './util.js';
 import { speedOf } from './ship.js';
 import { carryingContraband } from './jobs.js';
+import { hypot } from './maths.js';
 
 export const WARDENS = 'wardens';
 // Who works the dials: the Engineer, else the Captain, else the Gunner (SM4).
@@ -61,7 +62,7 @@ function keepUp(v, ship, dt) {
   const want = { x: ship.x + ((v.x - ship.x) / d) * B.SCAN.follow, y: ship.y + ((v.y - ship.y) / d) * B.SCAN.follow };
   const gx = want.x - v.x;
   const gy = want.y - v.y;
-  const g = Math.hypot(gx, gy);
+  const g = hypot(gx, gy);
   const speed = Math.min(B.SCAN.followSpeed, g / Math.max(dt, 1e-6));
   v.vx = g > 0.01 ? (gx / g) * speed : 0;
   v.vy = g > 0.01 ? (gy / g) * speed : 0;
