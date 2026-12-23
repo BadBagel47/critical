@@ -3,6 +3,7 @@ import { B, SHIP_GEOM } from './balance.js';
 import { dockTargets, portsOf, localPorts } from './things.js';
 import { powerTotal } from './upgrades.js';
 import { clamp, toWorld, dist, headingTo } from './util.js';
+import { hypot } from './maths.js';
 
 export function nodeStatus(hp) {
   return hp >= 70 ? 'ok' : hp >= 30 ? 'damaged' : 'critical';
@@ -95,7 +96,7 @@ export function setPower(state, sys, delta) {
   return true;
 }
 
-export const speedOf = (body) => Math.hypot(body.vx, body.vy);
+export const speedOf = (body) => hypot(body.vx, body.vy);
 export const shipNose = (ship) => toWorld(ship, SHIP_GEOM.nose);
 // Whether a system is overcharged right now.
 export const surging = (ship, sys) => ship.surge.left > 0 && ship.surge.sys === sys;

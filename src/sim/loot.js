@@ -7,6 +7,7 @@ import { MAX_SLOTS, SLOT_KINDS, carryMax, fuelMax } from './upgrades.js';
 import { hopsFrom } from './world.js';
 import { readChart } from './intel.js';
 import { dist, rand, randRange } from './util.js';
+import { cos, sin } from './maths.js';
 
 export const credits = (state, range) => Math.round(randRange(state, range[0], range[1]) / 5) * 5;
 
@@ -93,7 +94,7 @@ export function dropAll(state, it, av) {
   if (!av.carry.length) return;
   av.carry.forEach((item, i) => {
     const a = (i / av.carry.length) * Math.PI * 2;
-    it.loot.push({ ...item, x: av.x + Math.cos(a) * 6, y: av.y + Math.sin(a) * 6 });
+    it.loot.push({ ...item, x: av.x + cos(a) * 6, y: av.y + sin(a) * 6 });
   });
   state.events.push({ type: 'dropped', player: av.player, count: av.carry.length });
   av.carry = [];

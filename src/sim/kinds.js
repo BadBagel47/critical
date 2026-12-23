@@ -1,5 +1,6 @@
 // Everything that exists in space, described as data. A new kind of thing or ship starts here.
 // How each kind looks is described the same way in src/render/looks.js.
+import { cos, sin } from './maths.js';
 
 // Things: what stands still or drifts. The order here is the order they are stored and handled in.
 //   hit      circles, in the thing's own pixels, that shots run into. The frigate only runs into rocks
@@ -64,7 +65,7 @@ export const THINGS = {
 //             and two heavy ones on the top. The large gun stands on its own in the middle of the top
 //   domes     how far each floor reaches, the basement, the middle and the top
 const SCALE = 5.95;
-const ring = (r, a) => ({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+const ring = (r, a) => ({ x: cos(a) * r, y: sin(a) * r });
 const DIAGONALS = [-3, -1, 1, 3].map((k) => (k * Math.PI) / 4);
 export const BASE = {
   scale: SCALE,
@@ -96,8 +97,8 @@ export const BASE = {
 // The ports of a base right now: those on the ring, turned with it, and the building dock of a shipyard.
 export function basePorts(st) {
   const turn = st.ring || 0;
-  const c = Math.cos(turn),
-    s = Math.sin(turn);
+  const c = cos(turn),
+    s = sin(turn);
   const out = BASE.ports.map((p) => ({ ...p, x: p.x * c - p.y * s, y: p.x * s + p.y * c }));
   if (st.shipyard) out.push(BASE.yard);
   return out;

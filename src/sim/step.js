@@ -1,7 +1,8 @@
 // The simulation step. Pure logic: no screen, no input, no clock, no random numbers of its own.
 // Everything the players do comes in as commands:
 //   cmds.captain / gunner / engineer   the command for each post, or null when nobody is working it
-//   cmds.system                        { pause, by, board: [player ids], story: a choice in the story }
+//   cmds.system                        { pause, by, board: [player ids], story: a choice in the story,
+//                                        summon: what to call in, in a test game }
 //   cmds.away / hack / shop            what players inside, at a lock or at a station desk are doing
 //   cmds.mainframe                     orders from players at a station's mainframe, see mainframe.js
 // stepPlayers() builds these from what each player asks for, and decides who may do what.
@@ -32,6 +33,7 @@ import { stepAway } from './away.js';
 import { stepJobs } from './jobs.js';
 import { level, shieldMax, dockShieldMax } from './upgrades.js';
 import { stepHulks } from './hulks.js';
+import { summon } from './testing.js';
 
 function age(list, dt) {
   for (const f of list) f.t += dt;
@@ -88,6 +90,7 @@ export function step(state, cmds, dt) {
   }
   const ship = state.ship;
   if (sys.story === 0 || sys.story === 1) chooseStory(state, sys.story);
+  if (sys.summon) summon(state, sys.summon);
   cmds = runComputer(state, { ...cmds });
   stepCaptain(state, cmds.captain, dt);
   stepJump(state, cmds.captain, dt);

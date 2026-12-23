@@ -18,10 +18,11 @@ import { B } from './balance.js';
 import { rand, TAU } from './util.js';
 import { hopsFrom } from './world.js';
 import { FACTIONS, PIRATE, changeStanding, isFaction, moodOf } from './sides.js';
-import { addThing, findThing } from './things.js';
+import { addThing, findThing, stillOut } from './things.js';
 import { createWreck } from './sectors.js';
 import { makeVessel } from './vessels.js';
 import { earn } from './purses.js';
+import { cos, sin } from './maths.js';
 
 export const createJobs = () => ({ offers: {}, taken: [], done: 0 });
 
@@ -177,14 +178,8 @@ export function jobSpot(state, job) {
   const sec = state.sectors[job.to.sector];
   const a = (job.id * 2.39996 + 1.9) % TAU;
   const d = sec.radius * 0.5;
-  return { x: Math.cos(a) * d, y: Math.sin(a) * d };
+  return { x: cos(a) * d, y: sin(a) * d };
 }
-
-// The ship a job put out, as a ship or knocked out and drifting as a place to board (B-368).
-const stillOut = (state, id) =>
-  findThing(state, id) ||
-  state.vessels.some((v) => v.id === id) ||
-  state.things.some((t) => t.crew && t.crew.ship.id === id);
 
 function putOut(state, job) {
   if (job.spawned !== null && stillOut(state, job.spawned)) return;

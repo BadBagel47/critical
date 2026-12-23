@@ -15,6 +15,7 @@ import { TAU, dist, headingTo, rand } from './util.js';
 import { newTurret } from './defences.js';
 import { credits, fillVault } from './loot.js';
 import { crewInside } from './hulks.js';
+import { sq } from './maths.js';
 
 // ---------- generation ----------
 // The floor plan itself is made in layout.js. Here it is filled with guards, turrets and loot.
@@ -334,7 +335,7 @@ export function clearSpot(it, room) {
   let bestScore = -1;
   for (let y = room.r0; y <= room.r1; y++)
     for (let x = room.c0; x <= room.c1; x++) {
-      const score = room9(it, x, y) * 10000 - ((x - tx) ** 2 + (y - ty) ** 2);
+      const score = room9(it, x, y) * 10000 - (sq(x - tx) + sq(y - ty));
       if (room9(it, x, y) && score > bestScore) {
         best = { x: x * TILE + TILE / 2, y: y * TILE + TILE / 2 };
         bestScore = score;

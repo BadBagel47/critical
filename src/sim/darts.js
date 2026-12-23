@@ -3,6 +3,7 @@ import { B } from './balance.js';
 import { forward, headingTo, turnToward, angleDiff, toWorld, dist, TAU } from './util.js';
 import { dartsMax } from './upgrades.js';
 import { CREW, enemies } from './sides.js';
+import { cos, sin } from './maths.js';
 
 // The Gunner sends the Darts out and calls them home, by hand only (R-1127, R-1187). A Dart that comes home goes
 // back into the bay, and comes out again whole. One that is lost is built anew after a while (R-729).
@@ -91,8 +92,8 @@ function attack(state, d, target) {
 function patrol(state, d) {
   const ship = state.ship;
   const a = state.time * 0.9 + (d.slot * TAU) / B.DART_COUNT;
-  const gx = ship.x + Math.sin(a) * 78;
-  const gy = ship.y - Math.cos(a) * 78;
+  const gx = ship.x + sin(a) * 78;
+  const gy = ship.y - cos(a) * 78;
   return { want: headingTo(gx - d.x, gy - d.y), speed: B.DART_SPEED * (dist(d.x, d.y, gx, gy) > 60 ? 1 : 0.75) };
 }
 

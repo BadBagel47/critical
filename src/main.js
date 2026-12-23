@@ -314,6 +314,11 @@ game.actions = {
   // The crew picks who gets the item at a choice in the story (questline.js).
   // In a test game: call in pirates, a raid or traffic, and say what came.
   summon(what) {
+    // Online it goes into a step, like all else a player does, or the others would not have it (B-336, D-331).
+    if (inRoom()) {
+      if (game.state.test) game.online.ask({ summon: what });
+      return;
+    }
     const came = summon(game.state, what);
     if (came) toast(game.view, game.state, 'TEST  ·  ' + came, COL.ochre[2], 3);
   },
@@ -545,7 +550,7 @@ function frame(now) {
     const clickGo = keys.mouse.clicked && game.loss && now - game.loss.at > LOSS_CLICK_MS;
     if (game.loss && (keys.hit('KeyR') || clickGo) && mode !== 'menu') game.loss.go();
     else runGame(dt);
-  }
+  } else if (inRoom()) game.online.wait();
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.imageSmoothingEnabled = false;
   const smooth = smoothing();

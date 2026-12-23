@@ -512,7 +512,7 @@ Från agentregler v1.13 (2026-11-19), väntar på användaren:
   - Sidor finns sedan F-035: varje skepp, station och skott har en `side`, och `enemies()` i `src/sim/sides.js` avgör vem som slåss med vem.
   - Darts ligger kvar för sig i `state.darts` och är inte skepp i `state.vessels`. Det bör ändras när eskorter byggs (D-071).
   - Skärmarna för Engineer, inbrott och butik är formaterade men inte omskrivna. Butiken görs om i F-080.
-  - Förutsägbarheten gäller inom en och samma webbläsare. Olika webbläsare kan räkna vinklar med olika avrundning, så om nätverksmotorn bygger på att alla räknar själva behövs egna vinkelfunktioner. Det hör till D-060 till D-062.
+  - Förutsägbarheten gäller inom en och samma webbläsare. Olika webbläsare kan räkna vinklar med olika avrundning, så om nätverksmotorn bygger på att alla räknar själva behövs egna vinkelfunktioner. Det hör till D-060 till D-062. Löst 2026-12-23 (D-331): spelets logik tar sinus, avstånd och liknande från `src/sim/maths.js`, aldrig från Math, och ett test vaktar det. Prövat i Chromes och Safaris motorer, inte på en riktig iPad.
 - Inför onlineläget: se D-060 till D-062. De behöver besked om hur användarens motor fungerar, om den räknar ut spelet på servern eller bara förmedlar meddelanden, och vilka gränser den har.
 - Effekter och ljud läser bara av spelet och behöver aldrig skickas över nätet.
 - Kameran flyttas en gång per steg i spelet, inte en gång per bildruta (B-157, 2026-11-14). Annars glider den mot skeppet på skärmar som uppdateras fortare än spelets 60 steg per sekund, och skeppet ser ut att skaka. Bilden uppdateras alltså 60 gånger per sekund även på snabbare skärmar. Mjukare rörelse där kräver att bilden räknas fram mellan stegen, vilket inte är gjort.

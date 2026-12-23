@@ -15,6 +15,7 @@ import { createWorld, hopsFrom } from './world.js';
 import { learn } from './intel.js';
 import { jumpedFromScan } from './scan.js';
 import { rand, randRange, TAU, dist } from './util.js';
+import { cos, sin } from './maths.js';
 
 // What the state keeps for each system. `saved` holds a system the crew has left. `intel` is what the crew
 // last learnt of a system it is not in: from having been there, a scan, a star chart or a probe. A buoy in a
@@ -76,7 +77,7 @@ export function createPod(s, x, y) {
   };
 }
 
-const at = (angle, d) => ({ x: Math.sin(angle) * d, y: -Math.cos(angle) * d });
+const at = (angle, d) => ({ x: sin(angle) * d, y: -cos(angle) * d });
 
 // Everything that only lasts while the crew is in the sector.
 function clearTraffic(s, raidDelay) {

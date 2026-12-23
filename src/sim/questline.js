@@ -21,11 +21,12 @@
 // A test game has no story.
 import { createStory, sectorsFor, CHOICE_STANDING } from './story.js';
 import { regionLayout } from './world.js';
-import { findThing, addThing, thingsOf } from './things.js';
+import { findThing, addThing, stillOut, thingsOf } from './things.js';
 import { createWreck } from './sectors.js';
 import { makeVessel } from './vessels.js';
 import { changeStanding, PIRATE } from './sides.js';
 import { dist, TAU } from './util.js';
+import { cos, sin } from './maths.js';
 
 export const createStoryState = (test) =>
   test ? null : { at: 0, picks: {}, found: [], done: [], finished: false, choosing: false, spawned: null };
@@ -59,7 +60,7 @@ export function spotOf(state, st) {
   const sec = state.sectors[st.system];
   const a = (st.index * 2.39996 + 0.7) % TAU;
   const d = sec.radius * 0.55;
-  return { x: Math.cos(a) * d, y: Math.sin(a) * d };
+  return { x: cos(a) * d, y: sin(a) * d };
 }
 
 // The system the star map marks for the story, if any: only where it is, and only once a step without a mark has
@@ -97,7 +98,7 @@ export function chooseStory(state, k) {
 // Put out what the step needs in this system, once: a wreck to search, or a ship to shoot down.
 function putOut(state, st) {
   const q = state.story;
-  if (q.spawned !== null && (findThing(state, q.spawned) || state.vessels.some((v) => v.id === q.spawned))) return;
+  if (q.spawned !== null && stillOut(state, q.spawned)) return;
   const p = spotOf(state, st);
   if (st.sort === 'search') {
     const w = createWreck(state, p.x, p.y, Math.min(3, 1 + state.sectors[st.system].tier));
@@ -153,18 +154,24 @@ export function stepStory(state) {
     if (dist(state.ship.x, state.ship.y, p.x, p.y) < 400) done(state, st);
     return;
   }
-  // A search, a fight or a ship to board: what the story put out.
-  const was = q.spawned;
+  // A search, a fight or a ship to board: what the story put out. A ship shot down is told by storyDown.
   if (st.sort === 'search') {
     putOut(state, st);
     if (docked && docked.id === q.spawned) done(state, st);
     return;
   }
-  if (was !== null && !state.vessels.some((v) => v.id === was)) {
-    if (state.events.some((e) => e.type === 'kill' && e.id === was)) return done(state, st);
-    q.spawned = null;
-  }
   putOut(state, st);
+}
+
+// A ship is destroyed, or knocked out and its crew beaten aboard (B-374): the story goes on if it was the one it put
+// out. Told as it happens, and not found afterwards
+// among state.events: those are the screen's, which empties them once a frame. A browser that took two steps in a
+// frame saw the ship shot down by a Dart, and one that took them one by one did not (D-331).
+export function storyDown(state, id) {
+  const q = state.story;
+  const st = currentStep(state);
+  if (!q || q.spawned !== id || !st || (st.sort !== 'fight' && st.sort !== 'board')) return;
+  done(state, st);
 }
 
 // What the story asks of the crew right now, for the log: the step's task, and how far the story has come.

@@ -93,3 +93,10 @@ export function stepSalvage(state, dt) {
   }
   if (gone) state.things = state.things.filter((c) => c.kind !== 'salvage' || c.ttl > 0);
 }
+
+// Whether what a job or the story put out is still there: a wreck, a ship, or a ship knocked out and drifting as a
+// place to board (B-368).
+export const stillOut = (state, id) =>
+  !!findThing(state, id) ||
+  state.vessels.some((v) => v.id === id) ||
+  state.things.some((t) => t.crew && t.crew.ship.id === id);

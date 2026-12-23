@@ -16,6 +16,7 @@
 import { B } from './balance.js';
 import { FACTIONS, PIRATE } from './sides.js';
 import { rand, randRange } from './util.js';
+import { atan2, hypot } from './maths.js';
 
 // How many systems a world has, inhabited and empty together (R-1196).
 export const SIZES = { short: 25, medium: 40, long: 55 };
@@ -139,7 +140,7 @@ function placeSystems(s, total) {
       ? { x: randRange(s, 0.04, 0.96), y: randRange(s, 0.04, 0.96) }
       : { x: c.x + randRange(s, -0.22, 0.22), y: c.y + randRange(s, -0.22, 0.22) };
     if (p.x < 0.03 || p.x > 0.97 || p.y < 0.03 || p.y > 0.97) continue;
-    if (pts.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < gap)) continue;
+    if (pts.some((q) => hypot(q.x - p.x, q.y - p.y) < gap)) continue;
     pts.push(p);
   }
   return pts;
@@ -149,7 +150,7 @@ function placeSystems(s, total) {
 // systems have two or three. Lanes never cross.
 function layLanes(s, pts) {
   const n = pts.length;
-  const d = (i, j) => Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+  const d = (i, j) => hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
   const links = pts.map(() => []);
   const lanes = [];
   const join = (i, j) => {
@@ -192,7 +193,7 @@ function layLanes(s, pts) {
 // One more lane from system `i`, to the nearest system it can reach without crossing a lane, if there is one,
 // other than `not`.
 function addLane(pts, links, i, not = -1) {
-  const d = (j) => Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+  const d = (j) => hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
   const lanes = links.flatMap((l, a) => l.filter((b) => a < b).map((b) => [a, b]));
   const ok = (j) => !lanes.some(([a, b]) => cross(pts[i], pts[j], pts[a], pts[b]));
   const near = [...pts.keys()]
@@ -373,7 +374,7 @@ export function createWorld(s, size = 'short') {
   for (const f of factions) {
     const left = free();
     if (!left.length) break;
-    const spread = (i) => Math.min(...seeds.map((j) => Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y)), 9);
+    const spread = (i) => Math.min(...seeds.map((j) => hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y)), 9);
     const seed = seeds.length ? left.sort((a, b) => spread(b) - spread(a))[0] : pick(s, left);
     seeds.push(seed);
     owner[seed] = f;
@@ -489,7 +490,7 @@ const norm = (a) => ((a % TAU2) + TAU2) % TAU2;
 export function regionLayout(sectors, size) {
   const n = size === 'long' ? 5 : 4;
   const mid = sectors[0];
-  const angle = (s) => norm(Math.atan2(s.y - mid.y, s.x - mid.x));
+  const angle = (s) => norm(atan2(s.y - mid.y, s.x - mid.x));
   const around = sectors
     .slice(1)
     .map((s) => angle(s))

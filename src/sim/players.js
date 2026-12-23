@@ -184,6 +184,8 @@ export function crewCommands(state, inputs) {
     if (state.paused || state.over) continue;
     // A choice in the story, from anyone in the crew, inside or not (B-336).
     if (input.story === 0 || input.story === 1) cmds.system.story = input.story;
+    // In a test game online: what a player calls in, see testing.js. The names are checked there.
+    if (state.test && typeof input.summon === 'string') cmds.system.summon = input.summon;
     if (player.inside !== null) {
       if (input.away) (cmds.away ||= {})[player.id] = input.away;
       if (input.shop) (cmds.shop ||= []).push(...input.shop.map((o) => ({ ...o, player: player.id })));

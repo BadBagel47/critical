@@ -20,6 +20,7 @@ import { teleportAllHome } from './boarding.js';
 import { useTool } from './map.js';
 import { has, hullMax } from './upgrades.js';
 import { clamp, forward, headingTo, turnToward, toWorld, dist, TAU } from './util.js';
+import { exp, hypot } from './maths.js';
 
 // ---------- Captain ----------
 function undock(state) {
@@ -62,7 +63,7 @@ function settleInDock(state, dt) {
   if (!pose) return;
   const dx = pose.x - ship.x;
   const dy = pose.y - ship.y;
-  const d = Math.hypot(dx, dy);
+  const d = hypot(dx, dy);
   const step = Math.min(d, B.DOCK_PULL * dt);
   if (d > 0.01) {
     ship.x += (dx / d) * step;
@@ -115,7 +116,7 @@ export function stepCaptain(state, cmd, dt) {
   const a = B.ACCEL * thrust * ship.throttle;
   ship.vx += f.x * a * dt;
   ship.vy += f.y * a * dt;
-  const drag = Math.exp(-B.DRAG * dt);
+  const drag = exp(-B.DRAG * dt);
   ship.vx *= drag;
   ship.vy *= drag;
   ship.x += ship.vx * dt;

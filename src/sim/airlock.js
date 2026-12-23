@@ -7,6 +7,7 @@
 import { B } from './balance.js';
 import { TILE } from './floor.js';
 import { dist } from './util.js';
+import { sq } from './maths.js';
 
 export const makeLocks = (plan) => plan.airlocks.map(() => ({ open: 'outer', to: null, busy: 0 }));
 
@@ -23,7 +24,7 @@ function touches(it, i, p, r) {
   const y0 = Math.floor(i / it.w) * TILE;
   const nx = Math.max(x0, Math.min(p.x, x0 + TILE));
   const ny = Math.max(y0, Math.min(p.y, y0 + TILE));
-  return (p.x - nx) ** 2 + (p.y - ny) ** 2 < r * r;
+  return sq(p.x - nx) + sq(p.y - ny) < r * r;
 }
 
 // The airlock that a boarder can work from where they stand: at its hatch, or by its inner door from either

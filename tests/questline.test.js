@@ -7,6 +7,9 @@ import { step, stepPlayers } from '../src/sim/step.js';
 import { arrive } from '../src/sim/sectors.js';
 import { thingsOf } from '../src/sim/things.js';
 import { currentStep, storyMark, chooseStory, spotOf, storyLog } from '../src/sim/questline.js';
+import { hurtVessel, rewardKill } from '../src/sim/vessels.js';
+import { hurtHulk } from '../src/sim/hulks.js';
+import { createInterior } from '../src/sim/interior.js';
 import { MAIN_STEPS } from '../src/sim/story.js';
 
 const DT = 1 / 20;
@@ -49,7 +52,7 @@ function doStep(s) {
     const v = s.vessels.find((x) => x.story === st.index);
     assert.ok(v, 'the story put out a ship to shoot down');
     s.vessels = s.vessels.filter((x) => x !== v);
-    s.events.push({ type: 'kill', id: v.id });
+    rewardKill(s, v);
     tick(s);
   } else if (st.sort === 'raid') {
     s.charts.push(s.sectors.find((x) => x.boss).id);
@@ -148,4 +151,35 @@ test('R-1214: at a base closed to the crew docking is enough, and a target that 
   const back = s.vessels.find((x) => x.story === st.index);
   assert.ok(back && back !== v, 'it turns up again');
   assert.ok(Math.hypot(back.x - spot.x, back.y - spot.y) < 60, 'where it was');
+});
+
+test('B-374 R-1312: a story target knocked out is not put out again, and counts when blown up or its crew is beaten', () => {
+  for (const how of ['blown up', 'crew beaten']) {
+    const s = quiet(createState(7, { size: 'short' }));
+    let guard = 0;
+    while (!['fight', 'board'].includes(currentStep(s).sort) && guard++ < 40) doStep(s);
+    const st = currentStep(s);
+    if (s.sector !== st.system) {
+      arrive(s, st.system);
+      quiet(s);
+    }
+    s.ship.docked = null;
+    tick(s);
+    const at = s.story.at;
+    const v = s.vessels.find((x) => x.story === st.index);
+    hurtVessel(s, v, v.hpMax * 0.8);
+    const hulk = s.things.find((t) => t.crew && t.crew.ship.id === v.id);
+    assert.ok(hulk, 'knocked out');
+    tick(s, 3);
+    assert.equal(s.story.at, at, 'knocked out is not enough');
+    assert.ok(!s.vessels.some((x) => x.story === st.index), 'no second target');
+    if (how === 'blown up') hurtHulk(s, hulk, 1e6);
+    else {
+      hulk.interior = createInterior(s, hulk);
+      assert.ok(hulk.interior.guards.length, 'it has a crew');
+      for (const g of hulk.interior.guards) g.down = true;
+      tick(s);
+    }
+    assert.equal(s.story.at, at + 1, how);
+  }
 });

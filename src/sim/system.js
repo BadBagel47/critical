@@ -4,8 +4,9 @@ import { B } from './balance.js';
 import { damageShip } from './damage.js';
 import { thingsOf } from './things.js';
 import { rand, randRange, TAU, dist, headingTo } from './util.js';
+import { cos, hypot, sin } from './maths.js';
 
-const at = (angle, d) => ({ x: Math.sin(angle) * d, y: -Math.cos(angle) * d });
+const at = (angle, d) => ({ x: sin(angle) * d, y: -cos(angle) * d });
 export const systemRadius = (state) => state.sectors[state.sector].radius;
 
 // How hot it is this far from the middle of the star: nothing outside its reach, and all of it in its heart.
@@ -18,7 +19,7 @@ export function starHeat(d) {
 // shield with plenty of power carries a ship across. The hull takes it far worse.
 function stepStar(state, dt) {
   const ship = state.ship;
-  const heat = state.sectors[state.sector].star ? starHeat(Math.hypot(ship.x, ship.y)) : 0;
+  const heat = state.sectors[state.sector].star ? starHeat(hypot(ship.x, ship.y)) : 0;
   if (heat > 0 && ship.heat <= 0) state.events.push({ type: 'starHeat' });
   ship.heat = heat;
   if (heat <= 0) return;
@@ -32,13 +33,13 @@ function stepStar(state, dt) {
 // How deep into the haze a place is: 0 at the edge of the system and inside it, 1 where nothing gets further.
 export function hazeDepth(state, x, y) {
   if (!state.sectors[state.sector].haze) return 0;
-  return Math.max(0, Math.min(1, (Math.hypot(x, y) - systemRadius(state)) / B.HAZE_DEPTH));
+  return Math.max(0, Math.min(1, (hypot(x, y) - systemRadius(state)) / B.HAZE_DEPTH));
 }
 
 // The haze takes the speed out of a ship that is on its way out. It never holds a ship that turns back.
 function stepHaze(state) {
   const ship = state.ship;
-  const d = Math.hypot(ship.x, ship.y);
+  const d = hypot(ship.x, ship.y);
   const depth = hazeDepth(state, ship.x, ship.y);
   if (depth > 0 && ship.haze <= 0) state.events.push({ type: 'haze' });
   ship.haze = depth;
@@ -76,7 +77,7 @@ export function arrival(state, want = null) {
   // `want` is the name of the base the Captain chose, or 'open' for open space away from every base.
   const base = want === 'open' ? null : known.find((k) => k.name === want) || known[0];
   if (base) {
-    const far = Math.hypot(base.x, base.y) || 1;
+    const far = hypot(base.x, base.y) || 1;
     const gap = base.align === 'hostile' ? B.STATION_RANGE + B.ARRIVE_CLEAR : B.ARRIVE_GAP;
     // On the side of the base that faces away from the star, so that the star is never in the way.
     const x = base.x + (base.x / far) * gap,
