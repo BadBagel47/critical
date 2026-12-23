@@ -6,7 +6,8 @@
 export default {
   mode: 'host',
   takeover: true,
-  takeoverMs: 5_000,
+  // Seconds without the host before another player takes over (NP2): the others stand still meanwhile.
+  takeoverMs: 3_000,
   // A host whose page has been hidden this long (a tab in the background, another app) hands the game to someone
   // whose page shows (F-290, network-kit 0.21). A locked iPad closes the connection, and the takeover above applies.
   handoverWhenHiddenMs: 10_000,
@@ -22,6 +23,8 @@ export default {
   // (R-1243, B.AWAY_HOME).
   graceMs: 60_000,
   heartbeatMs: 2_000,
+  // Twice what the kit allows by itself: after a connection that stood still, what was held up comes at once (NP3).
+  maxMessagesPerSecond: 80,
   // The host sends the steps of the game about 20 times a second while others play: an evening of four hours is
   // under 300,000 messages. A host left alone keeps the room for a while, in case the others come back.
   maxMessagesPerDay: 400_000,

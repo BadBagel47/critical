@@ -15,12 +15,22 @@ export const PLAY = { x: 8, y: 44, w: VIEW_W - 16, h: 238 };
 // edge and in a row under the post tabs, so there the panels lie beside them and not under them (D-330).
 //   comms    the comms panel at its biggest       scan     the left edge of the box for a Warden scan
 //   course   the corner of the Captain's course   sensors  where the lines of the sensor strip end
-const WITH_KEYS = { comms: { x: 8, y: 56, w: 172, h: 136 }, scan: 8, course: { x: 8, y: 26 }, sensors: VIEW_W - 8 };
+//   hack     the corner of a station's lock, beside the comms panel, and `hackIn` on the Engineer's own screen
+const WITH_KEYS = {
+  comms: { x: 8, y: 56, w: 172, h: 136 },
+  scan: 8,
+  course: { x: 8, y: 26 },
+  sensors: VIEW_W - 8,
+  hack: { x: 188, y: 56 },
+  hackIn: { x: 8, y: 28 },
+};
 const WITH_TOUCH = {
   comms: { x: 46, y: 74, w: 172, h: 122 },
   scan: 46,
   course: { x: 146, y: 26 },
   sensors: VIEW_W - 44,
+  hack: { x: 226, y: 74 },
+  hackIn: { x: 44, y: 76 },
 };
 let places = WITH_KEYS;
 export const placesNow = () => places;

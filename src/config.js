@@ -10,8 +10,9 @@ export const COL = {
   panel: '#0f0f1a',
   line: '#2a2c3a',
   text: '#bfc2cd',
-  dim: '#6b6f82',
-  faint: '#44475a',
+  dim: '#777b90',
+  // The weakest grey that text is written in: three times as light as the panels it lies on (R-1321).
+  faint: '#5d6178',
   out: '#14131f',
   white: '#e3e5ec',
   steel: ['#3a3d4e', '#5d6174', '#8a8ea0', '#bfc2cd'],

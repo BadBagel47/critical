@@ -96,7 +96,7 @@ export function drawComms(ctx, font, view, time, tv = false) {
     const old = time - m.at;
     const glow = Math.max(0, 1 - old / GLOW);
     if (glow > 0) rect(ctx, r.x + 3, y - 2, r.w - 6, h, `rgba(219,164,69,${(0.16 * glow).toFixed(3)})`);
-    ctx.globalAlpha = i === 0 ? 1 : old > 30 ? 0.55 : 0.8;
+    ctx.globalAlpha = i === 0 ? 1 : 0.85;
     rect(ctx, r.x + 5, y - 1, 1, h - 3, m.color || COL.text);
     lines.forEach((l, k) => font.draw(ctx, l, r.x + 10, y + 1 + k * ROW, i === 0 ? COL.text : COL.dim));
     font.draw(ctx, age(old), r.x + r.w - 6, y + 1, COL.faint, { align: 'r' });

@@ -4,9 +4,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BitmapFont } from '../src/font.js';
-import { VIEW_W, VIEW_H } from '../src/config.js';
+import { COL, VIEW_W, VIEW_H } from '../src/config.js';
+import { SCREENS } from '../src/screens.js';
+import { hackBox } from '../src/render/engineer.js';
+import { lyingDown, pointOn } from '../src/turn.js';
 import { actionButtons, drawActions } from '../src/render/actions.js';
-import { statusPlaces, tabRects, drawToasts } from '../src/render/hud.js';
+import { statusPlaces, tabRects, drawFoot } from '../src/render/hud.js';
 import {
   setKeepOut,
   setTouchPlaces,
@@ -143,16 +146,71 @@ test("D-330: the rows of a station's mainframe keep inside its panel with all th
   rows.forEach((a, i) => rows.slice(i + 1).forEach((b) => assert.ok(!meet(a, b), a.name + ' on ' + b.name)));
 });
 
-test('D-330: messages on the maps and the panels stay on the screen, on two lines when they are long', () => {
-  const { font, written } = noting();
+test('R-1322: on a map or a panel the latest message has a row at the very bottom, clear of the button that closes it', () => {
   const text = 'FREIGHTER KNOCKED OUT  ·  DOCK AND BOARD BEFORE THEY REPAIR IT  ·  SHOOT ON TO DESTROY';
-  const view = { toasts: [0, 1, 2].map((i) => ({ text: text + ' ' + i, until: 9 })) };
-  drawToasts(canvas(), font, view, 0, 296, 180, 336);
-  assert.equal(written.length, 6);
-  for (const t of written) {
-    assert.ok(t.x >= 12 && t.x + t.w <= 348, 'inside the map');
-    assert.ok(t.y + t.h <= VIEW_H);
+  const panels = Object.entries(SCREENS).filter(([, screen]) => screen.foot);
+  assert.deepEqual(panels.map(([name]) => name).sort(), [
+    'engineer',
+    'jobs',
+    'lock',
+    'mainframe',
+    'map',
+    'menu',
+    'radar',
+    'shop',
+    'stars',
+    'stores',
+  ]);
+  for (const [name, { foot }] of panels) {
+    const { font, written } = noting();
+    drawFoot(canvas(), font, { toasts: [0, 1].map((i) => ({ text: text + ' ' + i, until: 9 })) }, 0, foot);
+    assert.match(written.map((t) => t.text).join(' '), /DESTROY 1$/, 'only the latest');
+    assert.ok(foot.x + foot.w <= VIEW_W - 82, name + ': clear of CLOSE');
+    for (const t of written) {
+      assert.ok(t.x >= foot.x && t.x + t.w <= foot.x + foot.w, name);
+      assert.ok(t.y >= VIEW_H - 24 && t.y + t.h <= VIEW_H, name);
+    }
   }
+});
+
+test("R-1318: the box with a station's lock lies beside the comms panel, and clear of the buttons of a touch screen", () => {
+  for (const touch of [false, true]) {
+    setTouchPlaces(touch);
+    assert.ok(!meet(hackBox(false), placesNow().comms));
+    if (!touch) continue;
+    for (const engOpen of [false, true])
+      for (const b of touchLayout('engineer', { gunnerFree: true, engOpen }).buttons)
+        assert.ok(!meet(hackBox(engOpen), { x: b.x - b.r, y: b.y - b.r, w: b.r * 2, h: b.r * 2 + 11 }), b.word);
+  }
+  setTouchPlaces(false);
+});
+
+test('R-1321: the weakest grey is three times as light as the panels it is written on', () => {
+  const light = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const [r, g, b] = c.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const grey of [COL.faint, COL.dim])
+    for (const under of [COL.panel, COL.bg]) assert.ok((light(grey) + 0.05) / (light(under) + 0.05) >= 3);
+});
+
+test('R-1320: on a phone that stands up the picture is turned, and a finger is still where it is on the picture', () => {
+  assert.equal(lyingDown(390, 844, true), true);
+  assert.equal(lyingDown(844, 390, true), false);
+  assert.equal(lyingDown(390, 844, false), false, 'a narrow window on a computer');
+  const on = (turned, box) => ({
+    classList: { contains: () => turned },
+    getBoundingClientRect: () => box,
+  });
+  // Lying down as it is: the corner at the top left is 0, 0.
+  const flat = on(false, { left: 10, top: 0, width: 640, height: 360 });
+  assert.deepEqual(pointOn(flat, { clientX: 10, clientY: 0 }), { x: 0, y: 0 });
+  // Turned clockwise: the picture's top left corner is at the top right of the screen, and its top right at the bottom.
+  const up = on(true, { left: 0, top: 20, width: 360, height: 640 });
+  assert.deepEqual(pointOn(up, { clientX: 360, clientY: 20 }), { x: 0, y: 0 });
+  assert.deepEqual(pointOn(up, { clientX: 360, clientY: 660 }), { x: 640, y: 0 });
+  assert.deepEqual(pointOn(up, { clientX: 0, clientY: 20 }), { x: 0, y: 360 });
 });
 
 test('D-330: what is written at a lock fits the panel', () => {
@@ -231,4 +289,11 @@ test("D-330: the buttons lie above the state of the Captain's and the Gunner's p
   };
   assert.ok(lowest('captain') <= 309, 'STEERING is written at 310');
   assert.ok(lowest('gunner') <= 320, 'WEAPONS is written at 321');
+});
+
+test('R-1319: the button for fullscreen is hidden while a game is played, and the menu has it', () => {
+  const read = (file) => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
+  assert.match(read('fullscreen.js'), /\.in-game \.critical-fullscreen \{ display: none; \}/);
+  assert.match(read('main.js'), /classList\.toggle\('in-game', game\.view\.started\)/);
+  assert.match(read('menu.js'), /\.\.\.fullscreenRow\(\),\n\s+\.\.\.lightRow\(\)/);
 });

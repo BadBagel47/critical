@@ -106,10 +106,13 @@ async function note(page, screen, scene, situation, faults) {
   const file = `${String(++shot).padStart(3, '0')}-${scene}-${situation}-${screen}.png`;
   await page.evaluate(
     (boxes) => {
-      const r = document.getElementById('game').getBoundingClientRect();
+      const canvas = document.getElementById('game');
+      const r = canvas.getBoundingClientRect();
       const k = r.width / 640;
       const all = document.createElement('div');
       all.id = 'marks';
+      // A picture turned for a phone that stands up (src/turn.js) has its frames left out.
+      if (canvas.classList.contains('turned')) boxes = [];
       for (const b of boxes) {
         const d = document.createElement('div');
         d.style.cssText = `position:fixed;pointer-events:none;border:2px solid ${b.weak ? '#a0f' : '#f0f'};left:${r.left + b.x * k - 4}px;top:${r.top + b.y * k - 4}px;width:${b.w * k + 4}px;height:${b.h * k + 4}px`;
@@ -127,7 +130,7 @@ async function note(page, screen, scene, situation, faults) {
 const readable = {};
 async function checkScreen(name) {
   const page = await open(name, '?still&test');
-  readable[name] = await page.evaluate(() => document.getElementById('game').getBoundingClientRect().width / 640);
+  readable[name] = await page.evaluate(() => document.getElementById('game').offsetWidth / 640);
   for (const scene of list) {
     if (scene.once && name !== FIRST) continue;
     page['scene'] = scene.name;

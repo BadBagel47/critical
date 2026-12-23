@@ -388,6 +388,11 @@ export function drawMenu(game, t) {
     });
   }
   if (page.title) font.draw(ctx, page.title, X, top - 20, COL.ochre[2]);
+  // Who is in the room (SG2).
+  if (menu.page === 'main' && game.online && game.online.active()) {
+    const crew = game.online.crew().map((p) => (p.away ? p.name + ' (AWAY)' : p.name));
+    font.draw(ctx, crew.join('  ·  '), X + W, top - 20, COL.dim, { align: 'r' });
+  }
   rows.forEach((row, i) => {
     const picked = i === menu.row;
     const asking = picked && menu.confirm === row.id;

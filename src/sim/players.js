@@ -92,6 +92,22 @@ export function backPlayer(state, id) {
   return true;
 }
 
+// Whether someone new may have this player's place: they have been gone for as long as a place is kept (R-1242, NP1).
+// The room keeps a clock of its own for that, which may be a little ahead of the game's.
+const ROOM_AHEAD = 5;
+export const mayBeTaken = (player) => isAway(player) && player.away >= B.AWAY_HOME - ROOM_AHEAD;
+// Someone new takes the place of a player who is gone: the same player in the crew, with the purse and the gear that
+// belong to the place, under a new name.
+export function takePlace(state, id, name) {
+  const player = playerById(state, id);
+  if (!player || !isAway(player)) return false;
+  player.name = name;
+  player.away = null;
+  if (player.inside === null) returnToPost(state, player);
+  state.events.push({ type: 'playerJoined', player: id, name });
+  return true;
+}
+
 // The post a player held when the game was saved, to offer it to them again when they come back to the game by
 // the same name (R-1246). Null when nobody of that name was in the crew.
 export function postOf(state, name) {

@@ -7,7 +7,8 @@
 // Every finger is followed on its own. A finger put down on a button holds that button's key. One put down where a
 // stick is wanted becomes that stick, and its middle is where it was put down. Any other finger works as the mouse:
 // a tap is a click, so the panels, the menus and the shop are worked as they are with the mouse.
-import { VIEW_W, VIEW_H } from './config.js';
+import { VIEW_W } from './config.js';
+import { pointOn } from './turn.js';
 
 const KEY = 'critical-touch';
 export const STICK_SIZE = { S: 28, M: 36, L: 46 };
@@ -156,10 +157,7 @@ export function createTouch(canvas, input) {
     // A tap on a target, for the Gunner who aims that way: the point it was tapped at, taken once.
     lockAt: null,
   };
-  const at = (e) => {
-    const r = canvas.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) / r.width) * VIEW_W, y: ((e.clientY - r.top) / r.height) * VIEW_H };
-  };
+  const at = (e) => pointOn(canvas, e);
   canvas.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'touch') return;
     const p = at(e);

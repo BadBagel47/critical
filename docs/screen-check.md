@@ -55,14 +55,16 @@ På **pekskärm**:
 - Butiken, jobben, låsen och mainframe hade två knappar för att stänga, och den ena låg över SELL. Nu finns bara den vid kanten. Engineers dubbla knapp för den egna skärmen är också borta; SYSTEMS och SPACE gör samma sak.
 - Knapparna till vänster börjar lite högre upp, och de till höger inne på en station lite längre ned, så att de går fria från raderna nere och den lilla kartan.
 
-## Vad som behöver ett beslut
+## Vad som behövde ett beslut
 
-1. **Stationslåset hos Engineer.** Rutan med nålen ligger på samma plats som kommunikationspanelen, som täcker siffrorna när det kommer meddelanden. På pekskärm ligger åtta knappar över den. Rekommendation: flytta rutan till höger om kommunikationspanelen, och på Engineers egen skärm till en ledig plats på samma sätt.
-2. **Raderna i ett rum online.** Händelserna (någon tappar förbindelsen, någon vill pausa) ligger mitt på skärmen i stället för i kommunikationspanelen, och raden med rummet och namnen ligger på knapparna på pekskärm och på menyn när den är öppen. Rekommendation: visa händelserna i kommunikationspanelen som allt annat, och namnen bara i menyn, eftersom flikarna redan visar dem.
-3. **Fullskärmsknappen** ligger över pengarna och CARRY i övre högra hörnet när fönstret har spelets form. Rekommendation: ta bort den när spelet är igång, eftersom FULLSCREEN finns i menyn, och ha kvar den på titeln.
-4. **Svaga färger.** Den mörkaste grå färgen har en kontrast på ungefär 2 mot 1, där 3 mot 1 brukar vara det minsta för läsbar text. Den används för tips, avstängda rader och åldern på meddelanden. Rummens namn på radarn och äldre meddelanden är nästan lika svaga. Rekommendation: gör den grå färgen lite ljusare överallt.
-5. **Telefon.** På en liggande telefon är bokstäverna drygt 6 bildpunkter höga, vilket är litet, och på en stående knappt 4, vilket inte går att läsa. Rekommendation: visa VRID TELEFONEN när den hålls stående, och ta större text på liggande telefon som ett eget arbete.
-6. **Meddelanden över panelerna.** I butiken, förråden, varvet, jobben, på kartorna och på Engineers skärm ligger de några sekunder över det man arbetar med. Rekommendation: en fast rad för det senaste meddelandet längst ned i varje panel.
+Byggt 2026-12-23 (F-373) efter användarens svar på SG1–SG6. Reglerna är R-1318 till R-1322.
+
+1. **Stationslåset hos Engineer** ligger nu till höger om kommunikationspanelen, och vid vänsterkanten på Engineers egen skärm.
+2. **Händelser i ett rum online** visas i kommunikationspanelen, och vilka som är med står i menyn.
+3. **Fullskärmsknappen** syns bara på titeln. I spelet finns fullskärm i menyn.
+4. **Den svagaste grå färgen** har nu kontrasten 3 mot 1, och rummens namn på radarn är också ljusare.
+5. **Telefonen:** spelet är alltid liggande. Kan webbläsaren inte låsa skärmen vrids bilden. Större text på telefon är ett eget arbete (F-376).
+6. **Meddelanden** på panelerna, kartorna och i menyn har en fast rad längst ned.
 
 ## Hur snabbt det går
 

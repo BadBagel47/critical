@@ -1,5 +1,6 @@
 // Keyboard, mouse and gamepad state. `pressed` and `clicked` are true for one frame only.
 import { VIEW_W, VIEW_H } from './config.js';
+import { pointOn } from './turn.js';
 
 // Standard gamepad layout: button index -> name.
 const PAD_BUTTONS = [
@@ -141,9 +142,7 @@ export function createInput(canvas) {
   const place = (e) => {
     // Fingers are followed by touch.js, which works the mouse for a finger that is a tap.
     if (e.pointerType === 'touch') return;
-    const r = canvas.getBoundingClientRect();
-    input.mouse.x = ((e.clientX - r.left) / r.width) * VIEW_W;
-    input.mouse.y = ((e.clientY - r.top) / r.height) * VIEW_H;
+    Object.assign(input.mouse, pointOn(canvas, e));
     input.mouse.shift = e.shiftKey;
     input.mouse.moved = true;
     // When the mouse was last moved: a boarder steered with the keys alone looks the way they walk (B-298).

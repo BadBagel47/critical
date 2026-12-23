@@ -5,6 +5,7 @@
 // The button sits in the top right corner of the window, faint until the pointer is over it. It is left out of the
 // fixed pictures of the screenshot test (?still). Where a browser cannot show a page in fullscreen, as Safari on an
 // iPhone, there is no button (F-287 will put the game on the home screen there).
+// While a game is played the button is hidden, since it would lie on the purse, and the menu has it (SG3).
 // `window.criticalFullscreen` lets the game's own menu do the same: { supported, active(), toggle() }.
 (() => {
   'use strict';
@@ -16,10 +17,17 @@
   const current = () => doc.fullscreenElement || doc.webkitFullscreenElement || null;
   const supported = !!request && (doc.fullscreenEnabled !== false || doc.webkitFullscreenEnabled === true);
   const active = () => !!current();
+  // On a phone or a tablet the screen is held lying down, where the browser can (R-1320): only in fullscreen.
+  const lie = () => {
+    const way = /** @type {any} */ (window.screen && window.screen.orientation);
+    if (!active() || !way || !way.lock || !window.matchMedia('(pointer: coarse)').matches) return;
+    if (!doc.querySelector('canvas#game')) return;
+    return way.lock('landscape');
+  };
   const toggle = () => {
     try {
       const done = active() ? exit.call(doc) : request.call(root, { navigationUI: 'hide' });
-      if (done && done.catch) done.catch(() => {});
+      if (done && done.catch) done.then(lie).catch(() => {});
     } catch {
       // The browser said no: nothing changes.
     }
@@ -40,6 +48,7 @@
       border: 1px solid rgba(160, 168, 200, 0.45); background: rgba(10, 12, 24, 0.72); color: #e9ebf7;
       opacity: 0.45; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
       transition: opacity 0.15s; }
+    .in-game .critical-fullscreen { display: none; }
     .critical-fullscreen:hover, .critical-fullscreen:focus-visible { opacity: 1; }
     .critical-fullscreen:active { background: rgba(60, 70, 110, 0.9); opacity: 1; }
     .critical-fullscreen:focus { outline: none; }

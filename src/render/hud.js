@@ -131,19 +131,19 @@ export function drawBars(ctx, font, state, x = 8, y = 314) {
   }
 }
 
-// The latest messages, on the maps and the panels: with their middle at `x`, no wider than `w`, from `y` down. A long
-// one goes on to a second line, and they start higher up where they would reach below the screen (D-330).
-export function drawToasts(ctx, font, view, time, y = 44, x = VIEW_W / 2, w = VIEW_W - 16) {
+// On the maps and the panels the latest message has a row of its own, at the very bottom of the screen, where it covers
+// nothing that is worked with (R-1322, SG6): from `x`, no wider than `w`. A long one goes on to a second line above.
+// What came before it is in the log on L, and in the comms panel afterwards.
+export function drawFoot(ctx, font, view, time, { x, w }) {
   view.toasts = view.toasts.filter((t) => t.until > time);
-  const list = view.toasts.slice(-3).map((t) => ({ t, lines: wrap(font, t.text, w - 8) }));
-  const tall = list.reduce((sum, { lines }) => sum + 6 + lines.length * 10, 0);
-  let at = Math.max(4, Math.min(y, VIEW_H - tall));
-  for (const { t, lines } of list) {
-    const wide = Math.max(...lines.map((l) => font.width(l))) + 8;
-    rect(ctx, Math.round(x - wide / 2), at, wide, 4 + lines.length * 10, COL.panel, COL.line);
-    lines.forEach((l, i) => font.draw(ctx, l, x, at + 4 + i * 10, t.color || COL.text, { align: 'c' }));
-    at += 6 + lines.length * 10;
-  }
+  const t = view.toasts[view.toasts.length - 1];
+  if (!t) return;
+  const lines = wrap(font, t.text, w - 10);
+  const h = 3 + lines.length * 10;
+  const y = VIEW_H - h;
+  rect(ctx, x, y, w, h, COL.panel, COL.line);
+  rect(ctx, x + 1, y + 1, 1.5, h - 2, t.color || COL.text);
+  lines.forEach((l, i) => font.draw(ctx, l, x + 6, y + 4 + i * 10, t.color || COL.text));
 }
 
 // What a post depends on: the system whose power the Engineer sets, and the parts of the ship that run it.
